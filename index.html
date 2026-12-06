@@ -1,0 +1,1402 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>科举赶考模拟器</title>
+    <style>
+      :root{
+        --paper:#f4ecd9; --paper2:#ede1c6; --card:#faf5e8; --ink:#2e2a22; --ink2:#5c5546;
+        --line:#c9b98f; --red:#a52a1c; --red2:#c0392b; --gold:#9a7b2d; --jade:#3f6b4f;
+        --bad:#a52a1c; --good:#3f6b4f; --bar-bg:#ddd0ab;
+        --shadow:0 2px 10px rgba(60,45,20,.18);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --paper:#1d1a15; --paper2:#26211a; --card:#2b251c; --ink:#e8dfc9; --ink2:#b3a888;
+          --line:#57492e; --red:#d4573f; --red2:#e0654d; --gold:#c9a44e; --jade:#7fae8d;
+          --bad:#e0654d; --good:#7fae8d; --bar-bg:#453a26;
+          --shadow:0 2px 10px rgba(0,0,0,.5);
+        }
+      }
+      *{box-sizing:border-box;}
+      html{-webkit-text-size-adjust:100%;}
+      body{
+        margin:0; color:var(--ink);
+        font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+        background:
+          radial-gradient(ellipse at 20% 0%, rgba(165,42,28,.06), transparent 55%),
+          radial-gradient(ellipse at 90% 100%, rgba(154,123,45,.08), transparent 50%),
+          var(--paper);
+        min-height:100vh;
+      }
+      button,[role="button"],select,input{ min-height:2.25rem; font-family:inherit; }
+      button{ cursor:pointer; }
+      .wrap{ max-width:660px; margin:0 auto; padding:0 14px 120px; }
+
+      /* ---------- top status ---------- */
+      .topbar{
+        position:sticky; top:0; z-index:30; margin:0 -14px; padding:10px 14px 8px;
+        background:linear-gradient(var(--paper) 82%, transparent);
+      }
+      .topbar-in{
+        background:var(--card); border:1px solid var(--line); border-radius:6px;
+        box-shadow:var(--shadow); padding:8px 12px;
+        display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+      }
+      .seal{
+        width:40px;height:40px;flex:0 0 40px;border-radius:5px;background:var(--red);color:#fdf6e3;
+        display:flex;align-items:center;justify-content:center;font-family:"Kaiti SC","STKaiti","KaiTi",serif;
+        font-size:19px;line-height:1.05;text-align:center; box-shadow:inset 0 0 0 2px rgba(253,246,227,.35);
+      }
+      .who{ flex:1 1 auto; min-width:120px; }
+      .who .nm{ font-weight:900; font-size:17px; letter-spacing:.06em; }
+      .who .sub{ font-size:12px; color:var(--ink2); margin-top:1px; }
+      .chip{
+        font-size:12px; border:1px solid var(--line); border-radius:99px; padding:3px 9px;
+        background:var(--paper2); white-space:nowrap;
+      }
+      .chip b{ color:var(--red); }
+
+      /* ---------- generic ---------- */
+      h1.title{
+        font-family:"Kaiti SC","STKaiti","KaiTi","Songti SC",serif; font-weight:400;
+        font-size:clamp(38px,10vw,54px); text-align:center; margin:26px 0 2px; letter-spacing:.08em;
+      }
+      .subtitle{ text-align:center; color:var(--ink2); font-size:14px; letter-spacing:.35em; margin:0 0 6px; }
+      .rule{ display:flex; align-items:center; gap:10px; margin:14px auto; max-width:420px; }
+      .rule::before,.rule::after{ content:""; flex:1; border-top:1px solid var(--line); }
+      .rule span{ color:var(--red); font-size:13px; letter-spacing:.4em; }
+      .card{
+        background:var(--card); border:1px solid var(--line); border-radius:6px;
+        box-shadow:var(--shadow); padding:16px; margin:14px 0;
+      }
+      .card h2{ margin:0 0 8px; font-size:19px; letter-spacing:.05em; }
+      .card h3{ margin:14px 0 6px; font-size:16px; }
+      .card p{ line-height:1.85; margin:6px 0; font-size:15px; }
+      .dim{ color:var(--ink2); font-size:13.5px; line-height:1.8; }
+      .small{ font-size:12.5px; color:var(--ink2); }
+      .center{ text-align:center; }
+      .btn{
+        display:inline-block; border:1px solid var(--line); background:var(--paper2); color:var(--ink);
+        border-radius:6px; padding:9px 16px; font-size:15px; letter-spacing:.05em;
+      }
+      .btn:active{ transform:translateY(1px); }
+      .btn.primary{ background:var(--red); border-color:var(--red); color:#fdf6e3; font-weight:600; }
+      .btn.gold{ background:var(--gold); border-color:var(--gold); color:#fff8e6; font-weight:600; }
+      .btn.ghost{ background:transparent; }
+      .btn:disabled{ opacity:.42; cursor:not-allowed; }
+      .btn.block{ display:block; width:100%; text-align:center; }
+      .btnrow{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+      .btnrow .btn{ flex:1 1 140px; }
+
+      /* ---------- stat bars ---------- */
+      .stats{ display:grid; grid-template-columns:1fr 1fr; gap:8px 18px; }
+      @media (max-width:430px){ .stats{ grid-template-columns:1fr; } }
+      .stat{ display:flex; align-items:center; gap:8px; font-size:13.5px; }
+      .stat .lab{ flex:0 0 34px; letter-spacing:.15em; }
+      .stat .val{ flex:0 0 30px; text-align:right; font-weight:700; }
+      .bar{ flex:1; height:8px; background:var(--bar-bg); border-radius:99px; overflow:hidden; }
+      .bar i{ display:block; height:100%; background:var(--jade); border-radius:99px; transition:width .5s; }
+      .bar i.warn{ background:var(--gold); } .bar i.crit{ background:var(--red2); }
+      .profgrid{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:6px; }
+      @media (max-width:430px){ .profgrid{ grid-template-columns:repeat(2,1fr); } }
+      .prof{
+        border:1px solid var(--line); border-radius:6px; padding:8px 6px; text-align:center; background:var(--paper2);
+      }
+      .prof .pn{ font-size:13px; letter-spacing:.3em; color:var(--ink2); }
+      .prof .pv{ font-size:21px; font-weight:900; margin-top:2px; }
+      .prof.focus{ border-color:var(--red); box-shadow:inset 0 0 0 1px var(--red); }
+      .prof.focus .pn{ color:var(--red); font-weight:700; }
+      .prof .pbar{ height:5px; background:var(--bar-bg); border-radius:99px; margin-top:5px; overflow:hidden; }
+      .prof .pbar i{ display:block; height:100%; background:var(--gold); }
+
+      /* ---------- choices ---------- */
+      .choices{ display:grid; gap:10px; margin-top:12px; }
+      .choice{
+        text-align:left; width:100%; border:1px solid var(--line); background:var(--card);
+        border-radius:6px; padding:12px 14px; font-size:15px; line-height:1.7; color:var(--ink);
+      }
+      .choice:hover{ border-color:var(--red); }
+      .choice .ct{ font-weight:700; font-size:16px; }
+      .choice .cd{ display:block; color:var(--ink2); font-size:13px; margin-top:2px; line-height:1.65; }
+      .choice:disabled{ opacity:.45; cursor:not-allowed; }
+      .choice:disabled:hover{ border-color:var(--line); }
+      .choice.picked{ border-color:var(--red); box-shadow:inset 0 0 0 1px var(--red); background:var(--paper2); }
+      .choice.eliminated{ opacity:.38; text-decoration:line-through; pointer-events:none; }
+      .tag{
+        display:inline-block; font-size:11px; border-radius:3px; padding:1px 6px; margin-left:6px;
+        border:1px solid var(--line); color:var(--ink2); vertical-align:2px; letter-spacing:.05em;
+      }
+      .tag.red{ color:var(--red); border-color:var(--red); }
+      .tag.gold{ color:var(--gold); border-color:var(--gold); }
+      .tag.jade{ color:var(--jade); border-color:var(--jade); }
+
+      /* ---------- log / scroll ---------- */
+      .logbox{
+        border:1px solid var(--line); border-radius:6px; background:var(--paper2);
+        padding:10px 14px; max-height:300px; overflow-y:auto; font-size:13.5px; line-height:1.9;
+      }
+      .logbox .yr{ color:var(--red); font-weight:700; }
+      .delta{ font-size:13px; margin:2px 0; }
+      .delta .up{ color:var(--good); font-weight:700; }
+      .delta .down{ color:var(--bad); font-weight:700; }
+
+      /* ---------- exam ---------- */
+      .examhead{ text-align:center; padding:6px 0 2px; }
+      .examhead .et{ font-family:"Kaiti SC","STKaiti","KaiTi",serif; font-size:34px; letter-spacing:.15em; }
+      .qcard{ border:1px solid var(--line); border-radius:6px; background:var(--card); padding:16px; margin:12px 0; box-shadow:var(--shadow); }
+      .qmeta{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+      .qtext{ font-size:17.5px; line-height:2; }
+      .qtext .blank{ color:var(--red); font-weight:900; letter-spacing:.2em; }
+      .explain{
+        border-left:3px solid var(--gold); background:var(--paper2); padding:10px 12px;
+        font-size:13.5px; line-height:1.85; margin-top:12px; border-radius:0 6px 6px 0;
+      }
+      .explain b{ color:var(--gold); }
+      .verdict{ font-weight:900; font-size:16px; margin-top:10px; }
+      .verdict.ok{ color:var(--good); } .verdict.no{ color:var(--bad); }
+
+      /* timing bar */
+      .timing{ margin:18px 0 6px; }
+      .track{ position:relative; height:30px; border:1px solid var(--line); border-radius:6px; overflow:hidden; background:var(--bar-bg); }
+      .zone-bad{ position:absolute; top:0; bottom:0; background:rgba(165,42,28,.28); }
+      .zone-ok{ position:absolute; top:0; bottom:0; background:rgba(154,123,45,.35); }
+      .zone-gold{ position:absolute; top:0; bottom:0; background:rgba(63,107,79,.55); }
+      .needle{ position:absolute; top:-2px; bottom:-2px; width:4px; background:var(--red); border-radius:2px; box-shadow:0 0 6px rgba(165,42,28,.7); }
+      .tlabels{ display:flex; justify-content:space-between; font-size:11.5px; color:var(--ink2); margin-top:4px; }
+
+      /* ---------- bottom thumb bar ---------- */
+      .thumbbar{
+        position:fixed; left:0; right:0; bottom:0; z-index:40;
+        padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+        background:linear-gradient(transparent, var(--paper) 30%);
+        display:flex; gap:10px; justify-content:center; align-items:stretch;
+      }
+      .thumbbar .inner{ width:100%; max-width:660px; display:flex; gap:10px; }
+      .examBtn{
+        flex:1; background:var(--red); color:#fdf6e3; border:none; border-radius:8px;
+        font-size:19px; font-weight:900; letter-spacing:.35em; padding:14px 10px 14px calc(10px + .35em);
+        box-shadow:0 4px 16px rgba(165,42,28,.45);
+      }
+      .examBtn:disabled{ background:var(--ink2); box-shadow:none; opacity:.55; }
+      .miniBtn{
+        border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:8px;
+        padding:10px 13px; font-size:13.5px;
+      }
+
+      /* ---------- ending card ---------- */
+      .endcard{
+        border:2px solid var(--gold); border-radius:8px; background:var(--card);
+        padding:22px 18px; text-align:center; box-shadow:var(--shadow); position:relative; overflow:hidden;
+      }
+      .endcard::before{
+        content:""; position:absolute; inset:6px; border:1px solid var(--line); border-radius:5px; pointer-events:none;
+      }
+      .endcard .rank{ font-family:"Kaiti SC","STKaiti","KaiTi",serif; font-size:44px; color:var(--red); letter-spacing:.1em; margin:4px 0; }
+      .endcard .life{ text-align:left; font-size:14px; line-height:2; margin:12px auto 0; max-width:440px; }
+      .hallitem{ display:flex; justify-content:space-between; gap:10px; padding:8px 2px; border-bottom:1px dashed var(--line); font-size:14px; }
+      .hallitem:last-child{ border-bottom:none; }
+      input[type="text"]{
+        width:100%; border:1px solid var(--line); border-radius:6px; background:var(--card);
+        color:var(--ink); padding:10px 12px; font-size:16px;
+      }
+      .toast{
+        position:fixed; left:50%; bottom:110px; transform:translateX(-50%) translateY(20px); z-index:60;
+        background:var(--ink); color:var(--paper); padding:10px 18px; border-radius:99px; font-size:14px;
+        opacity:0; pointer-events:none; transition:.3s;
+      }
+      .toast.show{ opacity:.95; transform:translateX(-50%) translateY(0); }
+      .modal-veil{
+        position:fixed; inset:0; background:rgba(20,15,5,.55); z-index:50;
+        display:flex; align-items:center; justify-content:center; padding:18px;
+      }
+      .modal{
+        background:var(--card); border:1px solid var(--gold); border-radius:8px; max-width:520px; width:100%;
+        padding:20px; box-shadow:var(--shadow); max-height:86vh; overflow-y:auto;
+      }
+      .modal h2{ margin:0 0 8px; font-size:20px; }
+      .modal p{ line-height:1.9; font-size:15px; }
+      @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap" id="wrap">
+      <div id="topbar"></div>
+      <main id="app"></main>
+    </div>
+    <div class="thumbbar" id="thumbbar" style="display:none"><div class="inner" id="thumbinner"></div></div>
+    <div class="toast" id="toast"></div>
+    <div id="modalroot"></div>
+
+    <script>
+    "use strict";
+    /* ================= 工具 ================= */
+    var $ = function(id){ return document.getElementById(id); };
+    function rnd(a,b){ return a + Math.random()*(b-a); }
+    function ri(a,b){ return Math.floor(rnd(a,b+1)); }
+    function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+    function shuffle(arr){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+    function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+    function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+    function toast(msg){
+      var t=$("toast"); t.textContent=msg; t.classList.add("show");
+      clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove("show"); },2200);
+    }
+
+    /* ================= 常量 ================= */
+    var SUBJECTS = ["经义","诗赋","时务","杂学"];
+    var SUBKEY = { "经义":"jingyi", "诗赋":"shifu", "时务":"shiwu", "杂学":"zaxue" };
+    var RANKS = ["白身","童生","秀才","举人","贡士","进士"];
+    var TEMPS = ["务实","求新","严苛"];
+    var TEMP_DESC = {
+      "务实":"主考务实：重经世致用，策论贵在切实可行，空谈与辞藻皆不入眼。",
+      "求新":"主考求新：喜立意新奇、见解独到，老生常谈最遭厌弃。",
+      "严苛":"主考严苛：重法度根基，字句出处稍有差池便黜落，唯谨严者过关。"
+    };
+
+    var ORIGINS = [
+      { id:"hanmen", name:"寒门农家", desc:"家无隔夜粮，父耕母织。银钱最紧，但乡里都说你打小坐得住。",
+        init:{ xueshi:14, wencai:8,  tipo:26, xinjing:24, yinliang:6,  shengwang:2,  renqing:0 },
+        prof:{ jingyi:10, shifu:4, shiwu:8, zaxue:10 }, trait:"体魄与心境底子好，苦读效率高" },
+      { id:"shuxiang", name:"书香门第", desc:"祖上出过秀才，家中藏书三柜。启蒙最早，经义诗赋都有家学。",
+        init:{ xueshi:24, wencai:20, tipo:16, xinjing:20, yinliang:14, shengwang:8, renqing:1 },
+        prof:{ jingyi:20, shifu:16, shiwu:8, zaxue:10 }, trait:"经义、诗赋起步高，拜师易得名师" },
+      { id:"shangjia", name:"商贾之家", desc:"家中经营布铺，算盘声里长大。银钱宽裕，时务杂学耳濡目染，只是士林轻商。",
+        init:{ xueshi:14, wencai:10, tipo:20, xinjing:20, yinliang:42, shengwang:0, renqing:2 },
+        prof:{ jingyi:8, shifu:6, shiwu:18, zaxue:16 }, trait:"银两充足，时务、杂学起步高，声望起步低" },
+      { id:"poluo", name:"破落官宦", desc:"祖父做过县丞，家道中落，只剩满架旧书与几位故交。门第犹在，囊中羞涩。",
+        init:{ xueshi:20, wencai:16, tipo:15, xinjing:17, yinliang:10, shengwang:14, renqing:3 },
+        prof:{ jingyi:16, shifu:12, shiwu:14, zaxue:8 }, trait:"声望与人情起步高，故交可化作日后人脉" }
+    ];
+
+    var TALENTS = [
+      { id:"guomu", name:"过目不忘", desc:"读过的书如刻在脑中。苦读收益 +30%。" },
+      { id:"miaobi", name:"妙笔生花", desc:"下笔有灵气。练字与诗赋收益 +40%。" },
+      { id:"tiebi", name:"铁笔银钩", desc:"一手好字先声夺人。呈卷评分 +3，练字收益 +30%。" },
+      { id:"jianlang", name:"身子骨硬朗", desc:"自小在田里跑大。体魄上限感更足，赶考不易受伤，调养收益 +40%。" },
+      { id:"linglong", name:"八面玲珑", desc:"会来事，懂人情。结交文友收益 +50%，人情更易得。" },
+      { id:"juanwang", name:"卷王附体", desc:"别人睡了他还在读。苦读不掉心境，但体魄消耗 +50%。" },
+      { id:"wengu", name:"温故知新", desc:"旧学最扎实。翻检记忆每场可用 3 次。" },
+      { id:"linwei", name:"临危不乱", desc:"越是大场面越稳。考试临场波动减半，带伤惩罚减半。" },
+      { id:"boya", name:"博雅多通", desc:"什么都懂一点。杂学、时务苦读收益 +40%。" }
+    ];
+
+    /* ================= 题库：默写填空 / 经义常识 =================
+       每题：科目、难度1-3、题面（____为填空）、选项、正确下标、出处讲义 */
+    var QUESTIONS = [
+      /* ---- 经义 ---- */
+      { sub:"经义", d:1, q:"《论语·学而》：「学而时习之，____。」", opts:["不亦说乎","不亦乐乎","不亦君子乎","敏于事而慎于言"], ans:0, src:"出自《论语·学而》。下句「有朋自远方来，不亦乐乎」——注意「说（悦）」与「乐」的位置，考场最爱在此设套。" },
+      { sub:"经义", d:1, q:"《大学》开篇：「大学之道，在明明德，在亲民，在____。」", opts:["止于至善","格物致知","修齐治平","正心诚意"], ans:0, src:"出自《礼记·大学》。三纲领为明明德、亲民、止于至善；格物、致知等是八条目，不可混淆。" },
+      { sub:"经义", d:2, q:"《孟子·尽心上》：「穷则独善其身，____。」", opts:["达则兼善天下","达则兼济天下","通则兼善天下","达则独善其身"], ans:1, src:"出自《孟子·尽心上》。原文作「兼善」，后世多引作「兼济」，科举以原文「兼善」为准。" },
+      { sub:"经义", d:2, q:"《中庸》：「博学之，审问之，慎思之，明辨之，____。」", opts:["笃行之","力行之","躬行之","践行之"], ans:0, src:"出自《礼记·中庸》第二十章，五者为学之次第，末以「笃行」收束。" },
+      { sub:"经义", d:3, q:"《周易·乾卦》文言：「元者，善之长也；亨者，____。」", opts:["嘉之会也","美之积也","礼之行也","义之和也"], ans:0, src:"出自《易传·文言》。四德释义：元，善之长；亨，嘉之会；利，义之和；贞，事之干。顺序错一字即全错。" },
+      { sub:"经义", d:3, q:"《尚书·大禹谟》：「人心惟危，道心惟微，惟精惟一，____。」", opts:["允执厥中","克勤于邦","无怠无荒","敬授民时"], ans:0, src:"此即儒家「十六字心传」，出自《尚书·大禹谟》，末句「允执厥中」为舜授禹之言。" },
+      /* ---- 诗赋 ---- */
+      { sub:"诗赋", d:1, q:"《诗经·关雎》：「窈窕淑女，____。」", opts:["君子好逑","寤寐求之","琴瑟友之","钟鼓乐之"], ans:0, src:"出自《诗经·周南·关雎》。「寤寐求之」是下一章的句子，顺序不可倒置。" },
+      { sub:"诗赋", d:1, q:"李白《静夜思》：「举头望明月，____。」", opts:["低头思故乡","疑是地上霜","把酒问青天","月是故乡明"], ans:0, src:"李白《静夜思》。「疑是地上霜」在第二句，与末句位置常被互换设题。" },
+      { sub:"诗赋", d:2, q:"杜甫《春望》：「感时花溅泪，____。」", opts:["恨别鸟惊心","家书抵万金","烽火连三月","白头搔更短"], ans:0, src:"杜甫《春望》颔联。后两句「烽火连三月，家书抵万金」是颈联，不可串位。" },
+      { sub:"诗赋", d:2, q:"王维《山居秋暝》：「空山新雨后，天气晚来秋。明月松间照，____。」", opts:["清泉石上流","竹喧归浣女","莲动下渔舟","王孙自可留"], ans:0, src:"王维《山居秋暝》颔联。此诗对仗工整，「照」对「流」，皆为写景句。" },
+      { sub:"诗赋", d:3, q:"《楚辞·离骚》：「长太息以掩涕兮，____。」", opts:["哀民生之多艰","余独好修以为常","虽九死其犹未悔","路漫漫其修远兮"], ans:0, src:"屈原《离骚》开篇名句。「路漫漫其修远兮，吾将上下而求索」在篇末部分，非此句下文。" },
+      { sub:"诗赋", d:3, q:"范仲淹《岳阳楼记》：「不以物喜，____。」", opts:["不以己悲","不以己忧","先天下之忧而忧","后天下之乐而乐"], ans:0, src:"范仲淹《岳阳楼记》。「不以物喜，不以己悲」为对句，后文才是「先忧后乐」。" },
+      /* ---- 时务 ---- */
+      { sub:"时务", d:1, q:"明代张居正推行的赋税改革，将田赋、徭役合并折银征收，史称？", opts:["一条鞭法","两税法","摊丁入亩","方田均税法"], ans:0, src:"一条鞭法由张居正于万历九年（1581）推广；两税法是唐代杨炎所创，摊丁入亩行于清代雍正朝。" },
+      { sub:"时务", d:1, q:"治理黄河水患，古人经验中与「束水攻沙」之说关系最密切的是哪位水利家？", opts:["潘季驯","李冰","贾让","郭守敬"], ans:0, src:"明代潘季驯提出「束水攻沙」，筑堤束水、以水冲沙；李冰主修都江堰，在岷江而非黄河。" },
+      { sub:"时务", d:2, q:"县仓储粮以备荒歉、平准粮价的仓制，始创于隋代、历代沿用者是？", opts:["义仓","常平仓","转运仓","广惠仓"], ans:0, src:"义仓始于隋文帝开皇五年，民户出粟存仓，荒年赈济；常平仓重在平准粮价，职能不同。" },
+      { sub:"时务", d:2, q:"若问策「漕运与海运孰利」，下列哪项是支持海运最有力的论据？", opts:["海运程短费省，不假河工岁修","海运可尽免风涛之险","海运不受季节影响","漕船可全部裁撤无弊"], ans:0, src:"元明清漕海之争中，海运派主论即程途较短、省却河道岁修与闸坝盘剥；风涛之险恰是海运之短，不可颠倒。" },
+      { sub:"时务", d:3, q:"宋代王安石变法中，由官府在青黄不接时贷钱谷于农户、秋后随税偿还的法令是？", opts:["青苗法","募役法","保甲法","市易法"], ans:0, src:"青苗法熙宁二年颁行，本意抑兼并、纾农困；募役法是雇役代役，保甲法是乡兵编制，皆非贷种之法。" },
+      { sub:"时务", d:3, q:"问策盐政：两淮盐引积压、灶户逃亡，下列对策最切「务实」的是？", opts:["清厘旧引、按实灶丁额，裁浮费而通商贩之壅","大开新引以广国课","严刑峻法追比灶户逋欠","尽罢盐引，任民自贩自运"], ans:0, src:"盐政之弊在引壅与浮费。开新引徒增积压，峻法逼逃亡更甚，尽罢盐引则国课无着——唯清厘通壅为对症之策。" },
+      /* ---- 杂学 ---- */
+      { sub:"杂学", d:1, q:"《九章算术》「盈不足」章讲的是哪类问题？", opts:["盈亏问题","面积问题","勾股问题","行程问题"], ans:0, src:"《九章算术》共九章：方田、粟米、衰分、少广、商功、均输、盈不足、方程、勾股。盈不足专解盈亏之题。" },
+      { sub:"杂学", d:1, q:"二十四节气中，昼夜等长的两个节气是？", opts:["春分与秋分","立春与立秋","夏至与冬至","谷雨与霜降"], ans:0, src:"春分、秋分太阳直射赤道，昼夜等长；夏至昼最长，冬至昼最短。" },
+      { sub:"杂学", d:2, q:"祖冲之将圆周率推算到小数点后七位，其密率是？", opts:["355/113","22/7","223/71","339/108"], ans:0, src:"祖冲之密率 355/113，约率 22/7。密率精确至小数点后七位，领先世界近千年。" },
+      { sub:"杂学", d:2, q:"农书《齐民要术》的作者是？", opts:["贾思勰","徐光启","宋应星","李时珍"], ans:0, src:"北魏贾思勰著《齐民要术》；徐光启著《农政全书》，宋应星著《天工开物》，李时珍著《本草纲目》。" },
+      { sub:"杂学", d:3, q:"郭守敬主持编订、施行于元代的历法是？", opts:["授时历","大明历","太初历","皇极历"], ans:0, src:"郭守敬《授时历》至元十八年（1281）施行，一回归年 365.2425 日，与现行公历仅差 26 秒。" },
+      { sub:"杂学", d:3, q:"中医典籍《黄帝内经》分作哪两部分？", opts:["《素问》与《灵枢》","《伤寒》与《金匮》","《难经》与《中藏经》","《脉经》与《针灸甲乙经》"], ans:0, src:"《黄帝内经》由《素问》《灵枢》各九卷八十一篇组成；《伤寒》《金匮》是张仲景《伤寒杂病论》的后世分本。" }
+    ];
+
+    /* ================= 对子 =================
+       每题：上联、绝妙（3分，需文采+诗赋检定）、工整（稳得2分）、败笔（0分） */
+    var DUIZI = [
+      { up:"风声雨声读书声，声声入耳", good:"家事国事天下事，事事关心", neat:"鸡声犬声纺织声，声声悦耳", bad:"东山西山南北山，山山有路",
+        note:"传为明代顾宪成题东林书院联。「家事国事天下事」气象开阔、切题读书人身份，是为绝妙；写乡间杂声虽工整，格局便小了。" },
+      { up:"海纳百川，有容乃大", good:"壁立千仞，无欲则刚", neat:"山登绝顶，我为峰高", bad:"天增岁月，人增寿长",
+        note:"传为林则徐自题联。「无欲则刚」与「有容乃大」一柔一刚、义理相扣；下联写登高虽对仗，意境不相属。" },
+      { up:"书山有路勤为径", good:"学海无涯苦作舟", neat:"书山有路勤为路", bad:"花径不曾缘客扫",
+        note:"韩愈《古今劝学诗》名句成联。「苦作舟」与「勤为径」舟径相对、皆喻刻苦；「勤为路」径路重复，出句已犯忌。" },
+      { up:"一粒米中藏世界", good:"半边锅里煮乾坤", neat:"千顷田间劳父老", bad:"万卷书中寻颜如玉",
+        note:"此为传世禅意联。「半边锅里煮乾坤」以小见大、与「一粒米」机锋相对；写田间父老是实景，少了那层玄机。" },
+      { up:"铁肩担道义", good:"辣手著文章", neat:"壮心绘山河", bad:"高名满天下",
+        note:"传为李大钊所撰联。「辣手」二字出人意表又切「著文章」之难，与「铁肩」刚柔并济；寻常励志语便落了下乘。" },
+      { up:"梅花香自苦寒来", good:"宝剑锋从磨砺出", neat:"柳色新从暖日来", bad:"春风又绿江南岸",
+        note:"出自《警世贤文》励志联。剑锋、梅香皆经磨砺苦寒而得，义理双关；写柳色春风只是景语，励志之意便断了。" }
+    ];
+
+    /* ================= 策论 =================
+       每题：题干、三条路线（务实/求新/严苛）+ 一条华丽险策（辞藻取胜，需文采） */
+    var CELUN = [
+      { topic:"边备久弛，虏骑时犯塞下。问：御边之策当以何为先？",
+        opts:[
+          { style:"务实", t:"屯田实边、修缮墩台", d:"先清点边军实额，汰空饷，广屯田以省转输，墩台烽堠逐年修缮。费有定数，效可计日。", pts:20 },
+          { style:"求新", t:"练奇兵、造新械，出塞奇袭", d:"主张精选锐卒、别练一军，配新式火器深入敌巢，以攻为守，一举扭转颓势。", pts:20 },
+          { style:"严苛", t:"严军法、明赏罚，申旧制", d:"边备之弛，弛在法度不行。当复祖宗旧制，失期、失守者立斩，赏罚分明则军心自振。", pts:20 },
+          { style:"华丽", t:"铺陈王道，作《平虏赋》以陈方略", d:"辞藻华赡、气势磅礴，先陈天威浩荡，再论怀柔之道。文采不足者，通篇只剩空话。", pts:16, needWencai:55 }
+        ] },
+      { topic:"州县仓廪空虚，一遇水旱，流民塞道。问：备荒之政何者为急？",
+        opts:[
+          { style:"务实", t:"实义仓、查仓额，按户授粟", d:"先逐仓清查实存数目，霉烂亏空者追赔；丰年按亩劝储，荒年按户授粟，账目张榜公示。", pts:20 },
+          { style:"求新", t:"引种番薯、玉米等耐旱新种", d:"主张从海外引种高产耐旱作物，另辟粮源，数年之后荒年亦有可食之物。", pts:20 },
+          { style:"严苛", t:"复常平旧法，严查侵渔仓粮之吏", d:"仓廪空虚，多因吏胥侵渔。当复常平、义仓旧章，亏空一石，罪加一等。", pts:20 },
+          { style:"华丽", t:"上《丰年颂》，陈仓廪充实之象", d:"以华美骈文描摹仓满廪实、百姓讴歌之景。文采不足者，华丽之下全无一策。", pts:16, needWencai:55 }
+        ] },
+      { topic:"士风浮薄，读书人竞逐声名而不务实学。问：正士风当从何处下手？",
+        opts:[
+          { style:"务实", t:"考试增时务策，黜浮华之文", d:"科场取士是士风的指挥棒。策问多出时务实题，浮华空疏之卷一概黜落，士风自正。", pts:20 },
+          { style:"求新", t:"广设书院，讲会论学，别开新风", d:"主张各州广设书院、定期讲会，学问在辩难中见真章，新说迭出，浮薄自消。", pts:20 },
+          { style:"严苛", t:"申饬学官，严查生员出入声气之场", d:"士风之坏，坏在约束不行。学官当严查生员结社邀名、干谒权门者，记过直至除名。", pts:20 },
+          { style:"华丽", t:"撰《正士风赋》，极陈古之学者风范", d:"以典雅赋体铺陈先贤治学之风。文采不足者，赋成而人不服。", pts:16, needWencai:55 }
+        ] },
+      { topic:"河道年年冲决，岁修之费糜烂无算。问：治河当用何策？",
+        opts:[
+          { style:"务实", t:"束水攻沙，岁修定额定责", d:"筑堤束水、以水刷沙；岁修银两按段定额、按责验收，决口一段，问责一段。", pts:20 },
+          { style:"求新", t:"别开新河，分流减势", d:"主张勘测地势，别开一道新河分杀水势，虽一时费巨，可免年年冲决之患。", pts:20 },
+          { style:"严苛", t:"复禹贡旧迹，严查河工冒销", d:"河费糜烂，半在冒销。当按旧志复核河道丈尺，冒销一两者以贪墨论。", pts:20 },
+          { style:"华丽", t:"作《河清赋》，颂圣德而感天意", d:"辞采飞扬，陈河清海晏之瑞。文采不足者，主考只当是谀词。", pts:16, needWencai:55 }
+        ] },
+      { topic:"商贾日盛而国课日绌，市井奢靡成风。问：理财之道当如何权衡？",
+        opts:[
+          { style:"务实", t:"清厘税则，通商而不病商", d:"税则繁苛则商避实就虚。当并关卡、定一税之法，商路通则税源自广。", pts:20 },
+          { style:"求新", t:"官铸新钱、设市舶通海贸", d:"主张整顿钱法、广开海贸，以海外之银补国库之虚，别开生财之局。", pts:20 },
+          { style:"严苛", t:"申重农抑商旧训，严限奢靡逾制", d:"奢靡之风坏在逾制。车马服饰各有等第，违者治罪，风气自可挽回。", pts:20 },
+          { style:"华丽", t:"撰《富国论》，纵论古今理财得失", d:"洋洋万言、引经据典。文采不足者，长篇反成堆砌。", pts:16, needWencai:55 }
+        ] }
+    ];
+
+    /* ================= 赶考路 ================= */
+    var TRAVEL = [
+      { title:"渡口涉水", text:"赶考途中遇一条涨水的河。渡船漫天要价，绕行要多走两日，浅滩处水深及腰，老农说趟得过去。",
+        choices:[
+          { t:"咬牙涉水", d:"省钱省时，但水凉石滑，可能受寒伤身。", fx:function(){ if(Math.random()< (S.talent==="jianlang"?0.25:0.5)){ injure("趟水受了风寒，腿脚发软"); return "你趟水过河，当夜便发起低烧——带伤赴考。"; } return "你咬紧牙关趟了过去，除了裤腿湿透，倒也无碍。"; } },
+          { t:"付钱坐船", d:"花 3 两船钱，稳妥过河。", need:{yinliang:3}, fx:function(){ S.yinliang-=3; return "船钱虽贵，到底稳稳当当过了河，衣衫干爽。"; } },
+          { t:"绕行远路", d:"多走两日，体魄消耗，临场稍疲。", fx:function(){ S.tipo=clamp(S.tipo-5,0,100); S._travelMod=(S._travelMod||0)-3; return "你绕了远路，鞋底磨穿，进考场时脚步发虚。临场 -3。"; } }
+        ] },
+      { title:"山道遇盗", text:"山道转弯处窜出两个持棍的汉子，不说话，只盯着你的书箱和褡裢。",
+        choices:[
+          { t:"破财消灾", d:"递上 5 两银子，保住书箱与性命。", need:{yinliang:5}, fx:function(){ S.yinliang-=5; S.renqing+=0; return "你递上银子，对方掂了掂，让开山道。钱没了，书还在。"; } },
+          { t:"撒腿狂奔", d:"书箱不要了？不行——抱着书箱跑，跑不跑得掉看体魄。", fx:function(){ if(S.tipo>=35 || Math.random()<0.45){ S.tipo=clamp(S.tipo-6,0,100); return "你抱着书箱钻进林子，衣裳划破几道，人总算甩脱了。"; } injure("逃跑时崴了脚，又惊又吓"); return "你脚下一崴摔在沟里，盗匪抢走盘缠扬长而去——你一瘸一拐，带伤赴考。"; } },
+          { t:"高声报出功名与师承", d:"赌一把：读书人的名头与官声，或许镇得住场面。靠声望。", fx:function(){ if(S.shengwang>=18){ return "你报出师承与本地乡贤的名号，对方迟疑片刻，竟拱手让路——读书人的名头，有时比刀管用。"; } injure("虚张声势被识破，挨了一棍"); return "对方冷笑一声：「俺们抢的就是读书人。」你挨了一棍，额角见血——带伤赴考。"; } }
+        ] },
+      { title:"途中染病", text:"连日赶路，你额头发烫、喉咙冒烟。前面镇子有医馆，停下调养要花钱误时；硬撑着走，明日就是考期。",
+        choices:[
+          { t:"硬撑赴考", d:"省钱赶考，但大概率带伤进场。", fx:function(){ if(Math.random()<0.7 && S.talent!=="jianlang"){ injure("高烧未退，头重脚轻"); return "你咬着牙走到了考场，坐进号舍时眼前发花——带伤赴考。"; } return "你硬撑着走到考场，烧竟自己退了，算你命硬。"; } },
+          { t:"停医馆调养", d:"花 4 两抓药歇息，病去大半，但赶考仓促临场 -2。", need:{yinliang:4}, fx:function(){ S.yinliang-=4; S.tipo=clamp(S.tipo+4,0,100); S._travelMod=(S._travelMod||0)-2; return "医馆老郎中三副药下去，烧退了。你连夜赶路，勉强在开考前赶到。"; } },
+          { t:"讨碗姜汤，路边歇一夜", d:"不花钱，靠体魄硬扛。", fx:function(){ if(S.tipo>=40){ S.tipo=clamp(S.tipo-4,0,100); return "一碗滚烫姜汤下肚，蒙头睡了一夜，出了一身汗，病去了七分。"; } injure("姜汤压不住病势"); return "姜汤没压住病，你烧得更厉害了——带伤赴考。"; } }
+        ] },
+      { title:"夜宿破庙", text:"天黑透了，前不着村后不着店，只有一座破庙。庙里已有个先到的赶考书生，正就着火光温书。",
+        choices:[
+          { t:"与他结伴温书", d:"互相考问，或有所得。", fx:function(){ S.xueshi=clamp(S.xueshi+2,0,100); S.renqing+=1; return "两人对着火光互相抽背经义，竟把几处错漏都纠了出来。你欠他一个人情——不，是他欠你的，你们互欠。人情 +1。"; } },
+          { t:"倒头就睡", d:"养足精神，明日赶路。", fx:function(){ S.tipo=clamp(S.tipo+3,0,100); S._travelMod=(S._travelMod||0)+2; return "你裹紧衣衫睡了个囫囵觉，醒来精神饱满。临场 +2。"; } },
+          { t:"独自挑灯夜读", d:"临阵磨枪，学识小涨，但耗体魄。", fx:function(){ S.xueshi=clamp(S.xueshi+3,0,100); S.tipo=clamp(S.tipo-4,0,100); return "你读到三更，眼睛发涩，书倒是多记了几页。"; } }
+        ] }
+    ];
+
+    /* ================= 日常随机事件（12） ================= */
+    var EVENTS = [
+      { title:"私塾先生考较", text:"镇上老先生听闻你勤学，路过时随口抽问《孟子》章句，答得好是造化，答错了也丢人。",
+        choices:[
+          { t:"恭敬作答", d:"凭经义真本事。经义高则受赏识。", fx:function(){ if(S.prof.jingyi>=30){ S.shengwang+=4; S.renqing+=1; return "你对答如流，老先生捋须点头，当众夸你「是块读书的料」。声望 +4，人情 +1。"; } S.xinjing=clamp(S.xinjing-3,0,100); return "你支支吾吾答错两处，老先生摇头走了。心境 -3。回去把《孟子》再抄一遍吧。"; } },
+          { t:"推说腹痛，溜了", d:"保住面子，什么也没发生。", fx:function(){ return "你捂着肚子溜进茅房，躲过一劫——也躲过了机缘。"; } }
+        ] },
+      { title:"同窗借书", text:"同窗好友家贫无书，想借你那套《四书集注》抄三个月。这套书是你最要紧的家当。",
+        choices:[
+          { t:"借给他", d:"结一份善缘，日后或有回报。", fx:function(){ S.renqing+=2; S.xinjing=clamp(S.xinjing+3,0,100); return "他千恩万谢地抱走了书。这份人情记在他心里——将来入了仕途，人情就是人脉。人情 +2。"; } },
+          { t:"婉言拒绝", d:"书在人在，谁也不欠谁。", fx:function(){ S.xinjing=clamp(S.xinjing-2,0,100); return "他讪讪地走了。你摸着书脊，心里有点不是滋味。心境 -2。"; } }
+        ] },
+      { title:"集市代写书信", text:"集市上，一位老婆婆求你代写一封家书给在外做工的儿子，颤巍巍递上两个铜板。",
+        choices:[
+          { t:"认真写，不收钱", d:"字斟句酌，写得情真意切。", fx:function(){ S.wencai=clamp(S.wencai+2,0,100); S.shengwang+=3; return "老婆婆听着你念，眼圈红了。摊主们都说这后生心善字又好。文采 +2，声望 +3。"; } },
+          { t:"收钱快写", d:"赶时间，银钱要紧。", fx:function(){ S.yinliang+=2; return "你三下五除二写完，收了钱。字是潦草了些，信总归是信。银两 +2。"; } }
+        ] },
+      { title:"雨夜漏屋", text:"连绵秋雨，你家屋顶漏了，正滴在书桌上。再不修，藏书要遭殃；修屋要花钱请人。",
+        choices:[
+          { t:"花钱修屋", d:"花 3 两请瓦匠。", need:{yinliang:3}, fx:function(){ S.yinliang-=3; return "瓦匠爬上爬下一整天，屋不漏了，书也保住了。破财，但安心。"; } },
+          { t:"拿盆接水，接着读", d:"省钱，但心境与体魄受损。", fx:function(){ S.xinjing=clamp(S.xinjing-4,0,100); S.tipo=clamp(S.tipo-3,0,100); return "你听着滴答声读了半个月书，肩颈落下毛病。心境 -4，体魄 -3。"; } }
+        ] },
+      { title:"乡贤寿宴", text:"本乡一位老举人做六十大寿，广邀读书人赴宴赋诗。这是露脸的好机会，只是随礼不菲。",
+        choices:[
+          { t:"备礼赴宴，当场赋诗", d:"花 4 两随礼。文采够好便能扬名。", need:{yinliang:4}, fx:function(){ S.yinliang-=4; if(S.wencai>=25 || S.prof.shifu>=25){ S.shengwang+=6; S.renqing+=1; return "你的祝寿诗被老举人当场索去，说要裱起来。满座文士都记住了你的名字。声望 +6，人情 +1。"; } S.xinjing=clamp(S.xinjing-3,0,100); return "你的诗平平无奇，被后一首压得没了声响。礼随了，脸没露成。心境 -3。"; } },
+          { t:"称病不去", d:"省下银两，在家读书。", fx:function(){ S.xueshi=clamp(S.xueshi+2,0,100); return "你关起门读了一天书。热闹是他们的，学识是你的。学识 +2。"; } }
+        ] },
+      { title:"书肆发现残卷", text:"旧书肆角落里有一部前人批注的《春秋》残卷，批注精妙，只是书商开价不低。",
+        choices:[
+          { t:"买下残卷", d:"花 5 两。经义大涨。", need:{yinliang:5}, fx:function(){ S.yinliang-=5; S.prof.jingyi=clamp(S.prof.jingyi+7,0,100); S.xueshi=clamp(S.xueshi+3,0,100); return "批注字字珠玑，你读得废寝忘食，前人心得尽为你所用。经义 +7，学识 +3。"; } },
+          { t:"站在书肆里蹭读", d:"不花钱，能记多少算多少。", fx:function(){ S.prof.jingyi=clamp(S.prof.jingyi+2,0,100); S.xinjing=clamp(S.xinjing-2,0,100); return "你站着读了两个时辰，腿都麻了，书商直翻白眼。经义 +2。"; } }
+        ] },
+      { title:"表兄来借钱", text:"表兄做生意赔了本，上门借 6 两周转，拍着胸脯说秋后必还。",
+        choices:[
+          { t:"借给他", d:"亲情一场。还不还，看天意。", need:{yinliang:6}, fx:function(){ S.yinliang-=6; if(Math.random()<0.6){ S._debtBack=true; return "你把银子借了出去。表兄千恩万谢——秋后他若守信，你会收到连本带情的回报。"; } S._debtBack=false; return "银子借出去了。只是表兄走时的眼神飘忽，这钱怕是悬了。"; } },
+          { t:"哭穷拒绝", d:"自己的束脩还不知在哪。", fx:function(){ S.xinjing=clamp(S.xinjing-2,0,100); return "你摊开空钱袋给他看。表兄叹口气走了，亲戚间到底生分了些。心境 -2。"; } }
+        ] },
+      { title:"山洪冲断小桥", text:"回乡路上山洪冲断了小桥，村里凑钱修桥，里正挨家挨户来化缘。",
+        choices:[
+          { t:"捐 2 两", d:"桥是大家的路。", need:{yinliang:2}, fx:function(){ S.yinliang-=2; S.shengwang+=3; return "你的名字刻在了桥头功德碑上——虽小，也是乡望。声望 +3。"; } },
+          { t:"出力不捐钱", d:"扛了三天石头。", fx:function(){ S.tipo=clamp(S.tipo+3,0,100); S.xinjing=clamp(S.xinjing-3,0,100); return "你扛了三天石头，肩膀磨破，筋骨倒结实了。体魄 +3。"; } }
+        ] },
+      { title:"名士讲学", text:"邻县请来一位名士在书院讲学三日，听讲者云集。去听要耽误三日功夫，还得备束脩。",
+        choices:[
+          { t:"备 3 两束脩去听讲", d:"名师一席话，胜读十年书。", need:{yinliang:3}, fx:function(){ S.yinliang-=3; S.xueshi=clamp(S.xueshi+5,0,100); S.prof[S.prof.jingyi<=S.prof.shiwu?"jingyi":"shiwu"]=clamp(Math.min(S.prof.jingyi,S.prof.shiwu)+4,0,100); return "名士讲学深入浅出，你茅塞顿开，笔记记满了一册。学识 +5，薄弱科目 +4。"; } },
+          { t:"不去，在家自学", d:"省下银两与功夫。", fx:function(){ S.xueshi=clamp(S.xueshi+2,0,100); return "你把省下的三日用来啃书。没有名师指点，慢是慢了点，也是进益。学识 +2。"; } }
+        ] },
+      { title:"染上风寒", text:"换季时节，你染了风寒，咳嗽连连，书也看不进。",
+        choices:[
+          { t:"请医抓药", d:"花 3 两，好好将息。", need:{yinliang:3}, fx:function(){ S.yinliang-=3; S.tipo=clamp(S.tipo+2,0,100); return "三副药下去，病去如抽丝。破财免灾，身子要紧。"; } },
+          { t:"硬扛", d:"年轻人不怕这点病——真不怕吗？", fx:function(){ if(S.tipo>=30){ S.tipo=clamp(S.tipo-5,0,100); return "你扛了半个月才好，落下个咳嗽的根儿。体魄 -5。"; } injure("风寒拖成了沉疴"); return "风寒拖成了沉疴，你卧床数日——这伤没养好之前，做什么都打折。需用「调养」才能除根。"; } }
+        ] },
+      { title:"文友论战", text:"茶楼里两位文友为「经世致用」与「明心见性」吵得面红耳赤，拉你评理。",
+        choices:[
+          { t:"和稀泥，两边都夸", d:"谁也不得罪。", fx:function(){ S.renqing+=1; return "你一番圆场，两边都觉得你懂他。人情 +1——做官之后，这本事叫人脉。"; } },
+          { t:"亮明立场，痛陈时务", d:"时务见长则服众。", fx:function(){ if(S.prof.shiwu>=28){ S.shengwang+=5; return "你引经据典、切中时弊，满座叹服，连对面那位也拱手认输。声望 +5。"; } S.xinjing=clamp(S.xinjing-4,0,100); return "你话没说完就被驳得哑口无言，灰溜溜坐下。心境 -4。时务还得再练。"; } }
+        ] },
+      { title:"老母（父）病重", text:"家里捎信来：老人病重，床前需要人侍奉汤药。回去尽孝，今年的书就荒了；不回，于心何忍。",
+        choices:[
+          { t:"回家侍疾", d:"今年学业停摆，但心安。", fx:function(){ S.xinjing=clamp(S.xinjing+6,0,100); S.tipo=clamp(S.tipo-3,0,100); return "你在床前守了两月，老人转危为安。书荒了一季，心却定了。心境 +6。"; } },
+          { t:"寄钱回去，自己苦读", d:"寄 4 两，自己留下赶学业。", need:{yinliang:4}, fx:function(){ S.yinliang-=4; S.xinjing=clamp(S.xinjing-5,0,100); S.xueshi=clamp(S.xueshi+3,0,100); return "钱寄回去了，人没回去。夜里读书，总想起信上的字句。学识 +3，心境 -5。"; } }
+        ] },
+      { title:"童子献字", text:"邻家童子仰慕你，捧着自己临的字来求指点，字写得歪歪扭扭，眼睛却亮得很。",
+        choices:[
+          { t:"认真指点半日", d:"费些功夫，结个善缘。", fx:function(){ S.wencai=clamp(S.wencai+2,0,100); S.shengwang+=2; return "你手把手教他握笔。教人写字，自己笔法也精进了。文采 +2，声望 +2。"; } },
+          { t:"随口敷衍", d:"自己的功课还忙不过来。", fx:function(){ return "童子失望地走了。你继续读书，只是那目光在心里晃了晃。"; } }
+        ] }
+    ];
+
+    /* ================= 仕途事件 ================= */
+    var CAREER_EVENTS = [
+      { title:"上任遇积案", text:"你到任的第一桩事：前任留下三十七件积压诉讼，堂下百姓跪了一地。",
+        choices:[
+          { t:"连夜阅卷，逐件清结", d:"政绩大涨，但熬人。", fx:function(){ C.zhengji+=14; C.qinglian+=2; return "你连熬十夜，积案清结大半，百姓送来万民伞的雏形——一块匾。政绩 +14。"; } },
+          { t:"拣大案办，小案压着", d:"省力，政绩小涨。", fx:function(){ C.zhengji+=6; return "你先办了几件人命大案，小案继续压着。政绩 +6，堂下还有人跪着。"; } },
+          { t:"推给师爷，自己听戏", d:"清闲，但风评日下。", fx:function(){ C.zhengji-=6; C.qinglian-=4; return "师爷代你升堂，你在后堂听戏。消息传到上官耳朵里，只是迟早的事。政绩 -6，清廉 -4。"; } }
+        ] },
+      { title:"富商馈赠", text:"本地盐商借着「贺新任」送来一匣银票，说只是土仪，不成敬意。",
+        choices:[
+          { t:"原封退回", d:"清廉大涨。", fx:function(){ C.qinglian+=12; return "你把银票原封退回，只留下一句话：「本县的水，比银子干净。」清廉 +12。"; } },
+          { t:"收下，充作修桥款", d:"银子用在明处，但账上说不清。", fx:function(){ C.zhengji+=8; C.qinglian-=5; return "桥是修好了，可「收了盐商的钱」这话也传开了。政绩 +8，清廉 -5。"; } },
+          { t:"笑纳入私囊", d:"银子落袋，清廉大损。", fx:function(){ C.qinglian-=14; S.yinliang+=20; return "银票进了你的私囊。当晚你睡得并不踏实——这事，有人看见了。清廉 -14。"; } }
+        ] },
+      { title:"同年相邀", text:"同年进士在省城设宴，座中都是方面大员的子弟。去，是经营；不去，是清高。",
+        choices:[
+          { t:"赴宴结交", d:"人脉大涨，花些应酬银子。", fx:function(){ C.renmai+=12; S.yinliang=Math.max(0,S.yinliang-5); return "一席酒下来，你与三位实权人物的子弟换了帖子。人脉 +12。"; } },
+          { t:"称病不去", d:"守住清名，人脉无进。", fx:function(){ C.qinglian+=4; return "你称病不去，在衙门里看了一夜卷宗。清廉 +4。"; } }
+        ] },
+      { title:"灾年赈济", text:"大旱，粮价飞涨。开仓赈济要冒「擅动仓粮」的罪名；不开，百姓要饿死。",
+        choices:[
+          { t:"开仓放粮，先斩后奏", d:"政绩与清名俱涨，但得罪上官。", fx:function(){ C.zhengji+=12; C.qinglian+=8; C.renmai-=4; return "你开了仓。灾民活了下来，上官的申饬也下来了——功过相抵，你认。政绩 +12，清廉 +8，人脉 -4。"; } },
+          { t:"层层上报，等批文", d:"合规，但粮到时人已饿殍。", fx:function(){ C.zhengji-=8; return "批文下来时，城外多了几十座新坟。你夜里睡不着。政绩 -8。"; } },
+          { t:"劝富户捐粮，自己带头捐俸", d:"稳妥中庸。", fx:function(){ C.zhengji+=7; C.renmai+=4; return "你捐出半年俸禄，富户们不好不跟。一场风波平稳落地。政绩 +7，人脉 +4。"; } }
+        ] },
+      { title:"上司暗示", text:"巡抚大人巡视，席间暗示：今年的考成想要好看，少不得「有所表示」。",
+        choices:[
+          { t:"备厚礼送上", d:"人脉涨，清廉损。", fx:function(){ C.renmai+=10; C.qinglian-=10; S.yinliang=Math.max(0,S.yinliang-10); return "礼送到了，巡抚大人笑得很和气。你的考成是「上上」。人脉 +10，清廉 -10。"; } },
+          { t:"装聋作哑，只谈公务", d:"得罪人，但干净。", fx:function(){ C.qinglian+=8; C.renmai-=6; return "你全程只谈河工与粮价。巡抚走时没跟你握手。清廉 +8，人脉 -6。"; } }
+        ] },
+      { title:"故交求情", text:"当年借书给你的同窗——不，如今是他儿子犯了事，托人递话到你案头，求你高抬贵手。",
+        choices:[
+          { t:"秉公办理，人情归人情", d:"清廉涨，人脉（旧情）损。", fx:function(){ C.qinglian+=10; C.renmai-=5; return "你按律判了。老同窗在堂下老泪纵横，你别过脸去。清廉 +10，人脉 -5。"; } },
+          { t:"法外施恩，从轻发落", d:"还了人情，坏了清名。", fx:function(){ C.renmai+=6; C.qinglian-=9; return "你从轻发落了。消息传开，「大人念旧」与「大人徇私」，只在一线之间。清廉 -9。"; } }
+        ] }
+    ];
+
+/* ================= 考试配置 ================= */
+var EXAMS = [
+{ id:"xian", name:"县试", needRank:0, minAge:10, cycle:1, pass:52, travel:false, gainRank:1, title:"童生"},
+{ id:"yuan", name:"院试", needRank:1, minAge:12, cycle:2, pass:60, travel:true, gainRank:2, title:"秀才"},
+{ id:"xiang", name:"乡试", needRank:2, minAge:15, cycle:3, pass:68, travel:true, gainRank:3, title:"举人"},
+{ id:"hui", name:"会试", needRank:3, minAge:18, cycle:3, pass:76, travel:true, gainRank:4, title:"贡士"},
+{ id:"dian", name:"殿试", needRank:4, minAge:18, cycle:1, pass:0, travel:false, gainRank:5, title:"进士"}
+];
+function examById(id){ for(var i=0;i<EXAMS.length;i++) if(EXAMS[i].id===id) return EXAMS[i]; return null;}
+/* 考试年份：以年龄计。第N级考试在 (age % cycle === cycleOffset) 的年份举行，简化为冷却年数 */
+function nextExam(){
+/* 返回当前可考的下一场考试（若今年可考） */
+for(var i=0;i<EXAMS.length;i++){
+var e=EXAMS[i];
+if(S.rank===e.needRank){
+if(S.age<e.minAge) return { exam:e, ok:false, why:"年纪尚幼，"+e.minAge+" 岁方可应"+e.name};
+var cd = S.cooldown[e.id]||0;
+if(cd>0) return { exam:e, ok:false, why:e.name+"未开考，尚需等待 "+cd+" 年"};
+return { exam:e, ok:true};
+}
+}
+return null;
+}
+
+/* ================= 状态 ================= */
+var SAVE_KEY="keju_lianjie_save_v1", HALL_KEY="keju_lianjie_hall_v1";
+var S=null, C=null, EXAM=null;
+var NAMES=["沈砚秋","顾临川","陆青崖","苏晚亭","程默之","江枫渔","林晏清","许衡之","唐栖梧","叶问渠"];
+
+function newGame(){
+S={
+phase:"create", name:"", origin:null, talent:null, talentRolls:2, talentPool:[],
+age:8, xueshi:10, wencai:8, tipo:20, xinjing:20, yinliang:10, shengwang:0, renqing:0,
+prof:{ jingyi:8, shifu:5, shiwu:5, zaxue:5},
+rank:0, injured:false, failStreak:0, totalFails:0,
+cooldown:{}, mockUsedYear:-1, mockInfo:null, knownTemp:{}, learnedVia:"",
+log:[], yearLog:[], dead:false, ending:null, _travelMod:0, _debtBack:null, examMeta:null,
+examsTaken:0, bestScore:0, careerStarted:false
+};
+for(var ei=0;ei<EXAMS.length;ei++){ EXAMS[ei].focusSub=null; EXAMS[ei].temp=null; }
+C=null; EXAM=null;
+}
+function save(){
+try{ localStorage.setItem(SAVE_KEY, JSON.stringify({S:S,C:C}));}catch(e){}
+}
+function load(){
+try{
+var raw=localStorage.getItem(SAVE_KEY); if(!raw) return false;
+var d=JSON.parse(raw); if(!d||!d.S) return false;
+S=d.S; C=d.C||null; EXAM=null; return true;
+}catch(e){ return false;}
+}
+function clearSave(){ try{ localStorage.removeItem(SAVE_KEY);}catch(e){}}
+function hall(){
+try{ return JSON.parse(localStorage.getItem(HALL_KEY)||"[]");}catch(e){ return [];}
+}
+function addHall(entry){
+var h=hall(); h.unshift(entry); h=h.slice(0,20);
+try{ localStorage.setItem(HALL_KEY, JSON.stringify(h));}catch(e){}
+}
+
+function injure(reason){
+S.injured=true; S.injuryReason=reason;
+}
+function profAvg(){ return (S.prof.jingyi+S.prof.shifu+S.prof.shiwu+S.prof.zaxue)/4;}
+function diyuan(){
+/* 底蕴：学识文采 + 四科功底，折算 0-30 */
+return Math.round((S.xueshi*0.30 + S.wencai*0.20 + profAvg()*0.50)/100*30*10)/10;
+}
+function logLine(html){
+S.log.unshift(html); if(S.log.length>60) S.log.length=60;
+}
+function applyFx(fn){
+var before={ tipo:S.tipo, xinjing:S.xinjing, yinliang:S.yinliang};
+var msg=fn();
+checkVitals();
+return { msg:msg, before:before};
+}
+function checkVitals(){
+if(S.phase!=="life" && S.phase!=="career") return;
+if(S.tipo<=0 &&!S.dead){ endGame("病殁","积劳成疾");}
+else if(S.xinjing<=0 &&!S.dead){ endGame("弃笔归乡","心境崩摧");}
+}
+
+/* ================= 顶栏 & 底栏 ================= */
+function renderTop(){
+var tb=$("topbar");
+if(!S || S.phase==="start" || S.phase==="create"){ tb.innerHTML=""; return;}
+var rankTxt = S.phase==="career"? "进士 · 任官第 "+Math.min(C?C.year+1:1,6)+" 年": RANKS[S.rank]+(S.injured?" · 带伤":"");
+tb.innerHTML='<div class="topbar-in">'
++'<div class="seal">科举</div>'
++'<div class="who"><div class="nm">'+esc(S.name)+' <span class="small">'+S.age+' 岁</span></div>'
++'<div class="sub">'+rankTxt+' · '+esc(S.origin?S.origin.name:"")+' · 天赋「'+esc(S.talent?S.talent.name:"")+'」</div></div>'
++'<span class="chip">银两 <b>'+S.yinliang+'</b></span>'
++'<span class="chip">声望 <b>'+S.shengwang+'</b></span>'
++'<span class="chip">人情 <b>'+S.renqing+'</b></span>'
++'</div>';
+}
+function renderThumb(){
+var bar=$("thumbbar"), inner=$("thumbinner");
+if(!S || S.phase!=="life"){ bar.style.display="none"; return;}
+var ne=nextExam();
+var btn="";
+if(ne && ne.ok){
+btn='<button class="examBtn" id="btnExam">入考场 · '+ne.exam.name+'</button>';
+} else if(ne){
+btn='<button class="examBtn" disabled>'+ne.exam.name+'：'+esc(ne.why)+'</button>';
+} else {
+btn='<button class="examBtn" disabled>已无科考 · 仕途在即</button>';
+}
+inner.innerHTML=btn
++'<button class="miniBtn" id="btnHall2">功名录</button>'
++'<button class="miniBtn" id="btnRestart2">重开</button>';
+bar.style.display="flex";
+var be=$("btnExam"); if(be) be.onclick=function(){ startExam(ne.exam);};
+$("btnHall2").onclick=function(){ showHall();};
+$("btnRestart2").onclick=function(){ confirmRestart();};
+}
+function confirmRestart(){
+showModal("重开一生？","<p>当前的存档将被清空，另起一局。历代功名录会保留。</p>",
+[{t:"作罢",fn:function(){ closeModal();}},
+{t:"重开一生",cls:"primary",fn:function(){ clearSave(); closeModal(); newGame(); S.phase="create"; drawTalents(); render();}}]);
+}
+function showModal(title, bodyHtml, buttons){
+var root=$("modalroot");
+var btns=buttons.map(function(b,i){ return '<button class="btn '+(b.cls||"")+'" data-mi="'+i+'">'+b.t+'</button>';}).join("");
+root.innerHTML='<div class="modal-veil"><div class="modal"><h2>'+title+'</h2>'+bodyHtml+'<div class="btnrow">'+btns+'</div></div></div>';
+var nodes=root.querySelectorAll("[data-mi]");
+for(var i=0;i<nodes.length;i++){ (function(idx){ nodes[idx].onclick=function(){ buttons[idx].fn();};})(i);}
+}
+function closeModal(){ $("modalroot").innerHTML="";}
+
+/* ================= 渲染总入口 ================= */
+function render(){
+if(S && (S.phase==="life"||S.phase==="exam")) assignExamMeta();
+renderTop(); renderThumb();
+var app=$("app");
+if(!S){ app.innerHTML=""; return;}
+if(S.phase==="start") renderStart(app);
+else if(S.phase==="create") renderCreate(app);
+else if(S.phase==="life") renderLife(app);
+else if(S.phase==="exam") renderExam(app);
+else if(S.phase==="career") renderCareer(app);
+else if(S.phase==="end") renderEnd(app);
+window.scrollTo(0,0);
+}
+
+/* ================= 开始页 ================= */
+function renderStart(app){
+var h=hall();
+var hallHtml = h.length? h.slice(0,5).map(function(e){
+return '<div class="hallitem"><span><b>'+esc(e.name)+'</b> · '+esc(e.origin)+'</span><span>'+esc(e.ending)+'（'+e.age+' 岁）</span></div>';
+}).join(""): '<p class="dim">尚无功名留录。你的第一世，从八岁开始。</p>';
+app.innerHTML=
+'<h1 class="title">科举赶考</h1><p class="subtitle">模 拟 器</p>'
++'<div class="rule"><span>十年寒窗</span></div>'
++'<div class="card"><p>八岁开蒙，四科功底——<b>经义、诗赋、时务、杂学</b>——要一科一科地磨。县试、院试、乡试、会试、殿试，五关一关比一关难：主考有性情，策论投错了门路要吃大亏；赶考路上涉水遇盗，带伤进场更是常事。</p>'
++'<p>这不是点点就赢的游戏。盲选答案过不了线，底蕴不够，卷子写得再花哨也是空话。落榜不可怕，可怕的是连落三榜——心境垮了，人就散了。</p>'
++'<p class="dim">进度保存在本机浏览器里，关掉页面下次还能接着读。</p></div>'
++'<div class="btnrow">'
++(hasSave()? '<button class="btn gold block" id="btnContinue">继续上一世</button>':"")
++'<button class="btn primary block" id="btnNew">开启新的一生</button></div>'
++'<div class="card"><h2>历代功名录</h2>'+hallHtml+'</div>';
+var bn=$("btnNew"); if(bn) bn.onclick=function(){ clearSave(); newGame(); S.phase="create"; drawTalents(); render();};
+var bc=$("btnContinue"); if(bc) bc.onclick=function(){ if(load()){ render();}};
+}
+
+/* ================= 创建角色 ================= */
+function drawTalents(){
+S.talentPool=shuffle(TALENTS).slice(0,3);
+}
+function renderCreate(app){
+var step =!S.origin? 1: (!S.talent? 2: 3);
+var html='<h1 class="title" style="font-size:34px">投 胎</h1><div class="rule"><span>第 '+step+' 步</span></div>';
+if(step===1){
+html+='<div class="card"><h2>选一户人家出生</h2><p class="dim">出身决定你的起跑线：银钱、藏书、声望、人情，各有各的难处。</p><div class="choices">'
++ ORIGINS.map(function(o,i){
+return '<button class="choice" data-org="'+i+'"><span class="ct">'+o.name+'</span>'
++'<span class="cd">'+o.desc+'</span>'
++'<span class="cd">学识 '+o.init.xueshi+' · 文采 '+o.init.wencai+' · 体魄 '+o.init.tipo+' · 心境 '+o.init.xinjing+' · 银两 '+o.init.yinliang+' · 声望 '+o.init.shengwang+' · 人情 '+o.init.renqing+'</span>'
++'<span class="cd">经义 '+o.prof.jingyi+' · 诗赋 '+o.prof.shifu+' · 时务 '+o.prof.shiwu+' · 杂学 '+o.prof.zaxue+' ｜ '+o.trait+'</span></button>';
+}).join("")
++'</div></div>';
+} else if(step===2){
+html+='<div class="card"><h2>抓周定天赋</h2><p class="dim">三件抓周物，选一件带走。'+(S.talentRolls>0?'（可换一批，还剩 '+S.talentRolls+' 次）':"（已不可再换）")+'</p><div class="choices">'
++ S.talentPool.map(function(t,i){
+return '<button class="choice" data-tal="'+i+'"><span class="ct">'+t.name+'</span><span class="cd">'+t.desc+'</span></button>';
+}).join("")
++'</div>'
++(S.talentRolls>0? '<div class="btnrow"><button class="btn" id="btnReroll">换一批（剩 '+S.talentRolls+' 次）</button></div>':"")
++'</div>';
+} else {
+html+='<div class="card"><h2>取名</h2><p class="dim">出身：'+S.origin.name+' · 天赋：'+S.talent.name+'</p>'
++'<input type="text" id="inpName" maxlength="6" placeholder="输入姓名，如：沈砚秋" value="'+esc(S.name)+'">'
++'<div class="btnrow"><button class="btn" id="btnRandName">随机一名</button><button class="btn primary" id="btnBegin">八岁开蒙，开始读书</button></div></div>';
+}
+app.innerHTML=html;
+var orgs=app.querySelectorAll("[data-org]");
+for(var i=0;i<orgs.length;i++){ (function(el){ el.onclick=function(){
+var o=ORIGINS[+el.getAttribute("data-org")]; S.origin=o;
+S.xueshi=o.init.xueshi; S.wencai=o.init.wencai; S.tipo=o.init.tipo; S.xinjing=o.init.xinjing;
+S.yinliang=o.init.yinliang; S.shengwang=o.init.shengwang; S.renqing=o.init.renqing;
+S.prof={ jingyi:o.prof.jingyi, shifu:o.prof.shifu, shiwu:o.prof.shiwu, zaxue:o.prof.zaxue};
+render();
+};})(orgs[i]);}
+var tals=app.querySelectorAll("[data-tal]");
+for(var j=0;j<tals.length;j++){ (function(el){ el.onclick=function(){
+S.talent=S.talentPool[+el.getAttribute("data-tal")]; if(!S.name) S.name=pick(NAMES); render();
+};})(tals[j]);}
+var rr=$("btnReroll"); if(rr) rr.onclick=function(){ if(S.talentRolls>0){ S.talentRolls--; drawTalents(); render();}};
+var rn=$("btnRandName"); if(rn) rn.onclick=function(){ S.name=pick(NAMES); render();};
+var bg=$("btnBegin"); if(bg) bg.onclick=function(){
+var v=$("inpName").value.trim(); S.name=v||pick(NAMES);
+S.phase="life";
+logLine('<span class="yr">'+S.age+' 岁</span> '+esc(S.name)+' 出生于'+S.origin.name+'，天赋「'+S.talent.name+'」。束脩已备，开蒙读书。');
+save(); render();
+};
+}
+
+/* ================= 生活（年度行动） ================= */
+function statBar(lab, val){
+var cls = val<=15?"crit":(val<=35?"warn":"");
+return '<div class="stat"><span class="lab">'+lab+'</span><div class="bar"><i class="'+cls+'" style="width:'+clamp(val,0,100)+'%"></i></div><span class="val">'+Math.round(val)+'</span></div>';
+}
+function renderLife(app){
+var ne=nextExam();
+var focusTxt="—";
+if(ne){ focusTxt=ne.exam.focusSub||"（开考前公布）";}
+var profHtml=SUBJECTS.map(function(nm){
+var k=SUBKEY[nm], v=Math.round(S.prof[k]);
+var isFocus = ne && ne.exam.focusSub===nm;
+return '<div class="prof'+(isFocus?" focus":"")+'"><div class="pn">'+nm+(isFocus?" · 本场重点":"")+'</div><div class="pv">'+v+'</div><div class="pbar"><i style="width:'+v+'%"></i></div></div>';
+}).join("");
+var examInfo="";
+if(ne){
+var known = S.knownTemp[ne.exam.id];
+examInfo='<div class="card"><h2>下一场：'+ne.exam.name+'（取「'+ne.exam.title+'」）</h2>'
++'<p>重点科目：<b style="color:var(--red)">'+(ne.exam.focusSub||"未定")+'</b>（该科题目分量加倍） · 录取线：'+(ne.exam.id==="dian"?"按名次定一甲二甲":ne.exam.pass+" 分")+'</p>'
++'<p>主考性情：'+(known? '<b>'+known+'</b>——'+TEMP_DESC[known]: '<b>未明</b>。声望达 40 自动打听得到；结交文友时也可能探得；或在考前花 1 点人情请人打探。策论投错性情，要吃大亏。')+'</p>'
++(ne.ok? '<p class="dim">今年开考。用页面底部朱砂大按钮「入考场」赴考。</p>' : '<p class="dim">'+esc(ne.why)+'。先读书，把功底磨上去。</p>')
++ mockHtml(ne.exam)
++'</div>';
+} else {
+examInfo='<div class="card"><h2>金榜题名</h2><p>五关已过，进士及第。接下来是六年仕途——政绩、清廉、人脉，决定你最终的归宿。</p><div class="btnrow"><button class="btn primary block" id="btnCareer">入仕为官</button></div></div>';
+}
+var injuredHtml = S.injured? '<div class="card" style="border-color:var(--red)"><h2 style="color:var(--red)">带伤在身</h2><p>'+esc(S.injuryReason||"旧伤未愈")+'。带伤赴考临场大打折扣，平日行动收益也受影响。用「调养」把伤养好，别硬撑。</p></div>': "";
+var debtHtml = S._debtBack===true? '<div class="card"><h2>表兄还钱</h2><p>秋后，表兄如约还了 8 两，连本带一封道谢的信。人情这东西，有借有还，才走得远。银两 +8。</p></div>': (S._debtBack===false? '<div class="card"><h2>表兄的钱</h2><p>秋后无音讯，再问时表兄已搬去了外县。那 6 两，当买了个教训。心境微损。</p></div>':"");
+if(S._debtBack===true){ S.yinliang+=8; S._debtBack=null; save();}
+if(S._debtBack===false){ S.xinjing=clamp(S.xinjing-3,0,100); S._debtBack=null; save();}
+
+var acts=[
+{ id:"study", t:"苦读", d:"选定一科专攻一年。功底涨得最快，但耗体魄与心境。", sub:true},
+{ id:"pen", t:"练字", d:"临帖一年。文采 +，卷面先声夺人，心境微涨。", fx:function(){ var g=ri(4,6); if(S.talent==="miaobi") g=Math.round(g*1.4); if(S.talent==="tiebi") g=Math.round(g*1.3); S.wencai=clamp(S.wencai+g,0,100); S.xinjing=clamp(S.xinjing+1,0,100); return "临帖一年，笔下渐有筋骨。文采 +"+g+"。";}},
+{ id:"master", t:"拜师", d:"束脩 6 两，请名师指点。学识与随机一科大涨，声望 +2。", need:{yinliang:6}, fx:function(){ S.yinliang-=6; var g=ri(5,7); if(S.origin.id==="shuxiang") g+=2; S.xueshi=clamp(S.xueshi+g,0,100); var k=pick(["jingyi","shifu","shiwu","zaxue"]); S.prof[k]=clamp(S.prof[k]+4,0,100); S.shengwang+=2; return "名师指点，胜过自己闷头苦读。学识 +"+g+"，"+keyName(k)+" +4，声望 +2。";}},
+{ id:"copy", t:"抄书赚钱", d:"为书肆抄书一年。银两 +5~8，学识微涨，熬眼睛耗体魄。", fx:function(){ var g=ri(5,8); S.yinliang+=g; S.xueshi=clamp(S.xueshi+1,0,100); S.tipo=clamp(S.tipo-3,0,100); return "抄了一年书，眼睛发酸，钱袋鼓了。银两 +"+g+"，学识 +1，体魄 -3。";}},
+{ id:"friends", t:"结交文友", d:"诗会文社走动一年。声望 +，心境 +，或得人情；运气好还能探得主考性情。", fx:function(){ var g=ri(3,5); if(S.talent==="linglong") g=Math.round(g*1.5); S.shengwang+=g; S.xinjing=clamp(S.xinjing+3,0,100); var extra=""; if(Math.random()<0.55){ S.renqing+=1; extra+="席间结下一份善缘，人情 +1。";} var ne2=nextExam(); if(ne2 &&!S.knownTemp[ne2.exam.id] && Math.random()<0.4){ S.knownTemp[ne2.exam.id]=ne2.exam.temp; extra+=" 有文友透露：本场主考性情「"+ne2.exam.temp+"」，记下了。";} return "一年诗酒文会，名声渐起。声望 +"+g+"，心境 +3。"+extra;}},
+{ id:"rest", t:"调养", d:"停课将息一年。体魄 +，心境 +，可治好身上的伤。", fx:function(){ var g=ri(7,10); if(S.talent==="jianlang") g=Math.round(g*1.4); S.tipo=clamp(S.tipo+g,0,100); S.xinjing=clamp(S.xinjing+5,0,100); var healed=""; if(S.injured){ S.injured=false; S.injuryReason=""; healed="身上的伤也养好了，整个人松快下来。";} return "一年粗茶淡饭、早睡早起。体魄 +"+g+"，心境 +5。"+healed;}}
+];
+var actHtml=acts.map(function(a,i){
+var dis = a.need && S.yinliang<a.need.yinliang;
+return '<button class="choice" data-act="'+i+'" '+(dis?"disabled":"")+'><span class="ct">'+a.t+(a.need?'<span class="tag gold">需银 '+a.need.yinliang+' 两</span>':"")+(dis?'<span class="tag red">银两不足</span>':"")+'</span><span class="cd">'+a.d+'</span></button>';
+}).join("");
+var studyRow="";
+if(S._studyPick){
+studyRow='<div class="card"><h3>苦读哪一科？</h3><div class="choices">'
++ SUBJECTS.map(function(nm){ var k=SUBKEY[nm]; return '<button class="choice" data-sub="'+k+'"><span class="ct">'+nm+'（当前 '+Math.round(S.prof[k])+'）</span><span class="cd">'+subDesc(k)+'</span></button>';}).join("")
++'</div><div class="btnrow"><button class="btn ghost" id="btnCancelStudy">作罢</button></div></div>';
+}
+app.innerHTML=
+'<div class="card"><h2>'+S.age+' 岁 · '+rankLine()+'</h2>'
++'<div class="stats">'
++ statBar("学识",S.xueshi)+statBar("文采",S.wencai)+statBar("体魄",S.tipo)+statBar("心境",S.xinjing)
++'</div>'
++'<h3>四科功底 <span class="small">（底蕴 '+diyuan()+' / 30，功底占大头——光靠答题蒙不过线）</span></h3>'
++'<div class="profgrid">'+profHtml+'</div>'
++'<p class="small" style="margin-top:8px">单科功底 ≥ 55，考场上可「翻检记忆」划掉一个错误选项（每场 '+(S.talent==="wengu"?3:2)+' 次）。</p>'
++'</div>'
++ injuredHtml + debtHtml + examInfo
++'<div class="card"><h2>这一年，做什么？</h2><div class="choices">'+actHtml+'</div>'+studyRow+'</div>'
++ resultCardHtml()
++'<div class="card"><h2>岁月记</h2><div class="logbox">'+(S.log.length? S.log.map(function(l){return "<div>"+l+"</div>";}).join(""): '<span class="dim">尚无记录。</span>')+'</div></div>';
+/* 绑定 */
+var nodes=app.querySelectorAll("[data-act]");
+for(var i=0;i<nodes.length;i++){ (function(el){ el.onclick=function(){
+var a=acts[+el.getAttribute("data-act")];
+if(a.sub){ S._studyPick=true; render(); return;}
+doYear(a.fx, a.t);
+};})(nodes[i]);}
+var subs=app.querySelectorAll("[data-sub]");
+for(var j=0;j<subs.length;j++){ (function(el){ el.onclick=function(){
+var k=el.getAttribute("data-sub"); S._studyPick=false; doStudy(k);
+};})(subs[j]);}
+var cs=$("btnCancelStudy"); if(cs) cs.onclick=function(){ S._studyPick=false; render();};
+var bm=$("btnMock"); if(bm) bm.onclick=function(){ doMock();};
+var bp=$("btnProbe"); if(bp) bp.onclick=function(){ doProbe();};
+var bc2=$("btnCareer"); if(bc2) bc2.onclick=function(){ startCareer();};
+}
+function keyName(k){ for(var nm in SUBKEY) if(SUBKEY[nm]===k) return nm; return k;}
+function subDesc(k){
+return { jingyi:"四书五经，科场第一根本。", shifu:"诗律词赋，卷面文采所系。", shiwu:"时政得失，策论的根基。", zaxue:"天文算学农医，无所不包。"}[k];
+}
+function rankLine(){
+var ne=nextExam();
+if(!ne) return "进士及第";
+return RANKS[S.rank]+" · 下一场 "+ne.exam.name;
+}
+function resultCardHtml(){
+if(!S._result) return "";
+var r=S._result;
+return '<div class="card" style="border-color:var(--gold)"><h2>'+esc(r.title)+'</h2><p>'+r.msg+'</p></div>';
+}
+function mockHtml(exam){
+var canMock = S.mockUsedYear!==S.age && S.yinliang>=4;
+var info="";
+if(S.mockInfo && S.mockInfo.forExam===exam.id && S.mockUsedYear===S.age){
+info='<p>模考估分：<b style="color:var(--red)">'+S.mockInfo.est+' 分</b>（录取线 '+exam.pass+'）。最弱一科：<b>'+S.mockInfo.weak+'</b>——考官评语：'+S.mockInfo.comment+'</p>';
+}
+return '<div style="margin-top:10px;border-top:1px dashed var(--line);padding-top:10px">'
++'<b>书院模考</b> <span class="small">花 4 两按真题规格模拟一场，估分并指出最弱科目。每岁一次。</span>'
++ info
++'<div class="btnrow">'
++'<button class="btn" id="btnMock" '+(canMock?"":"disabled")+'>'+(S.mockUsedYear===S.age?"今年已模考":(S.yinliang<4?"银两不足（需 4 两）":"参加模考 · 4 两"))+'</button>'
++(!S.knownTemp[exam.id] && S.renqing>=1? '<button class="btn" id="btnProbe">花 1 点人情打探主考性情</button>':"")
++'</div></div>';
+}
+function doMock(){
+var ne=nextExam(); if(!ne) return;
+if(S.yinliang<4 || S.mockUsedYear===S.age) return;
+S.yinliang-=4; S.mockUsedYear=S.age;
+var est=estimateScore(ne.exam);
+var weak=weakestSubject();
+var comment = est>=ne.exam.pass+8? "底子扎实，临场莫失手即可。": (est>=ne.exam.pass? "在线上下，胜负只在临场一念。": (est>=ne.exam.pass-10? "尚差一口气，重点补「"+weak+"」。":"差得还远，莫要存侥幸，先补「"+weak+"」。"));
+S.mockInfo={ forExam:ne.exam.id, est:est, weak:weak, comment:comment};
+S._result={ title:"模考结果 · "+ne.exam.name, msg:"夫子批完卷子，估分 <b>"+est+"</b> 分（线 "+ne.exam.pass+"）。最弱一科是「"+weak+"」。“"+comment+"”"};
+logLine('<span class="yr">'+S.age+' 岁</span> 参加书院模考（'+ne.exam.name+'），估分 '+est+'，弱科「'+weak+'」。');
+save(); render();
+}
+function doProbe(){
+var ne=nextExam(); if(!ne) return;
+if(S.renqing<1 || S.knownTemp[ne.exam.id]) return;
+S.renqing-=1; S.knownTemp[ne.exam.id]=ne.exam.temp;
+S._result={ title:"打探到了", msg:"托人情请到考场里当差的书吏，酒过三巡，他压低声音：本场主考性情是「<b>"+ne.exam.temp+"</b>」。"+TEMP_DESC[ne.exam.temp]+"策论下笔，心里有数了。"};
+save(); render();
+}
+function weakestSubject(){
+var best=null, bv=1e9;
+for(var nm in SUBKEY){ var v=S.prof[SUBKEY[nm]]; if(v<bv){ bv=v; best=nm;}}
+return best;
+}
+function estimateScore(exam){
+/* 估分：以底蕴 + 平均答对期望粗算，带小幅噪音 */
+var base = diyuan()/30*30; /* 底蕴本身 0-30 */
+var paperExp = 0;
+/* 默写期望：功底越高答对率越高 */
+var rate = clamp(0.25 + profAvg()/130, 0, 0.95);
+paperExp += 40*rate;
+paperExp += 20*clamp(0.35+S.prof.shifu/160,0,1);
+paperExp += 10; /* 策论中性期望 */
+var total = Math.round(base + paperExp*0.7 + ri(-4,4));
+if(S.injured) total-=8;
+return clamp(total, 5, 99);
+}
+
+function doStudy(k){
+var g=ri(6,9);
+if(S.talent==="guomu") g=Math.round(g*1.3);
+if(S.talent==="miaobi" && k==="shifu") g=Math.round(g*1.4);
+if(S.talent==="boya" && (k==="zaxue"||k==="shiwu")) g=Math.round(g*1.4);
+if(S.injured) g=Math.max(2, Math.round(g*0.7));
+S.prof[k]=clamp(S.prof[k]+g,0,100);
+S.xueshi=clamp(S.xueshi+2,0,100);
+var tipoCost = S.talent==="juanwang"? 5:3;
+S.tipo=clamp(S.tipo-tipoCost,0,100);
+if(S.talent!=="juanwang") S.xinjing=clamp(S.xinjing-3,0,100);
+var msg="这一年专攻「"+keyName(k)+"」，晨读暮抄，功底 +"+g+"，学识 +2。体魄 -"+tipoCost+(S.talent==="juanwang"?"":"，心境 -3")+"。";
+advanceYear(msg, "苦读 · "+keyName(k));
+}
+function doYear(fx, title){
+var r=applyFx(fx);
+advanceYear(r.msg, title);
+}
+function advanceYear(msg, title){
+logLine('<span class="yr">'+S.age+' 岁</span> '+msg);
+S._result={ title:S.age+" 岁 · "+title, msg:msg};
+/* 冷却递减 */
+for(var k in S.cooldown){ if(S.cooldown[k]>0) S.cooldown[k]--;}
+/* 为下一场考试定重点科目与主考（每岁刷新未考的） */
+assignExamMeta();
+S.age++;
+/* 随机事件 45% */
+if(Math.random()<0.45 &&!S.dead){
+var ev=pick(EVENTS); S._pendingEvent=ev;
+} else { S._pendingEvent=null;}
+/* 终局检查 */
+if(S.tipo<=0){ endGame("病殁","积劳成疾");}
+else if(S.xinjing<=0){ endGame("弃笔归乡","心境崩摧");}
+else if(S.age>=60 && S.rank<3){ endGame("落第终老","六十无功名");}
+save(); render();
+if(S._pendingEvent && S.phase==="life"){ showEvent(S._pendingEvent); S._pendingEvent=null;}
+}
+function assignExamMeta(){
+var ne=null;
+for(var i=0;i<EXAMS.length;i++){ if(S.rank===EXAMS[i].needRank){ ne=EXAMS[i]; break; } }
+if(!ne) return;
+if(!S.examMeta || S.examMeta.rank!==S.rank){
+S.examMeta={ rank:S.rank, focus:pick(SUBJECTS), temp:pick(TEMPS) };
+delete S.knownTemp[ne.id];
+}
+ne.focusSub=S.examMeta.focus; ne.temp=S.examMeta.temp;
+if(S.shengwang>=40 && !S.knownTemp[ne.id]) S.knownTemp[ne.id]=ne.temp;
+}
+function showEvent(ev){
+var btns=ev.choices.map(function(c,i){
+var dis = c.need && S.yinliang<c.need.yinliang;
+return { t:c.t+(dis?"（银两不足）":""), cls: i===0?"primary":"", dis:dis, fn:function(){
+if(dis) return;
+var r=applyFx(c.fx);
+closeModal();
+logLine('<span class="yr">'+S.age+' 岁</span> '+r.msg);
+S._result={ title:ev.title, msg:r.msg};
+if(S.tipo<=0 && S.phase==="life") endGame("病殁","积劳成疾");
+else if(S.xinjing<=0 && S.phase==="life") endGame("弃笔归乡","心境崩摧");
+save(); render();
+}};
+});
+var body='<p>'+ev.text+'</p>' + ev.choices.map(function(c,i){ return '<p class="dim">'+(i+1)+'. '+esc(c.t)+'——'+esc(c.d)+'</p>';}).join("");
+showModal(ev.title, body, btns.filter(function(b){ return!b.dis || true;}));
+/* 禁用银两不足的按钮 */
+var nodes=$("modalroot").querySelectorAll("[data-mi]");
+btns.forEach(function(b,i){ if(b.dis && nodes[i]){ nodes[i].disabled=true;}});
+}
+
+/* ================= 考试引擎 ================= */
+function buildQuestions(exam){
+var lvl = EXAMS.indexOf(exam); /* 0..4 */
+var targetD = [1,2,2,3,3][lvl];
+var focus=exam.focusSub;
+function pickQ(sub, td, used){
+var pool=QUESTIONS.filter(function(q){ return q.sub===sub && used.indexOf(q)<0;});
+pool.sort(function(a,b){ return Math.abs(a.d-td)-Math.abs(b.d-td) || Math.random()-0.5;});
+return pool[0]||null;
+}
+function withShuffled(q){
+var idx=q.opts.map(function(_,i){ return i;});
+idx=shuffle(idx);
+return { sub:q.sub, d:q.d, q:q.q, src:q.src,
+opts: idx.map(function(i){ return q.opts[i];}),
+ans: idx.indexOf(q.ans), focus: q.sub===focus};
+}
+var used=[], qs=[];
+var q1=pickQ(focus, targetD, used); if(q1){ used.push(q1); qs.push(withShuffled(q1));}
+var q2=pickQ(focus, Math.min(3,targetD+ (lvl>=2?1:0)), used); if(q2){ used.push(q2); qs.push(withShuffled(q2));}
+var others=SUBJECTS.filter(function(s){ return s!==focus;});
+var q3=pickQ(pick(others), targetD, used); if(q3){ used.push(q3); qs.push(withShuffled(q3));}
+var dz=shuffle(DUIZI).slice(0,2).map(function(d){
+var kinds=[{k:"good",t:d.good},{k:"neat",t:d.neat},{k:"bad",t:d.bad}];
+return { duizi:true, up:d.up, note:d.note, opts:shuffle(kinds)};
+});
+var ce=pick(CELUN);
+return { mcq:qs, duizi:dz, celun:ce};
+}
+function startExam(exam){
+S._travelMod=0;
+EXAM={ exam:exam, step: exam.travel? "travel":"paper",
+travelEv: pick(TRAVEL), data: buildQuestions(exam),
+qi:0, memUses: (S.talent==="wengu"?3:2), elim:{}, answered:false,
+mcqEarn:0, mcqMax:0, dzEarn:0, essayPts:null, essayNote:"", presentMod:null, presentDone:false,
+detail:[]};
+S.phase="exam"; S.examsTaken++;
+save(); render();
+}
+function renderExam(app){
+var e=EXAM.exam;
+var head='<div class="examhead"><div class="et">'+e.name+'</div>'
++'<p class="small">重点科目：<b style="color:var(--red)">'+e.focusSub+'</b>（分量加倍） · 主考性情：'
++(S.knownTemp[e.id]? '<b>'+S.knownTemp[e.id]+'</b>': '未明')+' · 底蕴 '+diyuan()
++(S.injured? ' · <b style="color:var(--red)">带伤赴考</b>':"")+'</p></div>';
+if(EXAM.step==="travel") return renderTravel(app, head);
+if(EXAM.step==="paper") return renderPaper(app, head);
+if(EXAM.step==="present") return renderPresent(app, head);
+if(EXAM.step==="essay") return renderEssay(app, head);
+if(EXAM.step==="result") return renderExamResult(app, head);
+}
+function renderTravel(app, head){
+var ev=EXAM.travelEv;
+app.innerHTML=head+'<div class="card"><h2>赶考 · '+ev.title+'</h2><p>'+ev.text+'</p><div class="choices">'
++ ev.choices.map(function(c,i){
+var dis=c.need && S.yinliang<c.need.yinliang;
+return '<button class="choice" data-tv="'+i+'" '+(dis?"disabled":"")+'><span class="ct">'+c.t+(dis?'<span class="tag red">银两不足</span>':"")+'</span><span class="cd">'+c.d+'</span></button>';
+}).join("")
++'</div><div id="tvResult"></div></div>';
+var nodes=app.querySelectorAll("[data-tv]");
+for(var i=0;i<nodes.length;i++){ (function(el){ el.onclick=function(){
+var c=ev.choices[+el.getAttribute("data-tv")];
+var msg=c.fx();
+logLine('<span class="yr">'+S.age+' 岁</span> '+msg);
+$("tvResult").innerHTML='<div class="explain"><b>结果</b>　'+msg+'</div><div class="btnrow"><button class="btn primary block" id="btnToPaper">进考场，领卷</button></div>';
+var all=app.querySelectorAll("[data-tv]"); for(var j=0;j<all.length;j++) all[j].disabled=true;
+el.classList.add("picked");
+$("btnToPaper").onclick=function(){ EXAM.step="paper"; save(); render();};
+};})(nodes[i]);}
+}
+function currentPaperItem(){
+var items=EXAM.data.mcq.map(function(q){ return {type:"mcq", q:q};})
+.concat(EXAM.data.duizi.map(function(d){ return {type:"duizi", q:d};}));
+return items[EXAM.qi]||null;
+}
+function renderPaper(app, head){
+var item=currentPaperItem();
+if(!item){ EXAM.step="present"; render(); return;}
+var total=EXAM.data.mcq.length+EXAM.data.duizi.length;
+var prog='<p class="small">笔试 · 第 '+(EXAM.qi+1)+' / '+total+' 题 · 翻检记忆剩余 '+EXAM.memUses+' 次</p>';
+if(item.type==="mcq"){
+var q=item.q;
+var dName=["","易","中","难"][q.d];
+var canMem = S.prof[SUBKEY[q.sub]]>=55 && EXAM.memUses>0 &&!EXAM.elim[EXAM.qi] &&!EXAM.answered;
+app.innerHTML=head+'<div class="qcard">'+prog
++'<div class="qmeta"><span class="tag gold">'+q.sub+'</span><span class="tag">难度 · '+dName+'</span>'
++(q.focus? '<span class="tag red">重点科目 · 分量加倍</span>':"")+'</div>'
++'<div class="qtext">'+q.q.replace("____",'<span class="blank">＿＿＿＿</span>')+'</div>'
++'<div class="choices">'
++ q.opts.map(function(o,i){
+var elimd = EXAM.elim[EXAM.qi]===i;
+return '<button class="choice'+(elimd?" eliminated":"")+'" data-opt="'+i+'" '+(EXAM.answered?"disabled":"")+'><span class="ct">'+["甲","乙","丙","丁"][i]+'．'+o+'</span></button>';
+}).join("")
++'</div><div id="qResult"></div>'
++ (canMem? '<div class="btnrow"><button class="btn" id="btnMem">翻检记忆（'+q.sub+'功底 '+Math.round(S.prof[SUBKEY[q.sub]])+' ≥ 55，划掉一个错项）</button></div>':"")
++'</div>';
+bindMcq(app, q);
+} else {
+var d=item.q;
+app.innerHTML=head+'<div class="qcard">'+prog
++'<div class="qmeta"><span class="tag gold">对对子</span><span class="tag">诗赋</span><span class="tag red">绝妙 3 分险 · 工整 2 分稳</span></div>'
++'<div class="qtext">上联：'+d.up+'</div>'
++'<p class="dim">选下联。出「绝妙」联得 3 分，但要过文采与诗赋的检定，不过只得 1 分；「工整」联稳得 2 分；败笔 0 分。</p>'
++'<div class="choices">'
++ d.opts.map(function(o,i){
+return '<button class="choice" data-dz="'+i+'" '+(EXAM.answered?"disabled":"")+'><span class="ct">'+o.t+'</span></button>';
+}).join("")
++'</div><div id="qResult"></div></div>';
+bindDuizi(app, d);
+}
+}
+function nextQuestionBtn(){
+return '<div class="btnrow"><button class="btn primary block" id="btnNextQ">下一题</button></div>';
+}
+function bindNext(){
+var b=$("btnNextQ"); if(b) b.onclick=function(){ EXAM.qi++; EXAM.answered=false; save(); render();};
+}
+function bindMcq(app, q){
+var mem=$("btnMem");
+if(mem) mem.onclick=function(){
+var wrong=[]; q.opts.forEach(function(_,i){ if(i!==q.ans) wrong.push(i);});
+EXAM.elim[EXAM.qi]=pick(wrong); EXAM.memUses--; save(); render();
+toast("翻检记忆：划掉了一个错项");
+};
+var nodes=app.querySelectorAll("[data-opt]");
+for(var i=0;i<nodes.length;i++){ (function(el){ el.onclick=function(){
+if(EXAM.answered) return; EXAM.answered=true;
+var idx=+el.getAttribute("data-opt");
+var base=[0,8,12,16][q.d];
+var max=base*(q.focus?2:1);
+var earn=0;
+if(idx===q.ans){ earn=max;}
+EXAM.mcqEarn+=earn; EXAM.mcqMax+=max;
+EXAM.detail.push({ t:q.sub+"·默写", earn:earn, max:max});
+var all=app.querySelectorAll("[data-opt]");
+for(var j=0;j<all.length;j++){ all[j].disabled=true; if(+all[j].getAttribute("data-opt")===q.ans) all[j].classList.add("picked");}
+$("qResult").innerHTML='<div class="verdict '+(idx===q.ans?"ok":"no")+'">'+(idx===q.ans? "答对了，得 "+earn+" 分":"答错了，此题 0 分")+'</div>'
++'<div class="explain"><b>出处讲义</b>　'+q.src+'</div>'+nextQuestionBtn();
+bindNext();
+};})(nodes[i]);}
+}
+function bindDuizi(app, d){
+var nodes=app.querySelectorAll("[data-dz]");
+for(var i=0;i<nodes.length;i++){ (function(el){ el.onclick=function(){
+if(EXAM.answered) return; EXAM.answered=true;
+var o=d.opts[+el.getAttribute("data-dz")];
+var pts=0, note="";
+if(o.k==="good"){
+var power=S.wencai + S.prof.shifu*0.6;
+if(power>=52){ pts=3; note="绝妙！文采与诗赋功底都跟得上，这联出得起。";}
+else { pts=1; note="心向绝妙，功力未逮——对仗虽巧，气韵差了一截，只得 1 分。下回先练诗赋。";}
+} else if(o.k==="neat"){ pts=2; note="工整稳妥，2 分落袋。";}
+else { pts=0; note="败笔。意境与上联全不相属，0 分。";}
+EXAM.dzEarn+=pts;
+EXAM.detail.push({ t:"对对子", earn:pts, max:3});
+var all=app.querySelectorAll("[data-dz]"); for(var j=0;j<all.length;j++) all[j].disabled=true;
+el.classList.add("picked");
+$("qResult").innerHTML='<div class="verdict '+(pts>=2?"ok":"no")+'">得 '+pts+' 分</div><p style="line-height:1.8">'+note+'</p>'
++'<div class="explain"><b>讲义</b>　'+d.note+'</div>'+nextQuestionBtn();
+bindNext();
+};})(nodes[i]);}
+}
+function renderPresent(app, head){
+var injured=S.injured;
+var goldW = injured? 5:9; /* 金区半宽 % */
+var okW = injured? 16:22; /* 良区半宽 % */
+var c=50;
+app.innerHTML=head+'<div class="qcard"><p class="small">呈卷 · 临场</p>'
++'<h2 style="margin:4px 0">呈卷定时</h2>'
++'<p style="line-height:1.85">卷子写完，还要呈到主考案前。手稳心定，落在正中金区，考官先有三分好印象；手忙脚乱落在边缘，印象分全无。'
++(injured? '<b style="color:var(--red)">你带伤在身，手微微发抖，金区更窄，指针也更快。</b>':"")+'</p>'
++'<div class="timing"><div class="track">'
++'<div class="zone-bad" style="left:0;width:'+(c-okW-14)+'%"></div>'
++'<div class="zone-bad" style="left:'+(c+okW+14)+'%;width:'+(100-(c+okW+14))+'%"></div>'
++'<div class="zone-ok" style="left:'+(c-okW)+'%;width:'+(okW*2)+'%"></div>'
++'<div class="zone-gold" style="left:'+(c-goldW)+'%;width:'+(goldW*2)+'%"></div>'
++'<div class="needle" id="needle" style="left:0%"></div>'
++'</div><div class="tlabels"><span>失手</span><span>仓促</span><span>稳妥</span><span>正中</span><span>稳妥</span><span>仓促</span><span>失手</span></div></div>'
++'<div id="presentResult">'
++(EXAM.presentDone
+? '<div class="verdict '+(EXAM.presentMod>=3?"ok":(EXAM.presentMod<0?"no":""))+'">临场修正 '+(EXAM.presentMod>=0?"+":"")+EXAM.presentMod+'</div><div class="btnrow"><button class="btn primary block" id="btnToEssay">呈卷已毕 · 写策论</button></div>'
+: '<div class="btnrow"><button class="btn primary block" id="btnStop">呈 卷</button></div>')
++'</div></div>';
+var be=$("btnToEssay"); if(be) be.onclick=function(){ EXAM.step="essay"; save(); render();};
+if(!EXAM.presentDone){
+var period = injured? 950:1350; /* 半程毫秒 */
+EXAM._t0=performance.now(); EXAM._pos=0;
+var needle=$("needle");
+function frame(now){
+if(!EXAM || EXAM.step!=="present" || EXAM.presentDone) return;
+var t=((now-EXAM._t0)%(period*2))/(period*2);
+var pos = t<0.5? t*2: 2-t*2;
+EXAM._pos=pos;
+if(needle) needle.style.left=(pos*100)+"%";
+requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+$("btnStop").onclick=function(){
+EXAM.presentDone=true;
+var p=EXAM._pos*100, dist=Math.abs(p-50);
+var mod;
+if(dist<=goldW) mod=6; else if(dist<=okW) mod=3; else if(dist<=okW+14) mod=-3; else mod=-6;
+if(S.talent==="linwei" && mod<0) mod=Math.ceil(mod/2);
+EXAM.presentMod=mod;
+save(); render();
+};
+}
+}
+function renderEssay(app, head){
+var ce=EXAM.data.celun, e=EXAM.exam;
+var known=S.knownTemp[e.id];
+app.innerHTML=head+'<div class="qcard"><p class="small">策论 · 一题定乾坤（满分 20）</p>'
++'<div class="qtext" style="font-size:16.5px">'+ce.topic+'</div>'
++'<p class="dim">主考性情：'+(known? '<b>'+known+'</b>——'+TEMP_DESC[known]: '<b>未明</b>。投对性情满分；投错门路，反受其害（负分）。华丽险策靠文采吃饭，文采 &lt; 55 强写必砸。')+'</p>'
++'<div class="choices">'
++ shuffle(ce.opts).map(function(o,i){
+return '<button class="choice" data-ce="'+i+'" data-style="'+o.style+'" data-pts="'+o.pts+'" data-need="'+(o.needWencai||0)+'"><span class="ct">'+o.t+'</span><span class="cd">'+o.d+'</span></button>';
+}).join("")
++'</div><div id="ceResult"></div></div>';
+/* 注意：shuffle 后需保留映射——改用 EXAM 存储 */
+var nodes=app.querySelectorAll("[data-ce]");
+/* 重新按 DOM 顺序读取选项数据 */
+var domOpts=[];
+for(var i=0;i<nodes.length;i++){
+domOpts.push({ style:nodes[i].getAttribute("data-style"), pts:+nodes[i].getAttribute("data-pts"), need:+nodes[i].getAttribute("data-need")});
+}
+EXAM._ceDom=domOpts;
+for(var j=0;j<nodes.length;j++){ (function(el, idx){ el.onclick=function(){
+if(EXAM.essayPts!==null) return;
+var o=EXAM._ceDom[idx], temp=e.temp, pts, note;
+if(o.style==="华丽"){
+if(S.wencai>=(o.need||55)){ pts=14; note="辞藻压住了场面。主考性情虽不完全对路，也挑不出大错——14 分。";}
+else { pts=0; note="文采不足强写华丽，通篇堆砌。主考批了四个字：「浮而不实」。0 分。";}
+} else if(o.style===temp){ pts=o.pts; note="正中主考下怀！这篇策论的路数，恰是「"+temp+"」的主考最想看到的。满分 "+pts+"。";}
+else { pts=-6; note="投错了性情：你写的是「"+o.style+"」的路数，本场主考却是「"+temp+"」。主考越看越摇头——反噬，-6 分。";}
+EXAM.essayPts=pts; EXAM.essayNote=note;
+var all=app.querySelectorAll("[data-ce]"); for(var k=0;k<all.length;k++) all[k].disabled=true;
+el.classList.add("picked");
+$("ceResult").innerHTML='<div class="verdict '+(pts>0?"ok":"no")+'">策论得 '+(pts>=0?pts:pts)+' 分</div><p style="line-height:1.85">'+note+'</p>'
++'<div class="btnrow"><button class="btn primary block" id="btnResult">揭 榜</button></div>';
+$("btnResult").onclick=function(){ finishExam();};
+};})(nodes[j], j);}
+}
+function finishExam(){
+var e=EXAM.exam;
+var mcqPart = EXAM.mcqMax>0? (EXAM.mcqEarn/EXAM.mcqMax)*40: 0;
+var dzPart = (EXAM.dzEarn/6)*20;
+var essay = EXAM.essayPts||0;
+var dy = diyuan();
+var raw = mcqPart + dzPart + essay + dy; /* 满分约 110 */
+var score = Math.round(raw*100/110);
+var present = EXAM.presentMod||0;
+if(S.talent==="tiebi") present+=3;
+var injPen = S.injured? (S.talent==="linwei"? -4: -8): 0;
+var travel = S._travelMod||0;
+var total = clamp(score + present + injPen + travel, 0, 100);
+EXAM.finalScore=total;
+EXAM.breakdown={ mcq:Math.round(mcqPart*10)/10, dz:Math.round(dzPart*10)/10, essay:essay, dy:dy, present:present, injPen:injPen, travel:travel};
+S.bestScore=Math.max(S.bestScore, total);
+EXAM.step="result";
+/* 结算 */
+if(e.id==="dian"){
+var rankName = total>=88? "状元": total>=80? "榜眼": total>=72? "探花": total>=55? "二甲进士": "三甲同进士";
+EXAM.passed=true; EXAM.rankName=rankName;
+S.rank=5; S.failStreak=0; S.dianRank=rankName;
+logLine('<span class="yr">'+S.age+' 岁</span> 殿试得 '+total+' 分，钦点！');
+} else if(total>=e.pass){
+EXAM.passed=true;
+S.rank=e.gainRank; S.failStreak=0;
+logLine('<span class="yr">'+S.age+' 岁</span> '+e.name+'得 '+total+' 分（线 '+e.pass+'），高中！得功名「'+e.title+'」。');
+} else {
+EXAM.passed=false;
+S.failStreak++; S.totalFails++;
+S.cooldown[e.id]=e.cycle;
+var dmg=6+4*S.failStreak;
+S.xinjing=clamp(S.xinjing-dmg,0,100);
+EXAM.failDmg=dmg;
+logLine('<span class="yr">'+S.age+' 岁</span> '+e.name+'得 '+total+' 分（线 '+e.pass+'），落榜。连落 '+S.failStreak+' 榜，心境 -'+dmg+'。');
+}
+S.examMeta=null;
+save(); render();
+}
+function renderExamResult(app, head){
+var e=EXAM.exam, b=EXAM.breakdown;
+var passed=EXAM.passed;
+var html=head+'<div class="card"><h2 class="center" style="font-size:24px;color:'+(passed?"var(--good)":"var(--bad)")+'">'
++(e.id==="dian"? "殿试 · "+EXAM.rankName: (passed? e.name+" · 高中":""+e.name+" · 落榜"))+'</h2>'
++'<p class="center" style="font-size:30px;font-weight:900;margin:6px 0">'+EXAM.finalScore+' <span class="small">分</span></p>'
++(e.id!=="dian"? '<p class="center dim">录取线 '+e.pass+' 分</p>':"")
++'<div class="logbox" style="max-height:none">'
++'<div>默写填空：'+b.mcq+' / 40</div>'
++'<div>对对子：'+b.dz+' / 20</div>'
++'<div>策论：'+b.essay+' / 20 —— '+esc(EXAM.essayNote)+'</div>'
++'<div>底蕴（学识文采＋四科功底）：'+b.dy+' / 30</div>'
++'<div>呈卷临场：'+(b.present>=0?"+":"")+b.present+(b.travel? ' · 赶考修正 '+(b.travel>=0?"+":"")+b.travel:"")+(b.injPen? ' · 带伤赴考 '+b.injPen:"")+'</div>'
++'</div>';
+if(!passed && e.id!=="dian"){
+html+='<p>落榜了。下科 '+e.name+' 在 '+e.cycle+' 年后。心境受损 '+EXAM.failDmg+' 点（连落之榜，伤得越重）。'
++(S.failStreak>=2? '<b style="color:var(--red)">再落一榜，便是三连落第——人生的岔路口。</b>':"")+'</p>';
+}
+if(passed && e.id!=="dian"){
+html+='<p>放榜之日，鞭炮声里你的名字被唱了三遍。新功名：<b>'+e.title+'</b>。下一场考试的重点科目与主考性情，将另行打探。</p>';
+}
+if(e.id==="dian"){
+html+='<p>金殿唱名，你的名字响彻大殿：<b>'+EXAM.rankName+'</b>。十年寒窗，到此为止。接下来，是六年仕途。</p>';
+}
+html+='<div class="btnrow"><button class="btn primary block" id="btnBackLife">'+(e.id==="dian"?"入仕之前 · 回顾此生":"回到日常")+'</button></div></div>';
+app.innerHTML=html;
+$("btnBackLife").onclick=function(){
+EXAM=null;
+if(S.failStreak>=3){
+/* 人生岔路口 */
+S.phase="life"; save(); render();
+showModal("三连落第 · 人生岔路口",
+"<p>三榜连落。窗下十年的书，一摞一摞码在墙角，像一场不肯醒的梦。今夜你必须选一条路：</p>",
+[ { t:"归乡设馆，收束此生", fn:function(){
+closeModal(); endGame("归乡设馆","三连落第后归乡");
+}},
+{ t:"烧卷再战", cls:"primary", fn:function(){
+S.xueshi=clamp(S.xueshi-6,0,100);
+for(var k in S.prof) S.prof[k]=clamp(S.prof[k]-3,0,100);
+S.xinjing=45; S.failStreak=0;
+logLine('<span class="yr">'+S.age+' 岁</span> 三连落第之夜，你把旧卷付之一炬，立誓再战。学识 -6，四科各 -3，心境重整为 45。');
+closeModal(); save(); render(); toast("烧卷再战 · 心境重整");
+}}]);
+return;
+}
+if(S.xinjing<=0){ endGame("弃笔归乡","心境崩摧"); return;}
+S.phase = (S.rank>=5)? "life":"life";
+save(); render();
+};
+}
+
+/* ================= 仕途 ================= */
+function startCareer(){
+C={ year:0,
+zhengji: 30 + Math.floor(S.shengwang/3),
+qinglian: 60,
+renmai: 20 + S.renqing*3 + Math.floor(S.shengwang/4),
+evIdx: ri(0, CAREER_EVENTS.length-1), done:false};
+S.phase="career"; S.careerStarted=true;
+logLine('<span class="yr">'+S.age+' 岁</span> 入仕。授外官一任，六年考成定终身。当年结下的人情 '+S.renqing+' 点，化作人脉根基。');
+save(); render();
+}
+function renderCareer(app){
+if(!C){ startCareer(); return;}
+if(C.done){ render(); return;}
+var ev=CAREER_EVENTS[C.evIdx % CAREER_EVENTS.length];
+app.innerHTML='<div class="card"><h2>仕途 · 第 '+(C.year+1)+' 年 / 共 6 年</h2>'
++'<div class="stats">'
++ statBar("政绩",C.zhengji)+statBar("清廉",C.qinglian)+statBar("人脉",C.renmai)+statBar("体魄",S.tipo)
++'</div>'
++'<p class="small">银两 '+S.yinliang+' · 人情余 '+S.renqing+'（已折入人脉）</p></div>'
++'<div class="card"><h2>'+ev.title+'</h2><p>'+ev.text+'</p><div class="choices">'
++ ev.choices.map(function(c,i){ return '<button class="choice" data-cv="'+i+'"><span class="ct">'+c.t+'</span><span class="cd">'+c.d+'</span></button>';}).join("")
++'</div><div id="cvResult"></div></div>'
++ resultCardHtml()
++'<div class="card"><h2>官箴</h2><p class="dim">政绩 ≥ 75 且人脉 ≥ 55，可望拜相；政绩 ≥ 60 可至巡抚；清廉 ≥ 75 是清官致仕；清廉见底（≤ 0）或风声太紧，则获罪抄家。六年期满，尘埃落定。</p></div>';
+var nodes=app.querySelectorAll("[data-cv]");
+for(var i=0;i<nodes.length;i++){ (function(el){ el.onclick=function(){
+var c=ev.choices[+el.getAttribute("data-cv")];
+var msg=c.fx();
+C.zhengji=clamp(C.zhengji,0,100); C.qinglian=clamp(C.qinglian,0,100); C.renmai=clamp(C.renmai,0,100);
+S.age++;
+logLine('<span class="yr">仕途第 '+(C.year+1)+' 年</span> '+msg);
+S._result={ title:"仕途第 "+(C.year+1)+" 年 · "+ev.title, msg:msg};
+C.year++;
+/* 获罪判定 */
+if(C.qinglian<=0){ endGame("获罪抄家","清廉见底，东窗事发"); return;}
+if(C.qinglian<25 && Math.random()<0.3){ endGame("获罪抄家","御史风闻奏事"); return;}
+if(S.tipo<=0){ endGame("病殁","积劳成疾"); return;}
+if(C.year>=6){ finishCareer(); return;}
+C.evIdx = (C.evIdx + ri(1, CAREER_EVENTS.length-1)) % CAREER_EVENTS.length;
+save(); render();
+};})(nodes[i]);}
+}
+function finishCareer(){
+C.done=true;
+var title, reason;
+if(C.zhengji>=75 && C.renmai>=55){ title="拜相"; reason="位极人臣";}
+else if(C.zhengji>=60){ title="巡抚一方"; reason="封疆大吏";}
+else if(C.qinglian>=75){ title="清官致仕"; reason="两袖清风，百姓立碑";}
+else if(C.zhengji>=40){ title="平安致仕"; reason="无大功，亦无大过";}
+else { title="闲居终老"; reason="宦海沉浮，归于平淡";}
+endGame(title, reason);
+}
+
+/* ================= 结局 ================= */
+var ENDING_TEXT={
+"病殁":"积劳成疾，药石无灵。书案上的卷子写了一半，墨迹未干，人已长辞。这一世的功名，停在了未完的那一页。",
+"弃笔归乡":"又是一个放榜日。你站在榜下很久，忽然把笔折了。回乡的路上你想通了：有些门，敲一辈子也敲不开。余生，你在村口的老槐树下教孩子认字。",
+"落第终老":"六十岁了。最后一场考试，你连考棚的门槛都迈得费劲。这一生考了又落、落了又考，终究没等到自己的名字。乡里人提起你，会说：那是个读书读了一辈子的人。",
+"归乡设馆":"你回到家乡，办起一间私塾。束脩收得极低，穷孩子没钱，拿两个鸡蛋也行。三十年后，你的学生里出了两个举人、一个进士——他们回来磕头时，你正在给新学生讲「学而时习之」。",
+"获罪抄家":"东窗事发。锁链声响起的那个清晨，你忽然想起少年时在破庙里温书的夜晚。抄没家产的清单上，排在第一位的，是你那套《四书集注》。",
+"拜相":"六年考成之后又是多年经营，你一步步走到了文臣的顶点。入阁那日，你回头望了一眼来路：破庙的火光、渡口的冷水、榜下的眼泪——都在身后了。",
+"巡抚一方":"你外放巡抚，总督一省军政。治河、赈灾、清盐政，当年策论里写的字，一句句都变成了要做的事。百姓说你是个好官，这比圣旨更重。",
+"清官致仕":"致仕那日，你只有两口箱子：一箱书，一箱换洗衣裳。百姓在城门口跪送十里，抬着一块「清风两袖」的匾。你这一生没攒下银子，攒下了人心。",
+"平安致仕":"你平平稳稳做满了任期，无大功无大过，致仕回乡。含饴弄孙之余，你把这一生的科场见闻写成一本薄薄的册子，留给孙辈看。",
+"闲居终老":"仕途平淡收场。你回乡买了几亩薄田，读书种地，偶尔给子侄讲讲当年赶考路上的盗匪与风雪。故事讲到最后，总要叹一句：也不算白活。"
+};
+function endGame(title, reason){
+if(S.dead) return;
+S.dead=true; S.phase="end"; S.ending={ title:title, reason:reason, age:S.age};
+addHall({ name:S.name, origin:S.origin? S.origin.name:"", ending:title, age:S.age, date:new Date().toISOString().slice(0,10)});
+clearSave();
+render();
+}
+function lifeSummaryText(){
+var rankTxt = S.dianRank? "殿试钦点「"+S.dianRank+"」": "止步于「"+RANKS[S.rank]+"」";
+return S.name+"，"+(S.origin?S.origin.name:"")+"出身，天赋「"+(S.talent?S.talent.name:"")+"」。八岁开蒙，一生应试 "+S.examsTaken+" 场，最高卷面 "+S.bestScore+" 分，"+rankTxt+"。"+S.age+" 岁结局：——"+(S.ending?S.ending.reason:"")+"。";
+}
+function renderEnd(app){
+var e=S.ending||{title:"—",reason:""};
+var careerHtml = C? '<div>仕途六年：政绩 '+Math.round(C.zhengji)+' · 清廉 '+Math.round(C.qinglian)+' · 人脉 '+Math.round(C.renmai)+'</div>':"";
+app.innerHTML='<div class="rule"><span>功 名 录</span></div>'
++'<div class="endcard"><div class="small">'+esc(S.name)+' · '+(S.origin?esc(S.origin.name):"")+' · 天赋「'+(S.talent?esc(S.talent.name):"")+'」</div>'
++'<div class="rank">'+e.title+'</div>'
++'<div class="small">'+e.reason+' · 享年/终年 '+S.age+' 岁</div>'
++'<div class="life"><p>'+(ENDING_TEXT[e.title]||"")+'</p>'
++'<div>一生应试 '+S.examsTaken+' 场 · 最高卷面 '+S.bestScore+' 分 · 最终功名 '+(S.dianRank? S.dianRank: RANKS[S.rank])+'</div>'
++ careerHtml
++'<div>四科功底：经义 '+Math.round(S.prof.jingyi)+' · 诗赋 '+Math.round(S.prof.shifu)+' · 时务 '+Math.round(S.prof.shiwu)+' · 杂学 '+Math.round(S.prof.zaxue)+'</div>'
++'</div></div>'
++'<div class="btnrow"><button class="btn gold" id="btnCopy">复制功名录</button><button class="btn" id="btnHall3">历代功名录</button><button class="btn primary" id="btnAgain">再来一世</button></div>'
++'<div class="card"><h2>这一生的岁月记</h2><div class="logbox" style="max-height:340px">'+S.log.slice().reverse().map(function(l){return "<div>"+l+"</div>";}).join("")+'</div></div>';
+$("btnCopy").onclick=function(){
+var txt=""+lifeSummaryText();
+function done(){ toast("功名录已复制");}
+if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(txt); done();});}
+else { fallbackCopy(txt); done();}
+};
+$("btnHall3").onclick=function(){ showHall();};
+$("btnAgain").onclick=function(){ newGame(); S.phase="create"; drawTalents(); render();};
+}
+function fallbackCopy(txt){
+var ta=document.createElement("textarea"); ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0";
+document.body.appendChild(ta); ta.select();
+try{ document.execCommand("copy");}catch(e){}
+document.body.removeChild(ta);
+}
+function showHall(){
+var h=hall();
+var body = h.length? h.map(function(e){
+return '<div class="hallitem"><span><b>'+esc(e.name)+'</b> · '+esc(e.origin)+'</span><span>'+esc(e.ending)+'（'+e.age+' 岁）</span></div>';
+}).join(""): '<p class="dim">尚无记录。</p>';
+showModal("历代功名录", body, [{ t:"关闭", fn:function(){ closeModal();}}]);
+}
+
+/* ================= 初始化 ================= */
+function hasSave(){
+try{ return!!localStorage.getItem(SAVE_KEY);}catch(e){ return false;}
+}
+(function init(){
+newGame();
+S.phase="start";
+render();
+})();
+</script>
+</body>
+</html>
