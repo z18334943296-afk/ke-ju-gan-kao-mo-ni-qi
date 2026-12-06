@@ -613,11 +613,11 @@
 
 /* ================= 考试配置 ================= */
 var EXAMS = [
-{ id:"xian", name:"县试", needRank:0, minAge:10, cycle:1, pass:52, travel:false, gainRank:1, title:"童生"},
-{ id:"yuan", name:"院试", needRank:1, minAge:12, cycle:2, pass:60, travel:true, gainRank:2, title:"秀才"},
-{ id:"xiang", name:"乡试", needRank:2, minAge:15, cycle:3, pass:68, travel:true, gainRank:3, title:"举人"},
-{ id:"hui", name:"会试", needRank:3, minAge:18, cycle:3, pass:76, travel:true, gainRank:4, title:"贡士"},
-{ id:"dian", name:"殿试", needRank:4, minAge:18, cycle:1, pass:0, travel:false, gainRank:5, title:"进士"}
+{ id:"xian", name:"县试", needRank:0, minAge:8, cycle:1, pass:52, travel:false, gainRank:1, title:"童生"},
+{ id:"yuan", name:"院试", needRank:1, minAge:10, cycle:2, pass:60, travel:true, gainRank:2, title:"秀才"},
+{ id:"xiang", name:"乡试", needRank:2, minAge:13, cycle:3, pass:68, travel:true, gainRank:3, title:"举人"},
+{ id:"hui", name:"会试", needRank:3, minAge:16, cycle:3, pass:76, travel:true, gainRank:4, title:"贡士"},
+{ id:"dian", name:"殿试", needRank:4, minAge:16, cycle:1, pass:0, travel:false, gainRank:5, title:"进士"}
 ];
 function examById(id){ for(var i=0;i<EXAMS.length;i++) if(EXAMS[i].id===id) return EXAMS[i]; return null;}
 /* 考试年份：以年龄计。第N级考试在 (age % cycle === cycleOffset) 的年份举行，简化为冷却年数 */
@@ -711,7 +711,7 @@ tb.innerHTML='<div class="topbar-in">'
 +'<span class="chip">银两 <b>'+S.yinliang+'</b></span>'
 +'<span class="chip">声望 <b>'+S.shengwang+'</b></span>'
 +'<span class="chip">人情 <b>'+S.renqing+'</b></span>'
-+'<span class="chip">版本 <b>v2</b></span>'
++'<span class="chip">版本 <b>v2.1</b></span>'
 +'</div>';
 }
 function renderThumb(){
@@ -770,13 +770,14 @@ var hallHtml = h.length? h.slice(0,5).map(function(e){
 return '<div class="hallitem"><span><b>'+esc(e.name)+'</b> · '+esc(e.origin)+'</span><span>'+esc(e.ending)+'（'+e.age+' 岁）</span></div>';
 }).join(""): '<p class="dim">尚无功名留录。你的第一世，从八岁开始。</p>';
 app.innerHTML=
-'<h1 class="title">科举赶考</h1><p class="subtitle">模 拟 器</p><p class="center" style="margin:4px 0 0"><span class="chip">版本 <b>v2</b> · 当前版本</span></p>'
+'<h1 class="title">科举赶考</h1><p class="subtitle">模 拟 器</p><p class="center" style="margin:4px 0 0"><span class="chip">版本 <b>v2.1</b> · 当前版本</span></p>'
 +'<div class="rule"><span>十年寒窗</span></div>'
 +'<div class="card"><p>八岁开蒙，四科功底——<b>经义、诗赋、时务、杂学</b>——要一科一科地磨。县试、院试、乡试、会试、殿试，五关一关比一关难；赶考路上涉水遇盗，带伤进场更是常事。</p>'
 +'<p>这不是点点就赢的游戏。考场之上<b>不当场判卷、不显示正确答案</b>，想靠多考几次背下答案过关，行不通了：五场正考加上落榜重考，<b>全程题目不重复</b>，题库备了 72 道选择题、16 联对子、10 道策论，抽过的绝不再出。总分里<b>四科功底直接占 40 分</b>，还决定默写、对子、策论的根基——功底不够，答案背得再熟也过不了线。</p>'
 +'<p>落榜不可怕，可怕的是连落三榜——心境垮了，人就散了。</p>'
 +'<p class="dim">进度保存在本机浏览器里，关掉页面下次还能接着读。</p></div>'
-+'<div class="card"><h2>版本 v2 <span class="tag red">当前版本</span></h2>'
++'<div class="card"><h2>版本 v2.1 <span class="tag red">当前版本</span></h2>'
++'<p><b>v2.1 · 年龄放宽。</b>应试年龄两头都松了绑：下限各降 2 岁——县试 8 岁、院试 10 岁、乡试 13 岁、会试与殿试 16 岁即可应考，少年得志不再被年纪卡住；上限由 60 岁延至 75 岁，未中举人者也能多熬五届乡试、会试，大器晚成有了指望。</p>'
 +'<p><b>v2 · 平衡大改。</b>① 考试不再显示正确答案：答完只封卷，对错放榜时一并核算，背答案刷分作废。② 题库大幅扩充（选择题 24→72、对子 6→16、策论 5→10），五场正考加落榜重考全程不重复抽题。③ 四科功底权重加大：功底底蕴由 30 分提至 40 分且八成由四科决定，默写 25、对子 10、策论 15，功底是大头。④ 堵掉性情漏洞：旧时花 1 点人情便能问准主考性情、白赚策论 20 分的路子彻底取消——性情如今买不到，声望 70 或文友处也只能探得两个候选的模糊风声；策论改以时务功底为主（0–9 分），投对性情只 +6 分，投错 −3 分。</p>'
 +'<p class="dim">版本号规则：小改动、小 bug、小修复走小数点版本（如 v2.1、v2.2）；玩法与平衡大改直接升大版本号（如 v3、v4）。旧存档可照常读档，自动补上新版的已抽题记录，不坏档。</p></div>'
 +'<div class="btnrow">'
@@ -1011,7 +1012,7 @@ var ev=pick(EVENTS); S._pendingEvent=ev;
 /* 终局检查 */
 if(S.tipo<=0){ endGame("病殁","积劳成疾");}
 else if(S.xinjing<=0){ endGame("弃笔归乡","心境崩摧");}
-else if(S.age>=60 && S.rank<3){ endGame("落第终老","六十无功名");}
+else if(S.age>=75 && S.rank<3){ endGame("落第终老","七十五无功名");}
 save(); render();
 if(S._pendingEvent && S.phase==="life"){ showEvent(S._pendingEvent); S._pendingEvent=null;}
 }
@@ -1453,7 +1454,7 @@ endGame(title, reason);
 var ENDING_TEXT={
 "病殁":"积劳成疾，药石无灵。书案上的卷子写了一半，墨迹未干，人已长辞。这一世的功名，停在了未完的那一页。",
 "弃笔归乡":"又是一个放榜日。你站在榜下很久，忽然把笔折了。回乡的路上你想通了：有些门，敲一辈子也敲不开。余生，你在村口的老槐树下教孩子认字。",
-"落第终老":"六十岁了。最后一场考试，你连考棚的门槛都迈得费劲。这一生考了又落、落了又考，终究没等到自己的名字。乡里人提起你，会说：那是个读书读了一辈子的人。",
+"落第终老":"七十五岁了。最后一场考试，你连考棚的门槛都迈得费劲。这一生考了又落、落了又考，终究没等到自己的名字。乡里人提起你，会说：那是个读书读了一辈子的人。",
 "归乡设馆":"你回到家乡，办起一间私塾。束脩收得极低，穷孩子没钱，拿两个鸡蛋也行。三十年后，你的学生里出了两个举人、一个进士——他们回来磕头时，你正在给新学生讲「学而时习之」。",
 "获罪抄家":"东窗事发。锁链声响起的那个清晨，你忽然想起少年时在破庙里温书的夜晚。抄没家产的清单上，排在第一位的，是你那套《四书集注》。",
 "拜相":"六年考成之后又是多年经营，你一步步走到了文臣的顶点。入阁那日，你回头望了一眼来路：破庙的火光、渡口的冷水、榜下的眼泪——都在身后了。",
