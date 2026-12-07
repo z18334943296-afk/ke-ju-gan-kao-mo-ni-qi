@@ -1,0 +1,244 @@
+{
+  "version": "v2.4",
+  "baseCommit": "62f641d",
+  "branch": "codex/keju-v2.4",
+  "source": "index.html",
+  "sourceSHA256": "4aa5d4a85e6759c923ca62fc76303e3dc2cfb630aaed1526b7e7792eae9c5d3d",
+  "publication": "本提交包含v2.4修复与验证记录",
+  "items": [
+    {
+      "id": 1,
+      "status": "已改善提示，公式与区间未改",
+      "reason": "无记录明确六成先验、仅供参考、区间上沿不是成绩上限；是否加宽交MUSE设计。",
+      "file": "index.html",
+      "line": 1061
+    },
+    {
+      "id": 2,
+      "status": "已修",
+      "reason": "说明+6/+3/-3/-6及铁笔另+3，临危负分减半；数值未改。",
+      "file": "index.html",
+      "line": 1354
+    },
+    {
+      "id": 3,
+      "status": "展示部分已修，风险设计未改",
+      "reason": "补对子原始分换算与检定门槛，去除“险”的误导标签；绝妙失败2分保留。",
+      "file": "index.html",
+      "line": 1483
+    },
+    {
+      "id": 4,
+      "status": "未改：原问题已证伪",
+      "reason": "拒绝借钱仍扣心境2；仅补选项代价文案。",
+      "file": "index.html",
+      "line": 544
+    },
+    {
+      "id": 5,
+      "status": "已修",
+      "reason": "还款移出渲染，在事件、读档或回到日常时结算；赶路后同步顶栏；防止重复到账。",
+      "file": "index.html",
+      "line": 735
+    },
+    {
+      "id": 6,
+      "status": "原故障未复现，增加展示防护",
+      "reason": "模考正文自然换行、不限高；320/390/1280宽度全文检查通过，不能认定已修复原偶发故障。",
+      "file": "index.html",
+      "line": 76
+    },
+    {
+      "id": 7,
+      "status": "已修",
+      "reason": "长辈标题、破庙互欠、策论15分说明；终老文案按真实应试/落榜次数区分。",
+      "file": "index.html",
+      "line": 1621
+    },
+    {
+      "id": 8,
+      "status": "未改：沿用已批准设计",
+      "reason": "拜师秀才后优惠保留；如要重做经济系统由MUSE提案。",
+      "file": "index.html",
+      "line": 619
+    },
+    {
+      "id": 9,
+      "status": "已修",
+      "reason": "答后禁用记忆、旧回调守卫、错项索引0防重、toast到时清空文本。",
+      "file": "index.html",
+      "line": 1304
+    },
+    {
+      "id": 10,
+      "status": "结果关闭已做；抉择弹窗不允许直接跳过",
+      "reason": "结果卡和还钱卡增加知道了按钮；未增加Esc无代价跳过事件，以免取消事件后果。",
+      "file": "index.html",
+      "line": 982
+    },
+    {
+      "id": 11,
+      "status": "已补说明，奖励规则未改",
+      "reason": "放榜明确只有县/院/乡试有过关进益，会/殿不另发。",
+      "file": "index.html",
+      "line": 1509
+    },
+    {
+      "id": 12,
+      "status": "数值未改，展示已改善",
+      "reason": "过关进益显示实际封顶后的学识与四科逐项到账；奖励未超上限。",
+      "file": "index.html",
+      "line": 1508
+    },
+    {
+      "id": 13,
+      "status": "已修",
+      "reason": "讲学在四科中选择最低科，准确记录封顶后的实际增益。",
+      "file": "index.html",
+      "line": 553
+    },
+    {
+      "id": 14,
+      "status": "已修",
+      "reason": "法外施恩文案补写人脉+6、清廉-9。",
+      "file": "index.html",
+      "line": 611
+    },
+    {
+      "id": 15,
+      "status": "计分未改，已补明细",
+      "reason": "放榜可展开逐题原始分及换算，默写加权规则保持。",
+      "file": "index.html",
+      "line": 1483
+    },
+    {
+      "id": 16,
+      "status": "留给MUSE出方案",
+      "reason": "事件池、去重间隔、新事件与文案多样性，本轮未改抽取分布。",
+      "file": "index.html",
+      "line": 510
+    },
+    {
+      "id": 17,
+      "status": "部分展示已改善，概率未改",
+      "reason": "明示逃跑体魄35/45%、姜汤体魄40、威慑声望18；补侍疾与拒借的代价。",
+      "file": "index.html",
+      "line": 492
+    },
+    {
+      "id": 18,
+      "status": "留给MUSE出方案",
+      "reason": "文采/诗赋作用与华丽路线平衡不在本轮擅改。",
+      "file": "index.html",
+      "line": 1334
+    },
+    {
+      "id": 19,
+      "status": "留给MUSE出方案",
+      "reason": "清廉、政绩、人脉路线设计与平衡，本轮只修结果漏报。",
+      "file": "index.html",
+      "line": 1586
+    },
+    {
+      "id": 20,
+      "status": "已修",
+      "reason": "仅第二次落榜预警；第三次明确已三连落第。",
+      "file": "index.html",
+      "line": 1504
+    },
+    {
+      "id": 21,
+      "status": "原故障未复现，正常路径与防护通过",
+      "reason": "选择先关闭弹窗且回调只执行一次；雨夜50次正常关闭/扣款；不声称复现原卡死根因。",
+      "file": "index.html",
+      "line": 1139
+    }
+  ],
+  "checks": {
+    "engine": {
+      "count": 12,
+      "allPassed": true
+    },
+    "browser": {
+      "count": 22,
+      "allPassed": true
+    },
+    "examResume": {
+      "count": 11,
+      "allPassed": true
+    },
+    "numericalInvariants": [
+      {
+        "name": "doStudy",
+        "passed": true
+      },
+      {
+        "name": "doMaster",
+        "passed": true
+      },
+      {
+        "name": "diyuan",
+        "passed": true
+      },
+      {
+        "name": "essayPoints",
+        "passed": true
+      },
+      {
+        "name": "grantExamReward",
+        "passed": true
+      },
+      {
+        "name": "finishExam",
+        "passed": true
+      },
+      {
+        "name": "GROWTH",
+        "passed": true
+      },
+      {
+        "name": "EXAMS",
+        "passed": true
+      },
+      {
+        "name": "QUESTIONS",
+        "passed": true
+      },
+      {
+        "name": "模考数值一致 rank=0",
+        "passed": true
+      },
+      {
+        "name": "模考数值一致 rank=1",
+        "passed": true
+      },
+      {
+        "name": "模考数值一致 rank=2",
+        "passed": true
+      },
+      {
+        "name": "模考数值一致 rank=3",
+        "passed": true
+      },
+      {
+        "name": "模考数值一致 rank=4",
+        "passed": true
+      }
+    ],
+    "syntax": "通过",
+    "diffWhitespace": "通过",
+    "mobile": "已视觉检查390像素宽度模考完整正文；320/390/1280布局检查通过"
+  },
+  "limits": [
+    "测试使用隔离上下文和定向角色，不是新增360局模拟或真人自然通关。",
+    "本轮讲学最弱科目标修复会改变该事件受益科目；未重新宣称旧版通过年龄统计完全相同。",
+    "模考截断、雨夜偶发卡死原故障未复现，须MUSE提供可重复步骤、存档或具体浏览器条件继续定位。",
+    "结果卡可关闭，强制抉择仍需选择；无Esc取消机制，避免免费跳过事件。"
+  ],
+  "museNext": [
+    "决定是否调整无记录模考区间或增加实际模考答题校准；需给出规则与验收口径。",
+    "对子绝妙与工整的风险收益设计；文采/诗赋与华丽策论作用。",
+    "事件池扩展、文案变化及防重复节奏。",
+    "廉洁、政绩、人脉路线的玩法与平衡。"
+  ]
+}
