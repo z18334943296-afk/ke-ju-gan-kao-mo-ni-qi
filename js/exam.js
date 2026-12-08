@@ -56,7 +56,9 @@ save(); render();
 }
 function renderExam(app){
 var e=EXAM.exam;
-var head='<div class="examhead"><div class="et">'+e.name+'</div>'
+var scene=EXAM.step==="travel"?'journey':EXAM.step==="result"?'exam-hall':'exam-'+e.id;
+var sceneAlt=EXAM.step==="travel"?'书生挑担行走在山间赶考路上':EXAM.step==="result"?'贡院号舍与明远楼，静候放榜':e.name+'考场水墨风景';
+var head=artImage(scene,sceneAlt)+'<div class="examhead"><div class="et">'+e.name+'</div>'
 +'<p class="small">重点科目：<b style="color:var(--red)">'+e.focusSub+'</b>（分量加倍） · 主考性情：'
 +(EXAM.hint? '风声在「'+EXAM.hint[0]+'」「'+EXAM.hint[1]+'」之间': '未明')+' · 底蕴 '+(EXAM.breakdown?EXAM.breakdown.dy:diyuan())+' / 40（功底占大头）'
 +(S.injured? ' · <b style="color:var(--red)">带伤赴考</b>':"")+'</p></div>';
@@ -323,6 +325,27 @@ save(); render();
 function paperDetailsHtml(){
 return '<details class="paper-details"><summary>逐题得分明细</summary><p class="small">默写按难度与重点科目加权，原始得分 ÷ 总权重 × 25；对子原始分 ÷ 6 × 10。</p>'+EXAM.detail.map(function(d,i){return '<p>第 '+(i+1)+' 题 · '+esc(d.t)+'：'+d.earn+' / '+d.max+'</p>';}).join("")+'</details>';
 }
+function examStudyAdvice(){
+var prof=EXAM.profAtFinish||S.prof, weak=SUBJECTS[0], losses={}, known=0;
+SUBJECTS.forEach(function(n){losses[n]=0;if(prof[SUBKEY[n]]<prof[SUBKEY[weak]])weak=n;});
+(EXAM.detail||[]).forEach(function(d){
+var sub=SUBJECTS.find(function(n){return d.t===n+"·默写";});
+if(!sub||!Number.isFinite(d.max)||!Number.isFinite(d.earn)||d.max<=0)return;
+known+=d.max;losses[sub]+=Math.max(0,d.max-d.earn);
+});
+var maxLoss=Math.max.apply(null,SUBJECTS.map(function(n){return losses[n];}));
+var most=maxLoss>0?SUBJECTS.filter(function(n){return Math.abs(losses[n]-maxLoss)<1e-9;}):[];
+var complete=EXAM.mcqMax>0&&Math.abs(known-EXAM.mcqMax)<1e-6;
+return {weak:weak,subjects:most,mcqLoss:EXAM.mcqMax>0?maxLoss/EXAM.mcqMax*25:0,known:known,complete:complete,
+coupletLoss:Math.max(0,10-EXAM.breakdown.dz),essayLoss:Math.max(0,15-EXAM.breakdown.essay)};
+}
+function examStudyAdviceHtml(){
+var a=examStudyAdvice(), detail;
+if(!a.known)detail="本场默写明细不足，暂不判断失分科目";
+else if(!a.subjects.length)detail=a.complete?"本场默写全部得分，没有失分科目":"已记录的默写没有失分，部分旧明细缺失";
+else detail=(a.complete?"本场默写":"已记录默写")+"失分最多："+a.subjects.join('、')+"（各约 "+a.mcqLoss.toFixed(1)+" 分）";
+return '<div class="study-advice"><p><b>'+esc(detail)+'</b>；功底最弱：'+a.weak+'。</p><p>其他题型距满分：对子 '+a.coupletLoss.toFixed(1)+' 分、策论 '+a.essayLoss.toFixed(1)+' 分。请同时复习失分科目和补足功底，体魄或心境不足时先调养。</p><p class="small">模考区间跨过录取线仍有落榜风险，呈卷、伤势和赶考修正另见上方明细。</p></div>';
+}
 function renderExamResult(app, head){
 var e=EXAM.exam, b=EXAM.breakdown;
 var passed=EXAM.passed, paperProf=EXAM.profAtFinish||S.prof;
@@ -339,7 +362,7 @@ var html=head+'<div class="card"><h2 class="center" style="font-size:24px;color:
 +'</div>';
 html+=paperDetailsHtml();
 if(!passed && e.id!=="dian"){
-html+='<p>备考建议：先补「'+weakestSubject()+'」，体魄或心境不足时调养。模考区间低于录取线时，继续备考；区间跨线仍有落榜风险。</p>';
+html+=examStudyAdviceHtml();
 html+='<p>落榜了。下科 '+e.name+' 在 '+e.cycle+' 年后。心境受损 '+EXAM.failDmg+' 点（本次心境受损，调养后可再战）。'
 +(S.failStreak===2? '<b style="color:var(--red)">再落一榜，便是三连落第——人生的岔路口。</b>':(S.failStreak>=3?'<b style="color:var(--red)">已三连落第，回到日常后决定去留。</b>':""))+'</p>';
 }

@@ -14,7 +14,7 @@ function renderCareer(app){
 if(!C){ startCareer(); return;}
 if(C.done){ render(); return;}
 var ev=CAREER_EVENTS[C.evIdx % CAREER_EVENTS.length];
-app.innerHTML='<div class="card"><h2>仕途 · 第 '+(C.year+1)+' 年 / 共 6 年</h2>'
+app.innerHTML=artImage('career','衙门大堂与石铺庭院')+'<div class="card"><h2>仕途 · 第 '+(C.year+1)+' 年 / 共 6 年</h2>'
 +'<div class="stats">'
 + statBar("政绩",C.zhengji)+statBar("清廉",C.qinglian)+statBar("人脉",C.renmai)+statBar("体魄",S.tipo)
 +'</div>'

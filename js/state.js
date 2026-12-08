@@ -54,7 +54,7 @@ try{
 var stored=EXAM?JSON.parse(JSON.stringify(EXAM,function(k,v){
 return ["_t0","_pos","_ceDom","travelEv"].indexOf(k)>=0?undefined:v;
 })):null;
-localStorage.setItem(SAVE_KEY,JSON.stringify({version:2.5,S:S,C:C,EXAM:stored}));
+localStorage.setItem(SAVE_KEY,JSON.stringify({version:2.6,S:S,C:C,EXAM:stored}));
 }catch(e){}
 }
 function load(){

@@ -1,3 +1,7 @@
+/* 美术横幅独立于文字，缺图隐藏后仍可阅读。 */
+.scene-art{display:block;width:100%;height:auto;object-fit:cover;border-radius:12px;margin:16px 0;}
+.scene-art[hidden]{display:none;}
+.start-hero{height:280px;object-position:bottom;}
       :root{
         --paper:#f4ecd9; --paper2:#ede1c6; --card:#faf5e8; --ink:#2e2a22; --ink2:#5c5546;
         --line:#c9b98f; --red:#a52a1c; --red2:#c0392b; --gold:#9a7b2d; --jade:#3f6b4f;
@@ -212,3 +216,7 @@
       .modal h2{ margin:0 0 8px; font-size:20px; }
       .modal p{ line-height:1.9; font-size:15px; }
       @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
+
+/* 状态提示和落榜复盘仅展示信息，不改变数值。 */
+.vital-warning{margin:8px 0 0;padding:10px 12px;border:1px solid var(--bad);border-left:4px solid var(--bad);border-radius:6px;background:var(--card);color:var(--bad);font-size:14px;line-height:1.65;overflow-wrap:anywhere;}
+.study-advice{border-top:1px dashed var(--line);margin-top:12px;padding-top:8px;}

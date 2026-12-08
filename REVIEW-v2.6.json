@@ -1,0 +1,297 @@
+{
+  "version": "v2.6",
+  "base": "c0bea78",
+  "changes": [
+    "接入11张现有WebP：首图底部裁切、优先加载；其余按阶段懒加载，失败隐藏并保留文字游戏。",
+    "落榜复盘按封卷默写原始失分及题目权重给出科目，另列本场功底最弱、对子与策论距满分差距；支持并列、全对与旧明细缺失。",
+    "生活、考试、仕途在体魄或心境1–5时持续显示危急提醒，恢复后消失，不修改数值或存档。",
+    "更正开始页“题目绝不重复”的旧文案，明确题池耗尽后轮换。"
+  ],
+  "implementationNotes": [
+    "复用本地已有美术接入脚手架，在独立工作目录扩展，原目录未修改。",
+    "不将对子/策论失分冒充默写错题；高分科也可能出现知识错题，因此实际失分与功底分别显示。",
+    "未改变玩法、录取线、成长、抽题、BGM模块、音频文件或存档键。"
+  ],
+  "locations": [
+    {
+      "purpose": "美术与低值提示",
+      "file": "js/render.js",
+      "line": 3
+    },
+    {
+      "purpose": "落榜复盘",
+      "file": "js/exam.js",
+      "line": 328
+    },
+    {
+      "purpose": "阶段横幅",
+      "file": "js/exam.js",
+      "line": 59
+    },
+    {
+      "purpose": "开始页主视觉",
+      "file": "js/start.js",
+      "line": 8
+    },
+    {
+      "purpose": "仕途横幅",
+      "file": "js/career.js",
+      "line": 17
+    },
+    {
+      "purpose": "结局横幅",
+      "file": "js/ending.js",
+      "line": 34
+    },
+    {
+      "purpose": "功名录横幅",
+      "file": "js/ending.js",
+      "line": 65
+    },
+    {
+      "purpose": "首图预加载",
+      "file": "index.html",
+      "line": 9
+    },
+    {
+      "purpose": "图片与警告布局",
+      "file": "css/style.css",
+      "line": 2
+    }
+  ],
+  "validation": {
+    "originalRegression": {
+      "count": 12,
+      "passed": true
+    },
+    "browser": {
+      "count": 35,
+      "passed": true,
+      "tests": [
+        {
+          "name": "开始页主视觉完整加载、底部裁切、优先加载",
+          "passed": true
+        },
+        {
+          "name": "首图预加载及AI美术鸣谢",
+          "passed": true
+        },
+        {
+          "name": "美术文件可访问 start-hero",
+          "passed": true
+        },
+        {
+          "name": "美术文件可访问 exam-hall",
+          "passed": true
+        },
+        {
+          "name": "美术文件可访问 career",
+          "passed": true
+        },
+        {
+          "name": "美术文件可访问 ending",
+          "passed": true
+        },
+        {
+          "name": "美术文件可访问 exam-xian",
+          "passed": true
+        },
+        {
+          "name": "美术文件可访问 exam-yuan",
+          "passed": true
+        },
+        {
+          "name": "美术文件可访问 exam-xiang",
+          "passed": true
+        },
+        {
+          "name": "美术文件可访问 exam-hui",
+          "passed": true
+        },
+        {
+          "name": "美术文件可访问 exam-dian",
+          "passed": true
+        },
+        {
+          "name": "美术文件可访问 journey",
+          "passed": true
+        },
+        {
+          "name": "美术文件可访问 hall-of-fame",
+          "passed": true
+        },
+        {
+          "name": "考试横幅 县试",
+          "passed": true
+        },
+        {
+          "name": "考试横幅 院试",
+          "passed": true
+        },
+        {
+          "name": "考试横幅 乡试",
+          "passed": true
+        },
+        {
+          "name": "考试横幅 会试",
+          "passed": true
+        },
+        {
+          "name": "考试横幅 殿试",
+          "passed": true
+        },
+        {
+          "name": "赶考横幅",
+          "passed": true
+        },
+        {
+          "name": "放榜横幅",
+          "passed": true
+        },
+        {
+          "name": "落榜复盘区分失分经义与功底诗赋，并按加权分换算",
+          "passed": true
+        },
+        {
+          "name": "失分并列、旧明细缺失及默写全对均有准确提示",
+          "passed": true
+        },
+        {
+          "name": "低值5点提醒、6点不提醒、恢复后消失且不改变状态",
+          "passed": true
+        },
+        {
+          "name": "仕途横幅",
+          "passed": true
+        },
+        {
+          "name": "仕途也显示危急提醒",
+          "passed": true
+        },
+        {
+          "name": "结局横幅在文字上方，终局不显示危急提醒",
+          "passed": true
+        },
+        {
+          "name": "功名录横幅",
+          "passed": true
+        },
+        {
+          "name": "旧v2.4存档迁移保持属性、存档键和天赋兼容",
+          "passed": true
+        },
+        {
+          "name": "考试封卷后刷新可续考，横幅不影响计分",
+          "passed": true
+        },
+        {
+          "name": "页面无横向溢出 320",
+          "passed": true
+        },
+        {
+          "name": "页面无横向溢出 390",
+          "passed": true
+        },
+        {
+          "name": "页面无横向溢出 1280",
+          "passed": true
+        },
+        {
+          "name": "首图请求失败时隐藏，游戏仍可开始",
+          "passed": true
+        },
+        {
+          "name": "考试图加载失败仍可答题",
+          "passed": true
+        },
+        {
+          "name": "无页面脚本异常",
+          "passed": true
+        }
+      ]
+    },
+    "invariants": [
+      {
+        "name": "doStudy",
+        "passed": true
+      },
+      {
+        "name": "doMaster",
+        "passed": true
+      },
+      {
+        "name": "diyuan",
+        "passed": true
+      },
+      {
+        "name": "essayPoints",
+        "passed": true
+      },
+      {
+        "name": "grantExamReward",
+        "passed": true
+      },
+      {
+        "name": "finishExam",
+        "passed": true
+      },
+      {
+        "name": "startExam",
+        "passed": true
+      },
+      {
+        "name": "checkVitals",
+        "passed": true
+      },
+      {
+        "name": "endGame",
+        "passed": true
+      },
+      {
+        "name": "GROWTH",
+        "passed": true
+      },
+      {
+        "name": "EXAMS",
+        "passed": true
+      },
+      {
+        "name": "QUESTIONS",
+        "passed": true
+      },
+      {
+        "name": "SAVE_KEY",
+        "passed": true
+      },
+      {
+        "name": "HALL_KEY",
+        "passed": true
+      },
+      {
+        "name": "BGM模块与音频鸣谢不变",
+        "passed": true
+      }
+    ],
+    "syntax": "11个JS模块均通过语法检查",
+    "diffWhitespace": "通过",
+    "visual": "已检查390px开始页与落榜页截图，首图书生可见、文字与图片分离、失分建议可读"
+  },
+  "limits": [
+    "本轮为定向功能回归和视觉验证，未重跑每档360局难度模拟，也未做真人通关。",
+    "风险提醒持续展示至恢复，未引入可跳过事件的弹窗或取消机制。",
+    "MUSE提供的11张图片原样使用；本轮未重新生成或修改美术。"
+  ],
+  "sourceHashes": {
+    "index.html": "4f4987561c3a34332a0cf811c28a531954b74e2983612d8af56642a71b205b76",
+    "js/utils.js": "1d8dc5d2514074b3c98487f78685f82371a4b42b6847ba2c6363f9c1a87d205c",
+    "js/data.js": "29a4814f94ac2d113bba2574a57f53fe616732eb8e895202ea37ad8943540b31",
+    "js/state.js": "93460ea5a5ba05fdb22be64ef5d4403ac09142efe34dd2b6e1ad1fc1f210f596",
+    "js/render.js": "24858138fec10774b1d92589e6dadd1a70bc6b96b31e5c322ff581b12b885e91",
+    "js/start.js": "32edb63340028dd04f397da2ade147cb1dd0153ff197e97c705a3b4e397d9679",
+    "js/life.js": "cd1a3c65bb6cb874e356d2bdc4e28d61b49985ec9f87e5d3daf5c7a770e499cf",
+    "js/exam.js": "62bba89e7df383dcff3f6684c4bfbba78f6aa31391212eee62549ec4270f415d",
+    "js/career.js": "c31c3326fd50a1c47ee4fd6fae33a462dd8a1a08fd34c8457b7f08587729bf6b",
+    "js/ending.js": "af64f04ad58d188b6ce5b194cbbfbaf6279ad3330a6635406e1b4d0b863e0f45",
+    "css/style.css": "1eb00d85923b7094802fb4f6cacb1394a9a3d77ef2e171c064b7853d2f780afa"
+  }
+}

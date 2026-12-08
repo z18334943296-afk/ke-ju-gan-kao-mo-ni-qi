@@ -1,4 +1,16 @@
 "use strict";
+// 仅生成展示标记，不改写游戏状态。
+function artImage(file, alt, hero){
+var height=hero?1170:(/^exam-/.test(file)&&file!=="exam-hall"?300:360);
+return '<img class="scene-art'+(hero?' start-hero':'')+'" src="assets/images/'+file+'.webp" alt="'+esc(alt)+'" width="780" height="'+height+'" '+(hero?'fetchpriority="high" loading="eager"':'loading="lazy" decoding="async"')+' onerror="this.hidden=true" />';
+}
+function vitalWarningHtml(){
+if(!S||S.dead||["life","exam","career"].indexOf(S.phase)<0) return "";
+var warnings=[];
+if(S.tipo>0&&S.tipo<=5) warnings.push("体魄仅剩 "+S.tipo+"，已近耗尽");
+if(S.xinjing>0&&S.xinjing<=5) warnings.push("心境仅剩 "+S.xinjing+"，已近崩摧");
+return warnings.length?'<div class="vital-warning" role="status">'+warnings.join('；')+'。请优先调养，继续消耗可能结束本世。</div>':"";
+}
 /* ================= 顶栏 & 底栏 ================= */
 function settlePendingDebt(){
 if(!S || S.phase!=="life" || typeof S._debtBack!=="boolean") return;
@@ -23,9 +35,9 @@ tb.innerHTML='<div class="topbar-in">'
 +'<span class="chip">银两 <b>'+S.yinliang+'</b></span>'
 +'<span class="chip">声望 <b>'+S.shengwang+'</b></span>'
 +'<span class="chip">人情 <b>'+S.renqing+'</b></span>'
-+'<span class="chip">版本 <b>v2.5</b></span>'
++'<span class="chip">版本 <b>v2.6</b></span>'
 +'<span class="chip" id="btnBgm" onclick="toggleBgm()" style="cursor:pointer">'+(typeof bgmEnabled==="function"&&bgmEnabled()?"🔊":"🔇")+'</span>'
-+'</div>';
++'</div>'+vitalWarningHtml();
 }
 function renderThumb(){
 var bar=$("thumbbar"), inner=$("thumbinner");
