@@ -220,3 +220,26 @@
 /* 状态提示和落榜复盘仅展示信息，不改变数值。 */
 .vital-warning{margin:8px 0 0;padding:10px 12px;border:1px solid var(--bad);border-left:4px solid var(--bad);border-radius:6px;background:var(--card);color:var(--bad);font-size:14px;line-height:1.65;overflow-wrap:anywhere;}
 .study-advice{border-top:1px dashed var(--line);margin-top:12px;padding-top:8px;}
+
+/* v2.7：仅开始页，避免影响其余场景。 */
+.kj-hero{position:relative;}
+.kj-hero .start-hero{height:clamp(15rem,44svh,23rem);object-position:bottom;}
+.kj-ver{position:absolute;right:12px;top:12px;font-size:11px;color:var(--gold);background:rgba(248,239,216,.85);border:1px solid var(--line);border-radius:99px;padding:3px 9px;}
+.kj-body{display:flex;flex-direction:column;gap:.9rem;}
+.kj-heading{text-align:center;}
+.kj-title-row{display:flex;justify-content:center;align-items:center;gap:10px;}
+.kj-title{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:56px;letter-spacing:.12em;margin:0;line-height:1.3;}
+.kj-seal{display:inline-flex;align-items:center;justify-content:center;writing-mode:vertical-rl;width:30px;height:54px;background:var(--red);color:var(--paper);border:3px double var(--paper);outline:1px solid var(--red);font-family:"KaiTi",serif;font-size:20px;line-height:1;letter-spacing:3px;transform:rotate(-3deg);box-shadow:2px 3px 5px rgba(80,20,10,.2);flex-shrink:0;}
+.kj-subtitle{margin:2px 0 0;color:var(--ink2);letter-spacing:.5em;font-size:14px;}
+.kj-actions{display:flex;flex-direction:column;gap:10px;}
+.kj-actions .btn{min-height:3.75rem;width:100%;font-size:19px;}
+.kj-group{border-top:1px solid var(--line);padding-top:.9rem;}
+.kj-hook{text-align:center;margin:0 0 .8rem;font-family:"KaiTi",serif;font-size:18px;line-height:1.8;}
+.kj-rules summary{cursor:pointer;color:var(--ink2);font-size:14px;}
+.kj-rules p{line-height:1.9;font-size:14px;}
+.kj-history{text-align:center;}
+.kj-capsule{border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink2);padding:8px 15px;font:inherit;font-size:13px;cursor:pointer;}
+.kj-dot{display:inline-block;width:6px;height:6px;background:var(--red);border-radius:50%;vertical-align:middle;margin-left:7px;}
+.kj-group-title{text-align:center;font-size:15px;font-weight:normal;color:var(--ink2);margin:0 0 10px;}
+.kj-credits{text-align:center;font-size:10px;opacity:.8;color:var(--ink2);line-height:1.5;}
+.kj-credits p{margin:3px 0;}
