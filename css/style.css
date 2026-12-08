@@ -1,0 +1,214 @@
+      :root{
+        --paper:#f4ecd9; --paper2:#ede1c6; --card:#faf5e8; --ink:#2e2a22; --ink2:#5c5546;
+        --line:#c9b98f; --red:#a52a1c; --red2:#c0392b; --gold:#9a7b2d; --jade:#3f6b4f;
+        --bad:#a52a1c; --good:#3f6b4f; --bar-bg:#ddd0ab;
+        --shadow:0 2px 10px rgba(60,45,20,.18);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --paper:#1d1a15; --paper2:#26211a; --card:#2b251c; --ink:#e8dfc9; --ink2:#b3a888;
+          --line:#57492e; --red:#d4573f; --red2:#e0654d; --gold:#c9a44e; --jade:#7fae8d;
+          --bad:#e0654d; --good:#7fae8d; --bar-bg:#453a26;
+          --shadow:0 2px 10px rgba(0,0,0,.5);
+        }
+      }
+      *{box-sizing:border-box;}
+      html{-webkit-text-size-adjust:100%;}
+      body{
+        margin:0; color:var(--ink);
+        font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+        background:
+          radial-gradient(ellipse at 20% 0%, rgba(165,42,28,.06), transparent 55%),
+          radial-gradient(ellipse at 90% 100%, rgba(154,123,45,.08), transparent 50%),
+          var(--paper);
+        min-height:100vh;
+      }
+      button,[role="button"],select,input{ min-height:2.25rem; font-family:inherit; }
+      button{ cursor:pointer; }
+      .wrap{ max-width:660px; margin:0 auto; padding:0 14px 120px; }
+
+      /* ---------- top status ---------- */
+      .topbar{
+        position:sticky; top:0; z-index:30; margin:0 -14px; padding:10px 14px 8px;
+        background:linear-gradient(var(--paper) 82%, transparent);
+      }
+      .topbar-in{
+        background:var(--card); border:1px solid var(--line); border-radius:6px;
+        box-shadow:var(--shadow); padding:8px 12px;
+        display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+      }
+      .seal{
+        width:40px;height:40px;flex:0 0 40px;border-radius:5px;background:var(--red);color:#fdf6e3;
+        display:flex;align-items:center;justify-content:center;font-family:"Kaiti SC","STKaiti","KaiTi",serif;
+        font-size:19px;line-height:1.05;text-align:center; box-shadow:inset 0 0 0 2px rgba(253,246,227,.35);
+      }
+      .who{ flex:1 1 auto; min-width:120px; }
+      .who .nm{ font-weight:900; font-size:17px; letter-spacing:.06em; }
+      .who .sub{ font-size:12px; color:var(--ink2); margin-top:1px; }
+      .chip{
+        font-size:12px; border:1px solid var(--line); border-radius:99px; padding:3px 9px;
+        background:var(--paper2); white-space:nowrap;
+      }
+      .chip b{ color:var(--red); }
+
+      /* ---------- generic ---------- */
+      h1.title{
+        font-family:"Kaiti SC","STKaiti","KaiTi","Songti SC",serif; font-weight:400;
+        font-size:clamp(38px,10vw,54px); text-align:center; margin:26px 0 2px; letter-spacing:.08em;
+      }
+      .subtitle{ text-align:center; color:var(--ink2); font-size:14px; letter-spacing:.35em; margin:0 0 6px; }
+      .rule{ display:flex; align-items:center; gap:10px; margin:14px auto; max-width:420px; }
+      .rule::before,.rule::after{ content:""; flex:1; border-top:1px solid var(--line); }
+      .rule span{ color:var(--red); font-size:13px; letter-spacing:.4em; }
+      .card{
+        background:var(--card); border:1px solid var(--line); border-radius:6px;
+        box-shadow:var(--shadow); padding:16px; margin:14px 0;
+      }
+      .result-message{white-space:normal;overflow-wrap:anywhere;max-height:none;overflow:visible;display:block;}
+      .card h2{ margin:0 0 8px; font-size:19px; letter-spacing:.05em; }
+      .card h3{ margin:14px 0 6px; font-size:16px; }
+      .card p{ line-height:1.85; margin:6px 0; font-size:15px; }
+      .dim{ color:var(--ink2); font-size:13.5px; line-height:1.8; }
+      .small{ font-size:12.5px; color:var(--ink2); }
+      .center{ text-align:center; }
+      .btn{
+        display:inline-block; border:1px solid var(--line); background:var(--paper2); color:var(--ink);
+        border-radius:6px; padding:9px 16px; font-size:15px; letter-spacing:.05em;
+      }
+      .btn:active{ transform:translateY(1px); }
+      .btn.primary{ background:var(--red); border-color:var(--red); color:#fdf6e3; font-weight:600; }
+      .btn.gold{ background:var(--gold); border-color:var(--gold); color:#fff8e6; font-weight:600; }
+      .btn.ghost{ background:transparent; }
+      .btn:disabled{ opacity:.42; cursor:not-allowed; }
+      .btn.block{ display:block; width:100%; text-align:center; }
+      .btnrow{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+      .btnrow .btn{ flex:1 1 140px; }
+
+      /* ---------- stat bars ---------- */
+      .stats{ display:grid; grid-template-columns:1fr 1fr; gap:8px 18px; }
+      @media (max-width:430px){ .stats{ grid-template-columns:1fr; } }
+      .stat{ display:flex; align-items:center; gap:8px; font-size:13.5px; }
+      .stat .lab{ flex:0 0 34px; letter-spacing:.15em; }
+      .stat .val{ flex:0 0 30px; text-align:right; font-weight:700; }
+      .bar{ flex:1; height:8px; background:var(--bar-bg); border-radius:99px; overflow:hidden; }
+      .bar i{ display:block; height:100%; background:var(--jade); border-radius:99px; transition:width .5s; }
+      .bar i.warn{ background:var(--gold); } .bar i.crit{ background:var(--red2); }
+      .profgrid{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:6px; }
+      @media (max-width:430px){ .profgrid{ grid-template-columns:repeat(2,1fr); } }
+      .prof{
+        border:1px solid var(--line); border-radius:6px; padding:8px 6px; text-align:center; background:var(--paper2);
+      }
+      .prof .pn{ font-size:13px; letter-spacing:.3em; color:var(--ink2); }
+      .prof .pv{ font-size:21px; font-weight:900; margin-top:2px; }
+      .prof.focus{ border-color:var(--red); box-shadow:inset 0 0 0 1px var(--red); }
+      .prof.focus .pn{ color:var(--red); font-weight:700; }
+      .prof .pbar{ height:5px; background:var(--bar-bg); border-radius:99px; margin-top:5px; overflow:hidden; }
+      .prof .pbar i{ display:block; height:100%; background:var(--gold); }
+
+      /* ---------- choices ---------- */
+      .choices{ display:grid; gap:10px; margin-top:12px; }
+      .choice{
+        text-align:left; width:100%; border:1px solid var(--line); background:var(--card);
+        border-radius:6px; padding:12px 14px; font-size:15px; line-height:1.7; color:var(--ink);
+      }
+      .choice:hover{ border-color:var(--red); }
+      .choice .ct{ font-weight:700; font-size:16px; }
+      .choice .cd{ display:block; color:var(--ink2); font-size:13px; margin-top:2px; line-height:1.65; }
+      .choice:disabled{ opacity:.45; cursor:not-allowed; }
+      .choice:disabled:hover{ border-color:var(--line); }
+      .choice.picked{ border-color:var(--red); box-shadow:inset 0 0 0 1px var(--red); background:var(--paper2); }
+      .choice.eliminated{ opacity:.38; text-decoration:line-through; pointer-events:none; }
+      .tag{
+        display:inline-block; font-size:11px; border-radius:3px; padding:1px 6px; margin-left:6px;
+        border:1px solid var(--line); color:var(--ink2); vertical-align:2px; letter-spacing:.05em;
+      }
+      .tag.red{ color:var(--red); border-color:var(--red); }
+      .tag.gold{ color:var(--gold); border-color:var(--gold); }
+      .tag.jade{ color:var(--jade); border-color:var(--jade); }
+
+      /* ---------- log / scroll ---------- */
+      .logbox{
+        border:1px solid var(--line); border-radius:6px; background:var(--paper2);
+        padding:10px 14px; max-height:300px; overflow-y:auto; font-size:13.5px; line-height:1.9;
+      }
+      .logbox .yr{ color:var(--red); font-weight:700; }
+      .delta{ font-size:13px; margin:2px 0; }
+      .delta .up{ color:var(--good); font-weight:700; }
+      .delta .down{ color:var(--bad); font-weight:700; }
+
+      /* ---------- exam ---------- */
+      .examhead{ text-align:center; padding:6px 0 2px; }
+      .examhead .et{ font-family:"Kaiti SC","STKaiti","KaiTi",serif; font-size:34px; letter-spacing:.15em; }
+      .qcard{ border:1px solid var(--line); border-radius:6px; background:var(--card); padding:16px; margin:12px 0; box-shadow:var(--shadow); }
+      .qmeta{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+      .qtext{ font-size:17.5px; line-height:2; }
+      .qtext .blank{ color:var(--red); font-weight:900; letter-spacing:.2em; }
+      .explain{
+        border-left:3px solid var(--gold); background:var(--paper2); padding:10px 12px;
+        font-size:13.5px; line-height:1.85; margin-top:12px; border-radius:0 6px 6px 0;
+      }
+      .explain b{ color:var(--gold); }
+      .verdict{ font-weight:900; font-size:16px; margin-top:10px; }
+      .verdict.ok{ color:var(--good); } .verdict.no{ color:var(--bad); }
+
+      /* timing bar */
+      .timing{ margin:18px 0 6px; }
+      .track{ position:relative; height:30px; border:1px solid var(--line); border-radius:6px; overflow:hidden; background:var(--bar-bg); }
+      .zone-bad{ position:absolute; top:0; bottom:0; background:rgba(165,42,28,.28); }
+      .zone-ok{ position:absolute; top:0; bottom:0; background:rgba(154,123,45,.35); }
+      .zone-gold{ position:absolute; top:0; bottom:0; background:rgba(63,107,79,.55); }
+      .needle{ position:absolute; top:-2px; bottom:-2px; width:4px; background:var(--red); border-radius:2px; box-shadow:0 0 6px rgba(165,42,28,.7); }
+      .tlabels{ display:flex; justify-content:space-between; font-size:11.5px; color:var(--ink2); margin-top:4px; }
+
+      /* ---------- bottom thumb bar ---------- */
+      .thumbbar{
+        position:fixed; left:0; right:0; bottom:0; z-index:40;
+        padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+        background:linear-gradient(transparent, var(--paper) 30%);
+        display:flex; gap:10px; justify-content:center; align-items:stretch;
+      }
+      .thumbbar .inner{ width:100%; max-width:660px; display:flex; gap:10px; }
+      .examBtn{
+        flex:1; background:var(--red); color:#fdf6e3; border:none; border-radius:8px;
+        font-size:19px; font-weight:900; letter-spacing:.35em; padding:14px 10px 14px calc(10px + .35em);
+        box-shadow:0 4px 16px rgba(165,42,28,.45);
+      }
+      .examBtn:disabled{ background:var(--ink2); box-shadow:none; opacity:.55; }
+      .miniBtn{
+        border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:8px;
+        padding:10px 13px; font-size:13.5px;
+      }
+
+      /* ---------- ending card ---------- */
+      .endcard{
+        border:2px solid var(--gold); border-radius:8px; background:var(--card);
+        padding:22px 18px; text-align:center; box-shadow:var(--shadow); position:relative; overflow:hidden;
+      }
+      .endcard::before{
+        content:""; position:absolute; inset:6px; border:1px solid var(--line); border-radius:5px; pointer-events:none;
+      }
+      .endcard .rank{ font-family:"Kaiti SC","STKaiti","KaiTi",serif; font-size:44px; color:var(--red); letter-spacing:.1em; margin:4px 0; }
+      .endcard .life{ text-align:left; font-size:14px; line-height:2; margin:12px auto 0; max-width:440px; }
+      .hallitem{ display:flex; justify-content:space-between; gap:10px; padding:8px 2px; border-bottom:1px dashed var(--line); font-size:14px; }
+      .hallitem:last-child{ border-bottom:none; }
+      input[type="text"]{
+        width:100%; border:1px solid var(--line); border-radius:6px; background:var(--card);
+        color:var(--ink); padding:10px 12px; font-size:16px;
+      }
+      .toast{
+        position:fixed; left:50%; bottom:110px; transform:translateX(-50%) translateY(20px); z-index:60;
+        background:var(--ink); color:var(--paper); padding:10px 18px; border-radius:99px; font-size:14px;
+        opacity:0; pointer-events:none; transition:.3s;
+      }
+      .toast.show{ opacity:.95; transform:translateX(-50%) translateY(0); }
+      .modal-veil{
+        position:fixed; inset:0; background:rgba(20,15,5,.55); z-index:50;
+        display:flex; align-items:center; justify-content:center; padding:18px;
+      }
+      .modal{
+        background:var(--card); border:1px solid var(--gold); border-radius:8px; max-width:520px; width:100%;
+        padding:20px; box-shadow:var(--shadow); max-height:86vh; overflow-y:auto;
+      }
+      .modal h2{ margin:0 0 8px; font-size:20px; }
+      .modal p{ line-height:1.9; font-size:15px; }
+      @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
