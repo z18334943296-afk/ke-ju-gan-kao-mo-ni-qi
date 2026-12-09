@@ -1,0 +1,166 @@
+{
+  "checks": [
+    {
+      "name": "顶栏版本变量v3.0",
+      "passed": true
+    },
+    {
+      "name": "兼修不可同主科",
+      "passed": true
+    },
+    {
+      "name": "苦读两步选择占一年",
+      "passed": true
+    },
+    {
+      "name": "求教实际按钮生效",
+      "passed": true
+    },
+    {
+      "name": "免费模考按钮",
+      "passed": true
+    },
+    {
+      "name": "富裕档名士讲学实际路径",
+      "passed": true
+    },
+    {
+      "name": "富裕档借钱归还顶栏同步",
+      "passed": true
+    },
+    {
+      "name": "三连烧卷心境+15不拉满",
+      "passed": true
+    },
+    {
+      "name": "三连归乡分支",
+      "passed": true
+    },
+    {
+      "name": "对子good功力0",
+      "passed": true
+    },
+    {
+      "name": "对子good功力100",
+      "passed": true
+    },
+    {
+      "name": "对子neat功力0",
+      "passed": true
+    },
+    {
+      "name": "呈卷刷新重新计时",
+      "passed": true
+    },
+    {
+      "name": "呈卷按钮进入策论",
+      "passed": true
+    },
+    {
+      "name": "名次加成UI",
+      "passed": true
+    },
+    {
+      "name": "仕途辅助二选一置灰",
+      "passed": true
+    },
+    {
+      "name": "六年实际按钮事件不重复",
+      "passed": true,
+      "detail": [
+        3,
+        0,
+        1,
+        7,
+        2,
+        6
+      ]
+    },
+    {
+      "name": "风声紧打点UI",
+      "passed": true
+    },
+    {
+      "name": "v2.8仕途旧档兼容",
+      "passed": true
+    },
+    {
+      "name": "新增美术200 herald",
+      "passed": true
+    },
+    {
+      "name": "新增美术200 cell-night",
+      "passed": true
+    },
+    {
+      "name": "新增美术200 academy",
+      "passed": true
+    },
+    {
+      "name": "新增美术200 homecoming",
+      "passed": true
+    },
+    {
+      "name": "新增美术200 salon",
+      "passed": true
+    },
+    {
+      "name": "新增美术200 post-station",
+      "passed": true
+    },
+    {
+      "name": "新增美术200 study",
+      "passed": true
+    },
+    {
+      "name": "新增美术200 seal-xian",
+      "passed": true
+    },
+    {
+      "name": "新增美术200 seal-yuan",
+      "passed": true
+    },
+    {
+      "name": "新增美术200 seal-xiang",
+      "passed": true
+    },
+    {
+      "name": "新增美术200 seal-hui",
+      "passed": true
+    },
+    {
+      "name": "新增美术200 seal-dian",
+      "passed": true
+    },
+    {
+      "name": "五试印章两红三灰",
+      "passed": true
+    },
+    {
+      "name": "新版考试无溢出390",
+      "passed": true
+    },
+    {
+      "name": "新版考试无溢出1280",
+      "passed": true
+    },
+    {
+      "name": "书院图实际接线",
+      "passed": true
+    },
+    {
+      "name": "茶楼图实际接线",
+      "passed": true
+    },
+    {
+      "name": "雨夜驿站接线",
+      "passed": true
+    },
+    {
+      "name": "零页面异常",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "errors": []
+}

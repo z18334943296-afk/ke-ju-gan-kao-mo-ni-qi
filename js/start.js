@@ -9,10 +9,11 @@ var versionSeen=false;
 try{versionSeen=localStorage.getItem("keju_start_version_seen")===KJ_VERSION;}catch(e){}
 app.innerHTML='<section class="kj-start"><div class="kj-hero">'+artImage('start-hero','书生挑灯夜读，窗外远山如墨',true)+'<span class="kj-ver">v'+esc(KJ_VERSION)+'</span></div>'
 +'<div class="kj-body"><header class="kj-heading"><div class="kj-title-row"><h1 class="kj-title">科举赶考</h1><span class="kj-seal">科举</span></div><p class="kj-subtitle">模 拟 器</p></header>'
++'<p class="small center">先辈余荫：学识 +'+ancestorLegacy().xueshi+'</p>'
 +'<div class="kj-actions">'
 +(hasSave()? '<button class="btn gold block" id="btnContinue">继续上一世</button>':"")
 +'<button class="btn primary block" id="btnNew">开启新的一生</button></div>'
-+'<div class="kj-group"><p class="kj-hook">挥笔生花问桀骜，也敢与月争高。</p><details class="kj-rules"><summary>玩法说明 ▾</summary>'+"<p>八岁开蒙，四科功底——<b>经义、诗赋、时务、杂学</b>——要一科一科地磨。县试、院试、乡试、会试、殿试，五关一关比一关难；赶考路上涉水遇盗，带伤进场更是常事。</p><p>这不是点点就赢的游戏。考场之上<b>不当场判卷、不显示正确答案</b>，想靠多考几次背下答案过关，行不通了：五场正考加上落榜重考，<b>题目优先不重复</b>，题库备了 72 道选择题、16 联对子、10 道策论，题池耗尽后重新轮换。总分里<b>四科功底直接占 40 分</b>，还决定默写、对子、策论的根基——功底不够，答案背得再熟也过不了线。</p><p>落榜不可怕，可怕的是连落三榜——心境垮了，人就散了。</p>"+'</details></div>'
++'<div class="kj-group"><p class="kj-hook">挥笔生花问桀骜，也敢与月争高。</p><details class="kj-rules"><summary>玩法说明 ▾</summary>'+"<p>八岁开蒙，四科功底——<b>经义、诗赋、时务、杂学</b>——要一科一科地磨。县试、院试、乡试、会试、殿试，五关一关比一关难；赶考路上涉水遇盗，带伤进场更是常事。</p><p>这不是点点就赢的游戏。考场之上<b>不当场判卷、不显示正确答案</b>，想靠多考几次背下答案过关，行不通了：五场正考加上落榜重考，<b>题目优先不重复</b>，题库备了 120 道选择题、24 联对子、14 道策论，题池耗尽后重新轮换。总分里<b>四科功底直接占 40 分</b>，还决定默写、对子、策论的根基——功底不够，答案背得再熟也过不了线。</p><p>落榜不可怕，可怕的是连落三榜——心境垮了，人就散了。</p>"+'</details></div>'
 +'<div class="kj-group kj-history"><button class="kj-capsule" id="btnVersions">版本记录'+(versionSeen?'':'<span class="kj-dot" aria-label="有新版记录"></span>')+'</button></div>'
 +'<div class="kj-group"><h2 class="kj-group-title">历 代 功 名 录</h2>'+hallHtml+'<button class="kj-capsule" id="btnStartHall">查看全部功名录</button></div>'
 +'<footer class="kj-credits"><p>部分美术由 AI 生成</p><p>进度保存在本机浏览器里，关掉页面下次还能接着读。</p></footer></div></section>';
@@ -55,7 +56,7 @@ app.innerHTML=html;
 var orgs=app.querySelectorAll("[data-org]");
 for(var i=0;i<orgs.length;i++){ (function(el){ el.onclick=function(){
 var o=ORIGINS[+el.getAttribute("data-org")]; S.origin=o;
-S.xueshi=o.init.xueshi; S.wencai=o.init.wencai; S.tipo=o.init.tipo; S.xinjing=o.init.xinjing;
+S.xueshi=clamp(o.init.xueshi+(S.legacyXueshi||0),0,100); S.wencai=o.init.wencai; S.tipo=o.init.tipo; S.xinjing=o.init.xinjing;
 S.yinliang=o.init.yinliang; S.shengwang=o.init.shengwang; S.renqing=o.init.renqing;
 S.prof={ jingyi:o.prof.jingyi, shifu:o.prof.shifu, shiwu:o.prof.shiwu, zaxue:o.prof.zaxue};
 for(var pk in S.prof) S.prof[pk]=clamp(S.prof[pk]+5,0,100);

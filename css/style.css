@@ -223,7 +223,7 @@
 
 /* v2.7：仅开始页，避免影响其余场景。 */
 .kj-hero{position:relative;}
-.kj-hero .start-hero{height:clamp(15rem,44svh,23rem);object-position:bottom;}
+.kj-hero .start-hero{height:clamp(15rem,44svh,23rem);object-position:70% bottom;}
 .kj-ver{position:absolute;right:12px;top:12px;font-size:11px;color:var(--gold);background:rgba(248,239,216,.85);border:1px solid var(--line);border-radius:99px;padding:3px 9px;}
 .kj-body{display:flex;flex-direction:column;gap:.9rem;}
 .kj-heading{text-align:center;}
@@ -243,3 +243,8 @@
 .kj-group-title{text-align:center;font-size:15px;font-weight:normal;color:var(--ink2);margin:0 0 10px;}
 .kj-credits{text-align:center;font-size:10px;opacity:.8;color:var(--ink2);line-height:1.5;}
 .kj-credits p{margin:3px 0;}
+
+.exam-seals{display:flex;justify-content:center;gap:10px;margin:8px 0;}
+.exam-seals img{width:40px;height:40px;margin:0;border-radius:0;opacity:.2;filter:grayscale(1);}
+.exam-seals img.passed{opacity:1;filter:none;}
+.study-scene{max-height:240px;object-position:bottom;}

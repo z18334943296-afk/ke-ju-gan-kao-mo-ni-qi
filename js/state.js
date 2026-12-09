@@ -35,15 +35,20 @@ var NAMES=["沈砚秋","顾临川","陆青崖","苏晚亭","程默之","江枫�
 function talentName(){
 var t=TALENTS.find(function(t){ return t.id===S.talent; }); return t?t.name:"";
 }
+function ancestorLegacy(){
+var h=hall(),excluded=["病殁","弃笔归乡","落第终老","归乡设馆"];
+return {xueshi:Math.min(6,h.filter(function(e){return e.ending&&excluded.indexOf(e.ending)<0;}).length*2),rerolls:h.some(function(e){return e.dianRank==="状元"||e.ending==="状元";})?3:2};
+}
 function newGame(){
+var legacy=ancestorLegacy();
 S={
-phase:"create", name:"", origin:null, talent:null, talentRolls:2, talentPool:[],
+phase:"create", name:"", origin:null, talent:null, talentRolls:legacy.rerolls, legacyXueshi:legacy.xueshi, lastStudySub:null, studyStreak:0, talentPool:[],
 age:8, xueshi:10, wencai:8, tipo:20, xinjing:20, yinliang:10, shengwang:0, renqing:0,
 prof:{ jingyi:8, shifu:5, shiwu:5, zaxue:5},
 rank:0, injured:false, failStreak:0, totalFails:0,
-cooldown:{}, mockUsedYear:-1, mockInfo:null, knownTemp:{}, tempHint:{}, learnedVia:"",
+cooldown:{}, mockUsedYear:-1, mockInfo:null, tempHint:{},
 usedQ:[], usedDuizi:[], usedCelun:[],
-log:[], yearLog:[], dead:false, ending:null, _travelMod:0, _debtBack:null, examMeta:null,
+log:[], dead:false, ending:null, _travelMod:0, _debtBack:null, examMeta:null,
 examsTaken:0, bestScore:0, careerStarted:false
 };
 for(var ei=0;ei<EXAMS.length;ei++){ EXAMS[ei].focusSub=null; EXAMS[ei].temp=null; }
@@ -54,7 +59,7 @@ try{
 var stored=EXAM?JSON.parse(JSON.stringify(EXAM,function(k,v){
 return ["_t0","_pos","_ceDom","travelEv"].indexOf(k)>=0?undefined:v;
 })):null;
-localStorage.setItem(SAVE_KEY,JSON.stringify({version:2.6,S:S,C:C,EXAM:stored}));
+localStorage.setItem(SAVE_KEY,JSON.stringify({version:KJ_VERSION,S:S,C:C,EXAM:stored}));
 }catch(e){}
 }
 function load(){
@@ -64,7 +69,10 @@ var d=JSON.parse(raw); if(!d||!d.S) return false;
 S=d.S; C=d.C||null; EXAM=d.EXAM||null;
 if(S.talent && typeof S.talent==="object") S.talent=S.talent.id;
 if(!S.usedQ) S.usedQ=[]; if(!S.usedDuizi) S.usedDuizi=[]; if(!S.usedCelun) S.usedCelun=[];
-if(!S.tempHint) S.tempHint={}; if(!S.knownTemp) S.knownTemp={};
+if(!S.tempHint) S.tempHint={};
+if(!S.lastStudySub) S.lastStudySub=null; if(!Number.isFinite(S.studyStreak)) S.studyStreak=0;
+if(C) migrateCareer();
+if(EXAM && !Number.isFinite(EXAM.dyAtEntry)) EXAM.dyAtEntry=EXAM.breakdown?EXAM.breakdown.dy:diyuan();
 if(EXAM){
 EXAM.travelEv=TRAVEL[EXAM.travelIndex];
 if(EXAM.step==="travel" && !EXAM.travelEv) EXAM=null;

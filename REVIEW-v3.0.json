@@ -1,0 +1,1291 @@
+{
+  "version": "v3.0",
+  "base": "636535f",
+  "status": "implemented-tested-pending-age-acceptance-clarification",
+  "sourceHashes": {
+    "css/style.css": "f9e41bc22b46ecb6a18928cf76b5350748968c71ac130140781115b6432050e3",
+    "js/audio.js": "df3e28730a37f40326258a0a81ae56988d2d1c58e586c5eed35cbaf37516221a",
+    "js/career.js": "5285a0eec90f3966c2ae12367b940495f27d9cfcb8832d65383c8c0efc4e1cbb",
+    "js/data.js": "88819095648f42cf609d19688928e0f68f3ea9f87b7a6d2092b72013a89d17a5",
+    "js/ending.js": "3eb965d826ef972bb29a5c8617eeacf163a65c81e3b27330809ee8d14c514f39",
+    "js/exam.js": "6f9b38a2817a6392650f709262931e5ce649f98744a6a4db93330dd696ab1816",
+    "js/life.js": "eee0f1d3d0edc26b551b02634d82ac4995a050d6a003eee7ea4b0bb4162356fe",
+    "js/main.js": "fdb0849c9a8a61a5c02e3f704c74ef856e5449e65cfcceddcb200066aab7453f",
+    "js/render.js": "477b95a9e40c6ed6b0bb7cf9d778c777feed27d7a2a1ba0415faac493948e7ea",
+    "js/start.js": "45f7ce0d845aa6f2e7d6c31eb97a22439c2f25088d2b0ae71bf3db3a13992fd9",
+    "js/state.js": "f3ce579af5f4474cafebf562aa06be14b72ce8ff72099545399d8652fd46770a",
+    "js/utils.js": "1d8dc5d2514074b3c98487f78685f82371a4b42b6847ba2c6363f9c1a87d205c"
+  },
+  "locations": [
+    {
+      "file": "js/state.js",
+      "line": 38,
+      "purpose": "function ancestorLegacy"
+    },
+    {
+      "file": "js/state.js",
+      "line": 42,
+      "purpose": "function newGame"
+    },
+    {
+      "file": "js/state.js",
+      "line": 57,
+      "purpose": "function save"
+    },
+    {
+      "file": "js/state.js",
+      "line": 65,
+      "purpose": "function load"
+    },
+    {
+      "file": "js/life.js",
+      "line": 7,
+      "purpose": "function renderLife"
+    },
+    {
+      "file": "js/life.js",
+      "line": 103,
+      "purpose": "function mockHtml"
+    },
+    {
+      "file": "js/life.js",
+      "line": 122,
+      "purpose": "function doMock"
+    },
+    {
+      "file": "js/life.js",
+      "line": 190,
+      "purpose": "function doConsult"
+    },
+    {
+      "file": "js/life.js",
+      "line": 195,
+      "purpose": "function doStudy"
+    },
+    {
+      "file": "js/life.js",
+      "line": 231,
+      "purpose": "function advanceYear"
+    },
+    {
+      "file": "js/exam.js",
+      "line": 45,
+      "purpose": "function startExam"
+    },
+    {
+      "file": "js/exam.js",
+      "line": 57,
+      "purpose": "function renderExam"
+    },
+    {
+      "file": "js/exam.js",
+      "line": 177,
+      "purpose": "function bindDuizi"
+    },
+    {
+      "file": "js/exam.js",
+      "line": 197,
+      "purpose": "function presentConfig"
+    },
+    {
+      "file": "js/exam.js",
+      "line": 249,
+      "purpose": "function essayPoints"
+    },
+    {
+      "file": "js/exam.js",
+      "line": 291,
+      "purpose": "function finishExam"
+    },
+    {
+      "file": "js/exam.js",
+      "line": 355,
+      "purpose": "function renderExamResult"
+    },
+    {
+      "file": "js/career.js",
+      "line": 3,
+      "purpose": "function migrateCareer"
+    },
+    {
+      "file": "js/career.js",
+      "line": 14,
+      "purpose": "function startCareer"
+    },
+    {
+      "file": "js/career.js",
+      "line": 25,
+      "purpose": "function careerSupport"
+    },
+    {
+      "file": "js/career.js",
+      "line": 35,
+      "purpose": "function resolveCareerChoice"
+    },
+    {
+      "file": "js/career.js",
+      "line": 46,
+      "purpose": "function renderCareer"
+    },
+    {
+      "file": "js/data.js",
+      "line": 119,
+      "purpose": "/* ---- 经义（新"
+    },
+    {
+      "file": "js/data.js",
+      "line": 465,
+      "purpose": "var KJ_VERSION"
+    },
+    {
+      "file": "js/data.js",
+      "line": 468,
+      "purpose": "ORIGINS.push"
+    },
+    {
+      "file": "js/data.js",
+      "line": 469,
+      "purpose": "TALENTS.push"
+    },
+    {
+      "file": "js/data.js",
+      "line": 470,
+      "purpose": "CAREER_EVENTS.push"
+    },
+    {
+      "file": "js/start.js",
+      "line": 12,
+      "purpose": "先辈余荫"
+    },
+    {
+      "file": "js/start.js",
+      "line": 59,
+      "purpose": "S.xueshi=clamp"
+    },
+    {
+      "file": "js/ending.js",
+      "line": 18,
+      "purpose": "addHall("
+    },
+    {
+      "file": "js/ending.js",
+      "line": 31,
+      "purpose": "function renderEnd"
+    },
+    {
+      "file": "js/render.js",
+      "line": 3,
+      "purpose": "function artImage"
+    },
+    {
+      "file": "js/render.js",
+      "line": 38,
+      "purpose": "KJ_VERSION"
+    },
+    {
+      "file": "css/style.css",
+      "line": 226,
+      "purpose": ".kj-hero .start-hero"
+    },
+    {
+      "file": "css/style.css",
+      "line": 247,
+      "purpose": ".exam-seals"
+    }
+  ],
+  "verification": {
+    "nodeCheckModules": 11,
+    "diffCheck": true,
+    "bgmUnchanged": true,
+    "newRegression": {
+      "count": 16,
+      "tests": [
+        {
+          "name": "P0-1 版本变量与旧存档迁移",
+          "passed": true
+        },
+        {
+          "name": "P0-2 八面玲珑人情概率边界",
+          "passed": true
+        },
+        {
+          "name": "P0-3/P1-6 六年不重复、刷新保存",
+          "passed": true
+        },
+        {
+          "name": "P0-4 新档不再创建死字段",
+          "passed": true
+        },
+        {
+          "name": "P0-5 底蕴进场锁定和旧卷迁移",
+          "passed": true
+        },
+        {
+          "name": "P1-1 名次加成五档、入仕不重复发奖",
+          "passed": true
+        },
+        {
+          "name": "P1-2 求教消耗一年与人情、不耗体魄心境",
+          "passed": true
+        },
+        {
+          "name": "P1-3 专攻100/80/65%、换科与非苦读重置、自选兼修",
+          "passed": true
+        },
+        {
+          "name": "P1-4 五级呈卷区间/伤势/模考同源",
+          "passed": true
+        },
+        {
+          "name": "P1-5 对子失配只得1分代码路径",
+          "passed": true
+        },
+        {
+          "name": "P1-6 年度辅助二选一、防重复扣款、打点与需要资源",
+          "passed": true
+        },
+        {
+          "name": "P1-7 题库120/24/14、旧题完全不变、难度与洗牌映射",
+          "passed": true
+        },
+        {
+          "name": "P1-9 声望60免费模考、每年一次",
+          "passed": true
+        },
+        {
+          "name": "P2 余荫封顶、状元换批与旧功名录兼容",
+          "passed": true
+        },
+        {
+          "name": "P2 新出身与新天赋",
+          "passed": true
+        },
+        {
+          "name": "P2 囊萤映雪体魄门槛",
+          "passed": true
+        }
+      ]
+    },
+    "legacyRegression": {
+      "tests": [
+        {
+          "name": "旧对象天赋迁移及名称",
+          "passed": true
+        },
+        {
+          "name": "妙笔/铁笔/博雅/硬朗/玲珑/温故/临危效果",
+          "passed": true
+        },
+        {
+          "name": "过目不忘收益/卷王体耗和心境",
+          "passed": true
+        },
+        {
+          "name": "考试对象/赶路函数恢复/运行字段过滤",
+          "passed": true
+        },
+        {
+          "name": "缺失考试现场按快照精确回滚",
+          "passed": true
+        },
+        {
+          "name": "v2.1旧考试存档释放最后5/2/1题",
+          "passed": true
+        },
+        {
+          "name": "放榜快照/风声保留/重复结算拦截",
+          "passed": true
+        },
+        {
+          "name": "拜师自选/起始功底/策论分数/模考不消耗题库",
+          "passed": true
+        },
+        {
+          "name": "v2.3 功名逐级加成/副科/主科满值",
+          "passed": true
+        },
+        {
+          "name": "v2.3 过关奖励只发一次/判分前属性快照",
+          "passed": true
+        },
+        {
+          "name": "v2.3 秀才后拜师/练字/冷却/分数线",
+          "passed": true
+        },
+        {
+          "name": "v2.3 模考波动拆解与期望有限/题池不变",
+          "passed": true
+        }
+      ]
+    },
+    "browserRegression": {
+      "tests": [
+        {
+          "name": "开始页主视觉完整加载、底部裁切、优先加载",
+          "passed": true,
+          "details": {
+            "src": "assets/images/start-hero.webp",
+            "loaded": true,
+            "hidden": false,
+            "alt": "书生挑灯夜读，窗外远山如墨",
+            "loading": "eager",
+            "position": "70% 100%",
+            "width": 362,
+            "height": 368
+          }
+        },
+        {
+          "name": "首图预加载及AI美术鸣谢",
+          "passed": true
+        },
+        {
+          "name": "美术文件可访问 start-hero",
+          "passed": true
+        },
+        {
+          "name": "美术文件可访问 exam-hall",
+          "passed": true
+        },
+        {
+          "name": "美术文件可访问 career",
+          "passed": true
+        },
+        {
+          "name": "美术文件可访问 ending",
+          "passed": true
+        },
+        {
+          "name": "美术文件可访问 exam-xian",
+          "passed": true
+        },
+        {
+          "name": "美术文件可访问 exam-yuan",
+          "passed": true
+        },
+        {
+          "name": "美术文件可访问 exam-xiang",
+          "passed": true
+        },
+        {
+          "name": "美术文件可访问 exam-hui",
+          "passed": true
+        },
+        {
+          "name": "美术文件可访问 exam-dian",
+          "passed": true
+        },
+        {
+          "name": "美术文件可访问 journey",
+          "passed": true
+        },
+        {
+          "name": "美术文件可访问 hall-of-fame",
+          "passed": true
+        },
+        {
+          "name": "考试横幅 县试",
+          "passed": true,
+          "details": {
+            "src": "assets/images/exam-xian.webp",
+            "loaded": true,
+            "hidden": false,
+            "alt": "县试考场水墨风景",
+            "loading": "lazy",
+            "position": "50% 50%",
+            "width": 362,
+            "height": 139
+          }
+        },
+        {
+          "name": "考试横幅 院试",
+          "passed": true,
+          "details": {
+            "src": "assets/images/exam-yuan.webp",
+            "loaded": true,
+            "hidden": false,
+            "alt": "院试考场水墨风景",
+            "loading": "lazy",
+            "position": "50% 50%",
+            "width": 362,
+            "height": 139
+          }
+        },
+        {
+          "name": "考试横幅 乡试",
+          "passed": true,
+          "details": {
+            "src": "assets/images/cell-night.webp",
+            "loaded": true,
+            "hidden": false,
+            "alt": "乡试考场水墨风景",
+            "loading": "lazy",
+            "position": "50% 50%",
+            "width": 362,
+            "height": 167
+          }
+        },
+        {
+          "name": "考试横幅 会试",
+          "passed": true,
+          "details": {
+            "src": "assets/images/cell-night.webp",
+            "loaded": true,
+            "hidden": false,
+            "alt": "会试考场水墨风景",
+            "loading": "lazy",
+            "position": "50% 50%",
+            "width": 362,
+            "height": 167
+          }
+        },
+        {
+          "name": "考试横幅 殿试",
+          "passed": true,
+          "details": {
+            "src": "assets/images/exam-dian.webp",
+            "loaded": true,
+            "hidden": false,
+            "alt": "殿试考场水墨风景",
+            "loading": "lazy",
+            "position": "50% 50%",
+            "width": 362,
+            "height": 139
+          }
+        },
+        {
+          "name": "赶考横幅",
+          "passed": true,
+          "details": {
+            "src": "assets/images/journey.webp",
+            "loaded": true,
+            "hidden": false,
+            "alt": "书生挑担行走在山间赶考路上",
+            "loading": "lazy",
+            "position": "50% 50%",
+            "width": 362,
+            "height": 167
+          }
+        },
+        {
+          "name": "放榜横幅",
+          "passed": true,
+          "details": {
+            "src": "assets/images/herald.webp",
+            "loaded": true,
+            "hidden": false,
+            "alt": "报录人敲锣，街头红榜揭晓",
+            "loading": "lazy",
+            "position": "50% 50%",
+            "width": 362,
+            "height": 167
+          }
+        },
+        {
+          "name": "落榜复盘区分失分经义与功底诗赋，并按加权分换算",
+          "passed": true,
+          "details": {
+            "advice": {
+              "weak": "诗赋",
+              "subjects": [
+                "经义"
+              ],
+              "mcqLoss": 3.260869565217391,
+              "known": 92,
+              "complete": true,
+              "coupletLoss": 3.3,
+              "essayLoss": 12
+            },
+            "text": "本场默写失分最多：经义（各约 3.3 分）；功底最弱：诗赋。\n\n其他题型距满分：对子 3.3 分、策论 12.0 分。请同时复习失分科目和补足功底，体魄或心境不足时先调养。\n\n模考区间跨过录取线仍有落榜风险，呈卷、伤势和赶考修正另见上方明细。"
+          }
+        },
+        {
+          "name": "失分并列、旧明细缺失及默写全对均有准确提示",
+          "passed": true,
+          "details": {
+            "tied": {
+              "weak": "诗赋",
+              "subjects": [
+                "经义",
+                "时务"
+              ],
+              "mcqLoss": 12.5,
+              "known": 20,
+              "complete": true,
+              "coupletLoss": 3.3,
+              "essayLoss": 12
+            },
+            "missing": "<div class=\"study-advice\"><p><b>本场默写明细不足，暂不判断失分科目</b>；功底最弱：诗赋。</p><p>其他题型距满分：对子 3.3 分、策论 12.0 分。请同时复习失分科目和补足功底，体魄或心境不足时先调养。</p><p class=\"small\">模考区间跨过录取线仍有落榜风险，呈卷、伤势和赶考修正另见上方明细。</p></div>",
+            "perfect": "<div class=\"study-advice\"><p><b>本场默写全部得分，没有失分科目</b>；功底最弱：诗赋。</p><p>其他题型距满分：对子 3.3 分、策论 12.0 分。请同时复习失分科目和补足功底，体魄或心境不足时先调养。</p><p class=\"small\">模考区间跨过录取线仍有落榜风险，呈卷、伤势和赶考修正另见上方明细。</p></div>"
+          }
+        },
+        {
+          "name": "低值5点提醒、6点不提醒、恢复后消失且不改变状态",
+          "passed": true,
+          "details": {
+            "out": [
+              {
+                "hp": 6,
+                "mood": 6,
+                "text": "",
+                "unchanged": true
+              },
+              {
+                "hp": 5,
+                "mood": 6,
+                "text": "体魄仅剩 5，已近耗尽。请优先调养，继续消耗可能结束本世。",
+                "unchanged": true
+              },
+              {
+                "hp": 6,
+                "mood": 5,
+                "text": "心境仅剩 5，已近崩摧。请优先调养，继续消耗可能结束本世。",
+                "unchanged": true
+              },
+              {
+                "hp": 1,
+                "mood": 1,
+                "text": "体魄仅剩 1，已近耗尽；心境仅剩 1，已近崩摧。请优先调养，继续消耗可能结束本世。",
+                "unchanged": true
+              }
+            ],
+            "recovered": true
+          }
+        },
+        {
+          "name": "仕途横幅",
+          "passed": true,
+          "details": {
+            "src": "assets/images/career.webp",
+            "loaded": true,
+            "hidden": false,
+            "alt": "衙门大堂与石铺庭院",
+            "loading": "lazy",
+            "position": "50% 50%",
+            "width": 362,
+            "height": 167
+          }
+        },
+        {
+          "name": "仕途也显示危急提醒",
+          "passed": true
+        },
+        {
+          "name": "结局横幅在文字上方，终局不显示危急提醒",
+          "passed": true,
+          "details": {
+            "src": "assets/images/homecoming.webp",
+            "loaded": true,
+            "hidden": false,
+            "alt": "夕阳下归乡的老人，门楼红灯映路",
+            "loading": "lazy",
+            "position": "50% 50%",
+            "width": 362,
+            "height": 167
+          }
+        },
+        {
+          "name": "功名录横幅",
+          "passed": true,
+          "details": {
+            "src": "assets/images/hall-of-fame.webp",
+            "loaded": true,
+            "hidden": false,
+            "alt": "文昌塔与石牌坊立于江水雾山之间",
+            "loading": "lazy",
+            "position": "50% 50%",
+            "width": 312,
+            "height": 144
+          }
+        },
+        {
+          "name": "旧v2.4存档迁移保持属性、存档键和天赋兼容",
+          "passed": true,
+          "details": {
+            "before": {
+              "age": 8,
+              "prof": {
+                "jingyi": 25,
+                "shifu": 21,
+                "shiwu": 13,
+                "zaxue": 15
+              },
+              "money": 14
+            },
+            "after": {
+              "age": 8,
+              "prof": {
+                "jingyi": 25,
+                "shifu": 21,
+                "shiwu": 13,
+                "zaxue": 15
+              },
+              "money": 14,
+              "talent": "guomu",
+              "key": "keju_lianjie_save_v1"
+            }
+          }
+        },
+        {
+          "name": "考试封卷后刷新可续考，横幅不影响计分",
+          "passed": true,
+          "details": {
+            "examBefore": {
+              "qi": 0,
+              "earned": 0,
+              "answered": true,
+              "focus": "时务"
+            },
+            "examAfter": {
+              "qi": 0,
+              "earned": 0,
+              "answered": true,
+              "focus": "时务"
+            }
+          }
+        },
+        {
+          "name": "页面无横向溢出 320",
+          "passed": true,
+          "details": {
+            "width": 320,
+            "scroll": 320
+          }
+        },
+        {
+          "name": "页面无横向溢出 390",
+          "passed": true,
+          "details": {
+            "width": 390,
+            "scroll": 390
+          }
+        },
+        {
+          "name": "页面无横向溢出 1280",
+          "passed": true,
+          "details": {
+            "width": 1280,
+            "scroll": 1280
+          }
+        },
+        {
+          "name": "首图请求失败时隐藏，游戏仍可开始",
+          "passed": true,
+          "details": {
+            "display": "none",
+            "hidden": true
+          }
+        },
+        {
+          "name": "考试图加载失败仍可答题",
+          "passed": true
+        },
+        {
+          "name": "无页面脚本异常",
+          "passed": true,
+          "details": []
+        }
+      ],
+      "errors": [],
+      "scope": "隔离浏览器上下文、定向角色与失败请求注入；不是真人通关或完整难度重测。"
+    },
+    "extraBrowser": {
+      "checks": [
+        {
+          "name": "顶栏版本变量v3.0",
+          "passed": true
+        },
+        {
+          "name": "兼修不可同主科",
+          "passed": true
+        },
+        {
+          "name": "苦读两步选择占一年",
+          "passed": true
+        },
+        {
+          "name": "求教实际按钮生效",
+          "passed": true
+        },
+        {
+          "name": "免费模考按钮",
+          "passed": true
+        },
+        {
+          "name": "富裕档名士讲学实际路径",
+          "passed": true
+        },
+        {
+          "name": "富裕档借钱归还顶栏同步",
+          "passed": true
+        },
+        {
+          "name": "三连烧卷心境+15不拉满",
+          "passed": true
+        },
+        {
+          "name": "三连归乡分支",
+          "passed": true
+        },
+        {
+          "name": "对子good功力0",
+          "passed": true
+        },
+        {
+          "name": "对子good功力100",
+          "passed": true
+        },
+        {
+          "name": "对子neat功力0",
+          "passed": true
+        },
+        {
+          "name": "呈卷刷新重新计时",
+          "passed": true
+        },
+        {
+          "name": "呈卷按钮进入策论",
+          "passed": true
+        },
+        {
+          "name": "名次加成UI",
+          "passed": true
+        },
+        {
+          "name": "仕途辅助二选一置灰",
+          "passed": true
+        },
+        {
+          "name": "六年实际按钮事件不重复",
+          "passed": true,
+          "detail": [
+            3,
+            0,
+            1,
+            7,
+            2,
+            6
+          ]
+        },
+        {
+          "name": "风声紧打点UI",
+          "passed": true
+        },
+        {
+          "name": "v2.8仕途旧档兼容",
+          "passed": true
+        },
+        {
+          "name": "新增美术200 herald",
+          "passed": true
+        },
+        {
+          "name": "新增美术200 cell-night",
+          "passed": true
+        },
+        {
+          "name": "新增美术200 academy",
+          "passed": true
+        },
+        {
+          "name": "新增美术200 homecoming",
+          "passed": true
+        },
+        {
+          "name": "新增美术200 salon",
+          "passed": true
+        },
+        {
+          "name": "新增美术200 post-station",
+          "passed": true
+        },
+        {
+          "name": "新增美术200 study",
+          "passed": true
+        },
+        {
+          "name": "新增美术200 seal-xian",
+          "passed": true
+        },
+        {
+          "name": "新增美术200 seal-yuan",
+          "passed": true
+        },
+        {
+          "name": "新增美术200 seal-xiang",
+          "passed": true
+        },
+        {
+          "name": "新增美术200 seal-hui",
+          "passed": true
+        },
+        {
+          "name": "新增美术200 seal-dian",
+          "passed": true
+        },
+        {
+          "name": "五试印章两红三灰",
+          "passed": true
+        },
+        {
+          "name": "新版考试无溢出390",
+          "passed": true
+        },
+        {
+          "name": "新版考试无溢出1280",
+          "passed": true
+        },
+        {
+          "name": "书院图实际接线",
+          "passed": true
+        },
+        {
+          "name": "茶楼图实际接线",
+          "passed": true
+        },
+        {
+          "name": "雨夜驿站接线",
+          "passed": true
+        },
+        {
+          "name": "零页面异常",
+          "passed": true,
+          "detail": []
+        }
+      ],
+      "errors": []
+    }
+  },
+  "simulation": {
+    "policy": "原4出身/9天赋均衡轮换，无先辈；优先最弱科、兼修第二弱；低体魄心境/受伤调养，缺钱抄书；模型均分达到线-3即应试，无人为年龄门槛；对子工整、策论只用风声；呈卷误差 N(80ms,160ms)；安全事件与赶考选择；实际生产成长/判分/抽题/事件/冷却。模拟者使用设定正确率估计应试机会，无银两模考操作。",
+    "seed": "LCG seed1..360",
+    "runsPerRate": 360,
+    "baseline": [
+      {
+        "rate": 0.5,
+        "n": 360,
+        "stages": {
+          "xian": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 15,
+            "median": 17,
+            "ageP90": 19,
+            "attempts": 541,
+            "attemptPassRate": 0.6654343807763401,
+            "marginP10": -7,
+            "marginMedian": 3,
+            "marginP90": 12
+          },
+          "yuan": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 18,
+            "median": 20,
+            "ageP90": 23,
+            "attempts": 509,
+            "attemptPassRate": 0.7072691552062869,
+            "marginP10": -6,
+            "marginMedian": 4,
+            "marginP90": 13
+          },
+          "xiang": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 19,
+            "median": 22,
+            "ageP90": 25,
+            "attempts": 525,
+            "attemptPassRate": 0.6857142857142857,
+            "marginP10": -6,
+            "marginMedian": 4,
+            "marginP90": 14
+          },
+          "hui": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 20,
+            "median": 22,
+            "ageP90": 26,
+            "attempts": 518,
+            "attemptPassRate": 0.694980694980695,
+            "marginP10": -5,
+            "marginMedian": 4,
+            "marginP90": 15
+          },
+          "dian": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 20,
+            "median": 22,
+            "ageP90": 26,
+            "attempts": 360,
+            "attemptPassRate": 1,
+            "marginP10": 57,
+            "marginMedian": 66,
+            "marginP90": 75
+          }
+        }
+      },
+      {
+        "rate": 0.7,
+        "n": 360,
+        "stages": {
+          "xian": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 13,
+            "median": 14,
+            "ageP90": 15,
+            "attempts": 521,
+            "attemptPassRate": 0.690978886756238,
+            "marginP10": -7,
+            "marginMedian": 4,
+            "marginP90": 12
+          },
+          "yuan": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 15,
+            "median": 17,
+            "ageP90": 19,
+            "attempts": 493,
+            "attemptPassRate": 0.7302231237322515,
+            "marginP10": -5,
+            "marginMedian": 4,
+            "marginP90": 12
+          },
+          "xiang": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 16,
+            "median": 18,
+            "ageP90": 21,
+            "attempts": 486,
+            "attemptPassRate": 0.7407407407407407,
+            "marginP10": -5,
+            "marginMedian": 4,
+            "marginP90": 13
+          },
+          "hui": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 16,
+            "median": 19,
+            "ageP90": 22,
+            "attempts": 477,
+            "attemptPassRate": 0.7547169811320755,
+            "marginP10": -5,
+            "marginMedian": 4,
+            "marginP90": 13
+          },
+          "dian": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 16,
+            "median": 19,
+            "ageP90": 22,
+            "attempts": 360,
+            "attemptPassRate": 1,
+            "marginP10": 57,
+            "marginMedian": 66,
+            "marginP90": 73
+          }
+        }
+      },
+      {
+        "rate": 0.9,
+        "n": 360,
+        "stages": {
+          "xian": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 9,
+            "median": 10,
+            "ageP90": 12,
+            "attempts": 491,
+            "attemptPassRate": 0.7331975560081466,
+            "marginP10": -4,
+            "marginMedian": 3,
+            "marginP90": 10
+          },
+          "yuan": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 11,
+            "median": 13,
+            "ageP90": 16,
+            "attempts": 469,
+            "attemptPassRate": 0.767590618336887,
+            "marginP10": -5,
+            "marginMedian": 4,
+            "marginP90": 10
+          },
+          "xiang": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 13,
+            "median": 14,
+            "ageP90": 17,
+            "attempts": 449,
+            "attemptPassRate": 0.8017817371937639,
+            "marginP10": -4,
+            "marginMedian": 4,
+            "marginP90": 11
+          },
+          "hui": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 16,
+            "median": 16,
+            "ageP90": 18,
+            "attempts": 405,
+            "attemptPassRate": 0.8888888888888888,
+            "marginP10": -1,
+            "marginMedian": 8,
+            "marginP90": 15
+          },
+          "dian": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 16,
+            "median": 16,
+            "ageP90": 18,
+            "attempts": 360,
+            "attemptPassRate": 1,
+            "marginP10": 60,
+            "marginMedian": 68,
+            "marginP90": 76
+          }
+        }
+      }
+    ],
+    "v3": [
+      {
+        "rate": 0.5,
+        "n": 360,
+        "stages": {
+          "xian": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 15,
+            "median": 17,
+            "ageP90": 19,
+            "attempts": 546,
+            "attemptPassRate": 0.6593406593406593,
+            "marginP10": -6,
+            "marginMedian": 3,
+            "marginP90": 12
+          },
+          "yuan": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 18,
+            "median": 20,
+            "ageP90": 23,
+            "attempts": 527,
+            "attemptPassRate": 0.683111954459203,
+            "marginP10": -6,
+            "marginMedian": 3,
+            "marginP90": 13
+          },
+          "xiang": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 19,
+            "median": 22,
+            "ageP90": 25,
+            "attempts": 524,
+            "attemptPassRate": 0.6870229007633588,
+            "marginP10": -8,
+            "marginMedian": 3,
+            "marginP90": 13
+          },
+          "hui": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 20,
+            "median": 23,
+            "ageP90": 27,
+            "attempts": 518,
+            "attemptPassRate": 0.694980694980695,
+            "marginP10": -8,
+            "marginMedian": 3,
+            "marginP90": 14
+          },
+          "dian": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 20,
+            "median": 23,
+            "ageP90": 27,
+            "attempts": 360,
+            "attemptPassRate": 1,
+            "marginP10": 52,
+            "marginMedian": 62,
+            "marginP90": 74
+          }
+        }
+      },
+      {
+        "rate": 0.7,
+        "n": 360,
+        "stages": {
+          "xian": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 12,
+            "median": 14,
+            "ageP90": 16,
+            "attempts": 515,
+            "attemptPassRate": 0.6990291262135923,
+            "marginP10": -8,
+            "marginMedian": 4,
+            "marginP90": 11
+          },
+          "yuan": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 15,
+            "median": 17,
+            "ageP90": 20,
+            "attempts": 535,
+            "attemptPassRate": 0.6728971962616822,
+            "marginP10": -6,
+            "marginMedian": 3,
+            "marginP90": 11
+          },
+          "xiang": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 16,
+            "median": 19,
+            "ageP90": 22,
+            "attempts": 533,
+            "attemptPassRate": 0.6754221388367729,
+            "marginP10": -9,
+            "marginMedian": 3,
+            "marginP90": 12
+          },
+          "hui": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 17,
+            "median": 20,
+            "ageP90": 24,
+            "attempts": 534,
+            "attemptPassRate": 0.6741573033707865,
+            "marginP10": -7,
+            "marginMedian": 3,
+            "marginP90": 13
+          },
+          "dian": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 17,
+            "median": 20,
+            "ageP90": 24,
+            "attempts": 360,
+            "attemptPassRate": 1,
+            "marginP10": 53,
+            "marginMedian": 63,
+            "marginP90": 73
+          }
+        }
+      },
+      {
+        "rate": 0.9,
+        "n": 360,
+        "stages": {
+          "xian": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 9,
+            "median": 10,
+            "ageP90": 12,
+            "attempts": 482,
+            "attemptPassRate": 0.7468879668049793,
+            "marginP10": -4,
+            "marginMedian": 3,
+            "marginP90": 10
+          },
+          "yuan": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 11,
+            "median": 13,
+            "ageP90": 16,
+            "attempts": 497,
+            "attemptPassRate": 0.7243460764587525,
+            "marginP10": -6,
+            "marginMedian": 3,
+            "marginP90": 10
+          },
+          "xiang": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 13,
+            "median": 15,
+            "ageP90": 18,
+            "attempts": 492,
+            "attemptPassRate": 0.7317073170731707,
+            "marginP10": -6,
+            "marginMedian": 4,
+            "marginP90": 11
+          },
+          "hui": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 16,
+            "median": 16,
+            "ageP90": 20,
+            "attempts": 451,
+            "attemptPassRate": 0.7982261640798226,
+            "marginP10": -4,
+            "marginMedian": 5,
+            "marginP90": 14
+          },
+          "dian": {
+            "passed": 360,
+            "passBy75": 1,
+            "ageP10": 16,
+            "median": 16,
+            "ageP90": 20,
+            "attempts": 360,
+            "attemptPassRate": 1,
+            "marginP10": 56,
+            "marginMedian": 65,
+            "marginP90": 73
+          }
+        }
+      }
+    ],
+    "caveats": [
+      "非真人通关；固定操作误差模型不代表全体玩家。",
+      "70%档中位数19→20岁，90%档16→16岁；不能声称各档均被延后至19–20岁。",
+      "主对照统一原4出身/9天赋、无余荫以隔离规则改变。新增出身/天赋/继承由专项用例验证。",
+      "旧v2.8存档没有完整仕途事件历史，迁移仅能从当前事件建立usedEv，保证升级后不重复已知事件。"
+    ]
+  },
+  "assets": {
+    "count": 23,
+    "bytes": 1256176,
+    "unchanged": true,
+    "budgetNote": "既有仓库素材为1,256,176B；低于1.2MiB(1,258,291B)，高于十进制1.2MB(1,200,000B)。本次未改动素材字节。"
+  },
+  "optionalOmitted": [
+    "P1-12 BGM播放状态点"
+  ],
+  "questionDraftCorrections": [
+    "公孙丑上→公孙丑下",
+    "氾胜之书：去除现存最早歧义，改问作者与辑佚本",
+    "浑天仪→明确浑仪/浑象",
+    "李贺上句与石延年下句分别注明",
+    "琵琶记窗下原句与寒窗通行异文区分",
+    "杜甫绝句四首其三",
+    "六艺限定周礼保氏，避免六经歧义",
+    "十九年七闰改问汉武帝颁行历法，不称该法始创于太初历",
+    "募役法推行年熙宁四年1071",
+    "新对子工整项铁杵磨成针五字改铁杵成针四字",
+    "大鹏原诗承接不再冒称逐字工对"
+  ]
+}

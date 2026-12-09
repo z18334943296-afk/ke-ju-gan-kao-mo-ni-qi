@@ -32,21 +32,22 @@ var debtHtml=S._debtNotice?'<div class="card"><h2>'+esc(S._debtNotice.title)+'</
 
 var terms=masterTerms();
 var acts=[
-{ id:"study", t:"苦读", d:"选一科专攻一年，收益随功名提高；另兼修第二弱科 +4（与主科重合时取最弱科）。耗体魄与心境。", sub:true},
+{ id:"study", t:"苦读", d:"自选主科和另一科兼修 +4。同科连续苦读：首年 100%、次年 80%、三年起 65%，换科重置。耗体魄与心境。", sub:true},
 { id:"pen", t:"练字", d:"临帖一年。文采 +，卷面先声夺人，心境微涨。", fx:function(){ var g=ri(6,8); if(S.talent==="miaobi") g=Math.round(g*1.4); if(S.talent==="tiebi") g=Math.round(g*1.3); S.wencai=clamp(S.wencai+g,0,100); S.prof.shifu=clamp(S.prof.shifu+2,0,100); S.xinjing=clamp(S.xinjing+1,0,100); return "临帖一年，笔下渐有筋骨。文采 +"+g+"，诗赋 +2。";}},
 { id:"master", t:"拜师", d:"束脩 "+terms.cost+" 两，学识增长、自选一科功底 +"+terms.gain+"、声望 +2。", need:{yinliang:terms.cost}, master:true},
 { id:"copy", t:"抄书赚钱", d:"为书肆抄书一年。银两 +5~8，学识微涨，熬眼睛耗体魄。", fx:function(){ var g=ri(5,8); S.yinliang+=g; S.xueshi=clamp(S.xueshi+1,0,100); S.tipo=clamp(S.tipo-3,0,100); return "抄了一年书，眼睛发酸，钱袋鼓了。银两 +"+g+"，学识 +1，体魄 -3。";}},
-{ id:"friends", t:"结交文友", d:"诗会文社走动一年。声望 +，心境 +，或得人情；运气好还能探得主考性情。", fx:function(){ var g=ri(3,5); if(S.talent==="linglong") g=Math.round(g*1.5); S.shengwang+=g; S.xinjing=clamp(S.xinjing+3,0,100); var extra=""; if(Math.random()<0.55){ S.renqing+=1; extra+="席间结下一份善缘，人情 +1。";} var ne2=nextExam(); if(ne2 &&!(S.tempHint&&S.tempHint[ne2.exam.id]) && Math.random()<0.5){ makeTempHint(ne2.exam); extra+=" 有文友含糊透露：本场主考的性情只在两个路数之间，未有准信——见考试信息。";} return "一年诗酒文会，名声渐起。声望 +"+g+"，心境 +3。"+extra;}},
+{ id:"friends", t:"结交文友", d:"诗会文社走动一年。声望 +，心境 +，或得人情；运气好还能探得主考性情。", fx:function(){ var g=ri(3,5); if(S.talent==="linglong") g=Math.round(g*1.5); S.shengwang+=g; S.xinjing=clamp(S.xinjing+3,0,100); var extra=""; if(Math.random()<(S.talent==="linglong"?0.8:0.55)){ S.renqing+=1; extra+="席间结下一份善缘，人情 +1。";} var ne2=nextExam(); if(ne2 &&!(S.tempHint&&S.tempHint[ne2.exam.id]) && Math.random()<0.5){ makeTempHint(ne2.exam); extra+=" 有文友含糊透露：本场主考的性情只在两个路数之间，未有准信——见考试信息。";} return "一年诗酒文会，名声渐起。声望 +"+g+"，心境 +3。"+extra;}},
 { id:"rest", t:"调养", d:"停课将息一年。体魄 +，心境 +，可治好身上的伤。", fx:function(){ var g=ri(10,13); if(S.talent==="jianlang") g=Math.round(g*1.4); S.tipo=clamp(S.tipo+g,0,100); S.xinjing=clamp(S.xinjing+8,0,100); var healed=""; if(S.injured){ S.injured=false; S.injuryReason=""; healed="身上的伤也养好了，整个人松快下来。";} return "一年粗茶淡饭、早睡早起。体魄 +"+g+"，心境 +8。"+healed;}}
+,{id:"consult",t:"登门求教",d:"耗人情 1，自选一科功底 +8、声望 +1，不耗体魄/心境；占用一年行动。",consult:true}
 ];
 var actHtml=acts.map(function(a,i){
-var dis = a.need && S.yinliang<a.need.yinliang;
-return '<button class="choice" data-act="'+i+'" '+(dis?"disabled":"")+'><span class="ct">'+a.t+(a.need?'<span class="tag gold">需银 '+a.need.yinliang+' 两</span>':"")+(dis?'<span class="tag red">银两不足</span>':"")+'</span><span class="cd">'+a.d+'</span></button>';
+var dis = a.consult?S.renqing<1:a.need && S.yinliang<a.need.yinliang;
+return '<button class="choice" data-act="'+i+'" '+(dis?"disabled":"")+'><span class="ct">'+a.t+(a.need?'<span class="tag gold">需银 '+a.need.yinliang+' 两</span>':"")+(dis?'<span class="tag red">'+(a.consult?"人情不足":"银两不足")+'</span>':"")+'</span><span class="cd">'+a.d+'</span></button>';
 }).join("");
 var studyRow="";
 if(S._studyPick){
-studyRow='<div class="card"><h3>选定学习科目</h3><div class="choices">'
-+ SUBJECTS.map(function(nm){ var k=SUBKEY[nm]; return '<button class="choice" data-sub="'+k+'"><span class="ct">'+nm+'（当前 '+Math.round(S.prof[k])+'）</span><span class="cd">'+subDesc(k)+'</span></button>';}).join("")
+studyRow='<div class="card"><h3>'+(S._studyMain?'选择兼修科目（不可与主科相同）':'选定学习科目')+'</h3>'+artImage(S._masterPick?'academy':'study',S._masterPick?'竹窗书院中名师与弟子讲学':'书生在窗下挑灯苦读').replace('scene-art','scene-art study-scene')+'<div class="choices">'
++ SUBJECTS.filter(function(nm){return SUBKEY[nm]!==S._studyMain;}).map(function(nm){ var k=SUBKEY[nm]; return '<button class="choice" data-sub="'+k+'"><span class="ct">'+nm+'（当前 '+Math.round(S.prof[k])+'）</span><span class="cd">'+subDesc(k)+'</span></button>';}).join("")
 +'</div><div class="btnrow"><button class="btn ghost" id="btnCancelStudy">作罢</button></div></div>';
 }
 app.innerHTML=
@@ -66,15 +67,21 @@ app.innerHTML=
 var nodes=app.querySelectorAll("[data-act]");
 for(var i=0;i<nodes.length;i++){ (function(el){ el.onclick=function(){
 var a=acts[+el.getAttribute("data-act")];
+if(a.consult){if(S.renqing<1)return; S._consultPick=true; S._masterPick=false; S._studyMain=null; S._studyPick=true; render();return;}
+S._consultPick=false; S._studyMain=null;
 if(a.master){ S._masterPick=true; S._studyPick=true; render(); return;}
 if(a.sub){ S._masterPick=false; S._studyPick=true; render(); return;}
 doYear(a.fx, a.t);
 };})(nodes[i]);}
 var subs=app.querySelectorAll("[data-sub]");
 for(var j=0;j<subs.length;j++){ (function(el){ el.onclick=function(){
-var k=el.getAttribute("data-sub"); S._studyPick=false; if(S._masterPick){ S._masterPick=false; doMaster(k); } else doStudy(k);
+var k=el.getAttribute("data-sub");
+if(S._consultPick){S._consultPick=false;S._studyPick=false;doConsult(k);}
+else if(S._masterPick){S._masterPick=false;S._studyPick=false;doMaster(k);}
+else if(!S._studyMain){S._studyMain=k;render();}
+else {var main=S._studyMain;S._studyMain=null;S._studyPick=false;doStudy(main,k);}
 };})(subs[j]);}
-var cs=$("btnCancelStudy"); if(cs) cs.onclick=function(){ S._studyPick=false; S._masterPick=false; render();};
+var cs=$("btnCancelStudy"); if(cs) cs.onclick=function(){ S._studyPick=false; S._masterPick=false; S._consultPick=false; S._studyMain=null; render();};
 var bm=$("btnMock"); if(bm) bm.onclick=function(){ doMock();};
 /* v2：花 1 点人情打探主考性情的入口已彻底取消 */
 var bc2=$("btnCareer"); if(bc2) bc2.onclick=function(){ startCareer();};
@@ -91,19 +98,19 @@ return RANKS[S.rank]+" · 下一场 "+ne.exam.name;
 function resultCardHtml(){
 if(!S._result) return "";
 var r=S._result;
-return '<div class="card result-card" style="border-color:var(--gold)"><h2>'+esc(r.title)+'</h2><p class="result-message">'+r.msg+'</p><button class="btn" id="btnDismissResult">知道了</button></div>';
+return '<div class="card result-card" style="border-color:var(--gold)"><h2>'+esc(r.title)+'</h2>'+((r.title||'').indexOf('结交文友')>=0?artImage('salon','茶楼雅集中书生结交文友'):'')+'<p class="result-message">'+r.msg+'</p><button class="btn" id="btnDismissResult">知道了</button></div>';
 }
 function mockHtml(exam){
-var canMock = S.mockUsedYear!==S.age && S.yinliang>=4;
+var canMock = S.mockUsedYear!==S.age && (S.shengwang>=60 || S.yinliang>=4);
 var info="";
 if(S.mockInfo && S.mockInfo.forExam===exam.id && S.mockUsedYear===S.age && S.mockInfo.low!==undefined){
 info='<p>模考参考区间：<b style="color:var(--red)">'+S.mockInfo.low+'–'+S.mockInfo.high+' 分</b>（录取线 '+exam.pass+'）。最弱一科：<b>'+S.mockInfo.weak+'</b>——考官评语：'+S.mockInfo.comment+'</p><p class="dim">'+fluctuationText(S.mockInfo)+'</p>';
 }
 return '<div style="margin-top:10px;border-top:1px dashed var(--line);padding-top:10px">'
-+'<b>书院模考</b> <span class="small">花 4 两按真题规格模拟一场，按历次答题记录给出参考区间、指出最弱科目。每岁一次。</span>'
++'<b>书院模考</b> <span class="small">声望达 60 免束脩，否则花 4 两；按真题规格模拟一场，按历次答题记录给出参考区间、指出最弱科目。每岁一次。</span>'
 + info
 +'<div class="btnrow">'
-+'<button class="btn" id="btnMock" '+(canMock?"":"disabled")+'>'+(S.mockUsedYear===S.age?"今年已模考":(S.yinliang<4?"银两不足（需 4 两）":"参加模考 · 4 两"))+'</button>'
++'<button class="btn" id="btnMock" '+(canMock?"":"disabled")+'>'+(S.mockUsedYear===S.age?"今年已模考":(S.shengwang>=60?"书院敬重名士，免束脩":S.yinliang<4?"银两不足（需 4 两）":"参加模考 · 4 两"))+'</button>'
 +'' 
 +'</div></div>';
 }
@@ -114,8 +121,8 @@ return "参考波动：默写约 ±"+f.mcq.sd.toFixed(1)+" 分，呈卷约 ±"+f
 }
 function doMock(){
 var ne=nextExam(); if(!ne) return;
-if(S.yinliang<4 || S.mockUsedYear===S.age) return;
-S.yinliang-=4; S.mockUsedYear=S.age;
+if((S.shengwang<60 && S.yinliang<4) || S.mockUsedYear===S.age) return;
+if(S.shengwang<60) S.yinliang-=4; S.mockUsedYear=S.age;
 var prediction=estimateScore(ne.exam), est=prediction.est;
 var weak=weakestSubject();
 var comment = est>=ne.exam.pass+8? "底子扎实，临场莫失手即可。": (est>=ne.exam.pass? "在线上下，胜负只在临场一念。": (est>=ne.exam.pass-10? "尚差一口气，重点补「"+weak+"」。":"差得还远，莫要存侥幸，先补「"+weak+"」。"));
@@ -152,7 +159,7 @@ var w=[0,8,12,16][q.d]*(q.focus?2:1)/max*25, next=[];
 dist.forEach(function(x){next.push({score:x.score,p:x.p*(1-rate)},{score:x.score+w,p:x.p*rate});});dist=next;
 });
 var hint=S.tempHint&&S.tempHint[exam.id], candidates=hint||TEMPS;
-var gold=S.injured?5:9, ok=S.injured?16:22;
+var config=presentConfig(exam,S.injured), gold=config.gold, ok=config.ok;
 var timing=[{v:6,p:gold/50},{v:3,p:(ok-gold)/50},{v:-3,p:14/50},{v:-6,p:(50-ok-14)/50}];
 var outcomes=[], parts={mcq:dist,essay:candidates.map(function(t){return {score:essayPoints(candidates[0],t,55),p:1/candidates.length};}),present:timing.map(function(t){var v=t.v;if(S.talent==="linwei"&&v<0)v=Math.ceil(v/2);if(S.talent==="tiebi")v+=3;return {score:v,p:t.p};})};
 function moments(a){var mean=a.reduce(function(n,x){return n+x.score*x.p;},0);return {mean:mean,sd:Math.sqrt(a.reduce(function(n,x){return n+(x.score-mean)*(x.score-mean)*x.p;},0))};}
@@ -173,20 +180,29 @@ return {low:quantile(0.1),high:quantile(0.9),est:overall.mean,sd:overall.sd,fluc
 function doMaster(k){
 var terms=masterTerms();
 if(S.yinliang<terms.cost || !Object.prototype.hasOwnProperty.call(S.prof,k)) return;
+resetStudyStreak();
 S.yinliang-=terms.cost; var g=ri(5,7)+(S.origin.id==="shuxiang"?2:0);
 var gain=Math.min(terms.gain,100-S.prof[k]);
 S.xueshi=clamp(S.xueshi+g,0,100);S.prof[k]+=gain;S.shengwang+=2;
 advanceYear("名师指点：学识 +"+g+"，"+keyName(k)+" +"+gain+"，声望 +2，银两 -"+terms.cost+"。","拜师 · "+keyName(k));
 }
-function doStudy(k){
+function resetStudyStreak(){S.lastStudySub=null;S.studyStreak=0;}
+function doConsult(k){
+if(S.renqing<1 || !Object.prototype.hasOwnProperty.call(S.prof,k))return;
+resetStudyStreak();S.renqing--;var gain=Math.min(8,100-S.prof[k]);S.prof[k]+=gain;S.shengwang++;
+advanceYear("登门求教："+keyName(k)+" +"+gain+"，声望 +1，人情 -1。","登门求教");
+}
+function doStudy(k,secondary){
 if(!Object.prototype.hasOwnProperty.call(S.prof,k)) return;
-// 以学习前功底取第二弱科；若它就是主科，则兼修最弱科，避免同科重复加成。
-var ordered=Object.keys(S.prof).sort(function(a,b){return S.prof[a]-S.prof[b];});
-var secondary=ordered[1]===k?ordered[0]:ordered[1];
+if(!Object.prototype.hasOwnProperty.call(S.prof,secondary)||secondary===k)return;
+S.studyStreak=S.lastStudySub===k?(S.studyStreak||0)+1:1;S.lastStudySub=k;
+var factor=S.studyStreak===1?1:S.studyStreak===2?0.8:0.65;
 var g=ri(10,13)+studyLevel()*GROWTH.studyStep;
 if(S.talent==="guomu") g=Math.round(g*1.3);
 if(S.talent==="miaobi" && k==="shifu") g=Math.round(g*1.4);
 if(S.talent==="boya" && (k==="zaxue"||k==="shiwu")) g=Math.round(g*1.4);
+if(S.talent==="nangying" && S.tipo>=20) g=Math.round(g*1.15);
+g=Math.round(g*factor);
 if(S.injured) g=Math.max(2, Math.round(g*0.7));
 g=Math.min(g,100-S.prof[k]);
 var sideGain=Math.min(4,100-S.prof[secondary]);
@@ -208,6 +224,7 @@ return {amount:reward,actual:actual};
 }
 
 function doYear(fx, title){
+resetStudyStreak();
 var r=applyFx(fx);
 advanceYear(r.msg, title);
 }
@@ -222,7 +239,8 @@ assignExamMeta();
 S.age++;
 /* 随机事件 45% */
 if(Math.random()<0.45 &&!S.dead){
-var ev=pick(EVENTS); S._pendingEvent=ev;
+var weighted=[]; EVENTS.forEach(function(e){var w=e.title==="名士讲学"?3:e.title==="书肆发现残卷"?2:1;for(var j=0;j<w;j++)weighted.push(e);});
+var ev=pick(weighted); S._pendingEvent=ev;
 } else { S._pendingEvent=null;}
 /* 终局检查 */
 if(S.tipo<=0){ endGame("病殁","积劳成疾");}
@@ -239,7 +257,6 @@ if(!ne) return;
 if(!S.examMeta || S.examMeta.rank!==S.rank){
 S.examMeta={ rank:S.rank, focus:pick(SUBJECTS), temp:pick(TEMPS) };
 if(S.tempHint) delete S.tempHint[ne.id];
-if(S.knownTemp) delete S.knownTemp[ne.id];
 }
 ne.focusSub=S.examMeta.focus; ne.temp=S.examMeta.temp;
 /* v2.2：声望 40 可探得两个候选，仍不直接透露性情。 */
@@ -261,7 +278,8 @@ else if(S.xinjing<=0 && S.phase==="life") endGame("弃笔归乡","心境崩摧")
 save(); render();
 }};
 });
-var body='<p>'+ev.text+'</p>' + ev.choices.map(function(c,i){ return '<p class="dim">'+(i+1)+'. '+esc(c.t)+'——'+esc(c.d)+'</p>';}).join("");
+var scene=ev.title==="名士讲学"?'academy':ev.title==="文友论战"?'salon':null;
+var body=(scene?artImage(scene,scene==='academy'?'书院内名士讲学':'文友在茶楼中论道'):'')+'<p>'+ev.text+'</p>' + ev.choices.map(function(c,i){ return '<p class="dim">'+(i+1)+'. '+esc(c.t)+'——'+esc(c.d)+'</p>';}).join("");
 showModal(ev.title, body, btns.filter(function(b){ return!b.dis || true;}));
 /* 禁用银两不足的按钮 */
 var nodes=$("modalroot").querySelectorAll("[data-mi]");

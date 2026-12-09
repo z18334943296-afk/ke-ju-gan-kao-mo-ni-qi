@@ -1,0 +1,69 @@
+{
+  "count": 16,
+  "tests": [
+    {
+      "name": "P0-1 版本变量与旧存档迁移",
+      "passed": true
+    },
+    {
+      "name": "P0-2 八面玲珑人情概率边界",
+      "passed": true
+    },
+    {
+      "name": "P0-3/P1-6 六年不重复、刷新保存",
+      "passed": true
+    },
+    {
+      "name": "P0-4 新档不再创建死字段",
+      "passed": true
+    },
+    {
+      "name": "P0-5 底蕴进场锁定和旧卷迁移",
+      "passed": true
+    },
+    {
+      "name": "P1-1 名次加成五档、入仕不重复发奖",
+      "passed": true
+    },
+    {
+      "name": "P1-2 求教消耗一年与人情、不耗体魄心境",
+      "passed": true
+    },
+    {
+      "name": "P1-3 专攻100/80/65%、换科与非苦读重置、自选兼修",
+      "passed": true
+    },
+    {
+      "name": "P1-4 五级呈卷区间/伤势/模考同源",
+      "passed": true
+    },
+    {
+      "name": "P1-5 对子失配只得1分代码路径",
+      "passed": true
+    },
+    {
+      "name": "P1-6 年度辅助二选一、防重复扣款、打点与需要资源",
+      "passed": true
+    },
+    {
+      "name": "P1-7 题库120/24/14、旧题完全不变、难度与洗牌映射",
+      "passed": true
+    },
+    {
+      "name": "P1-9 声望60免费模考、每年一次",
+      "passed": true
+    },
+    {
+      "name": "P2 余荫封顶、状元换批与旧功名录兼容",
+      "passed": true
+    },
+    {
+      "name": "P2 新出身与新天赋",
+      "passed": true
+    },
+    {
+      "name": "P2 囊萤映雪体魄门槛",
+      "passed": true
+    }
+  ]
+}

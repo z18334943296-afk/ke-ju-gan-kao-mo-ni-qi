@@ -1,0 +1,370 @@
+{
+  "tests": [
+    {
+      "name": "开始页主视觉完整加载、底部裁切、优先加载",
+      "passed": true,
+      "details": {
+        "src": "assets/images/start-hero.webp",
+        "loaded": true,
+        "hidden": false,
+        "alt": "书生挑灯夜读，窗外远山如墨",
+        "loading": "eager",
+        "position": "70% 100%",
+        "width": 362,
+        "height": 368
+      }
+    },
+    {
+      "name": "首图预加载及AI美术鸣谢",
+      "passed": true
+    },
+    {
+      "name": "美术文件可访问 start-hero",
+      "passed": true
+    },
+    {
+      "name": "美术文件可访问 exam-hall",
+      "passed": true
+    },
+    {
+      "name": "美术文件可访问 career",
+      "passed": true
+    },
+    {
+      "name": "美术文件可访问 ending",
+      "passed": true
+    },
+    {
+      "name": "美术文件可访问 exam-xian",
+      "passed": true
+    },
+    {
+      "name": "美术文件可访问 exam-yuan",
+      "passed": true
+    },
+    {
+      "name": "美术文件可访问 exam-xiang",
+      "passed": true
+    },
+    {
+      "name": "美术文件可访问 exam-hui",
+      "passed": true
+    },
+    {
+      "name": "美术文件可访问 exam-dian",
+      "passed": true
+    },
+    {
+      "name": "美术文件可访问 journey",
+      "passed": true
+    },
+    {
+      "name": "美术文件可访问 hall-of-fame",
+      "passed": true
+    },
+    {
+      "name": "考试横幅 县试",
+      "passed": true,
+      "details": {
+        "src": "assets/images/exam-xian.webp",
+        "loaded": true,
+        "hidden": false,
+        "alt": "县试考场水墨风景",
+        "loading": "lazy",
+        "position": "50% 50%",
+        "width": 362,
+        "height": 139
+      }
+    },
+    {
+      "name": "考试横幅 院试",
+      "passed": true,
+      "details": {
+        "src": "assets/images/exam-yuan.webp",
+        "loaded": true,
+        "hidden": false,
+        "alt": "院试考场水墨风景",
+        "loading": "lazy",
+        "position": "50% 50%",
+        "width": 362,
+        "height": 139
+      }
+    },
+    {
+      "name": "考试横幅 乡试",
+      "passed": true,
+      "details": {
+        "src": "assets/images/cell-night.webp",
+        "loaded": true,
+        "hidden": false,
+        "alt": "乡试考场水墨风景",
+        "loading": "lazy",
+        "position": "50% 50%",
+        "width": 362,
+        "height": 167
+      }
+    },
+    {
+      "name": "考试横幅 会试",
+      "passed": true,
+      "details": {
+        "src": "assets/images/cell-night.webp",
+        "loaded": true,
+        "hidden": false,
+        "alt": "会试考场水墨风景",
+        "loading": "lazy",
+        "position": "50% 50%",
+        "width": 362,
+        "height": 167
+      }
+    },
+    {
+      "name": "考试横幅 殿试",
+      "passed": true,
+      "details": {
+        "src": "assets/images/exam-dian.webp",
+        "loaded": true,
+        "hidden": false,
+        "alt": "殿试考场水墨风景",
+        "loading": "lazy",
+        "position": "50% 50%",
+        "width": 362,
+        "height": 139
+      }
+    },
+    {
+      "name": "赶考横幅",
+      "passed": true,
+      "details": {
+        "src": "assets/images/journey.webp",
+        "loaded": true,
+        "hidden": false,
+        "alt": "书生挑担行走在山间赶考路上",
+        "loading": "lazy",
+        "position": "50% 50%",
+        "width": 362,
+        "height": 167
+      }
+    },
+    {
+      "name": "放榜横幅",
+      "passed": true,
+      "details": {
+        "src": "assets/images/herald.webp",
+        "loaded": true,
+        "hidden": false,
+        "alt": "报录人敲锣，街头红榜揭晓",
+        "loading": "lazy",
+        "position": "50% 50%",
+        "width": 362,
+        "height": 167
+      }
+    },
+    {
+      "name": "落榜复盘区分失分经义与功底诗赋，并按加权分换算",
+      "passed": true,
+      "details": {
+        "advice": {
+          "weak": "诗赋",
+          "subjects": [
+            "经义"
+          ],
+          "mcqLoss": 3.260869565217391,
+          "known": 92,
+          "complete": true,
+          "coupletLoss": 3.3,
+          "essayLoss": 12
+        },
+        "text": "本场默写失分最多：经义（各约 3.3 分）；功底最弱：诗赋。\n\n其他题型距满分：对子 3.3 分、策论 12.0 分。请同时复习失分科目和补足功底，体魄或心境不足时先调养。\n\n模考区间跨过录取线仍有落榜风险，呈卷、伤势和赶考修正另见上方明细。"
+      }
+    },
+    {
+      "name": "失分并列、旧明细缺失及默写全对均有准确提示",
+      "passed": true,
+      "details": {
+        "tied": {
+          "weak": "诗赋",
+          "subjects": [
+            "经义",
+            "时务"
+          ],
+          "mcqLoss": 12.5,
+          "known": 20,
+          "complete": true,
+          "coupletLoss": 3.3,
+          "essayLoss": 12
+        },
+        "missing": "<div class=\"study-advice\"><p><b>本场默写明细不足，暂不判断失分科目</b>；功底最弱：诗赋。</p><p>其他题型距满分：对子 3.3 分、策论 12.0 分。请同时复习失分科目和补足功底，体魄或心境不足时先调养。</p><p class=\"small\">模考区间跨过录取线仍有落榜风险，呈卷、伤势和赶考修正另见上方明细。</p></div>",
+        "perfect": "<div class=\"study-advice\"><p><b>本场默写全部得分，没有失分科目</b>；功底最弱：诗赋。</p><p>其他题型距满分：对子 3.3 分、策论 12.0 分。请同时复习失分科目和补足功底，体魄或心境不足时先调养。</p><p class=\"small\">模考区间跨过录取线仍有落榜风险，呈卷、伤势和赶考修正另见上方明细。</p></div>"
+      }
+    },
+    {
+      "name": "低值5点提醒、6点不提醒、恢复后消失且不改变状态",
+      "passed": true,
+      "details": {
+        "out": [
+          {
+            "hp": 6,
+            "mood": 6,
+            "text": "",
+            "unchanged": true
+          },
+          {
+            "hp": 5,
+            "mood": 6,
+            "text": "体魄仅剩 5，已近耗尽。请优先调养，继续消耗可能结束本世。",
+            "unchanged": true
+          },
+          {
+            "hp": 6,
+            "mood": 5,
+            "text": "心境仅剩 5，已近崩摧。请优先调养，继续消耗可能结束本世。",
+            "unchanged": true
+          },
+          {
+            "hp": 1,
+            "mood": 1,
+            "text": "体魄仅剩 1，已近耗尽；心境仅剩 1，已近崩摧。请优先调养，继续消耗可能结束本世。",
+            "unchanged": true
+          }
+        ],
+        "recovered": true
+      }
+    },
+    {
+      "name": "仕途横幅",
+      "passed": true,
+      "details": {
+        "src": "assets/images/career.webp",
+        "loaded": true,
+        "hidden": false,
+        "alt": "衙门大堂与石铺庭院",
+        "loading": "lazy",
+        "position": "50% 50%",
+        "width": 362,
+        "height": 167
+      }
+    },
+    {
+      "name": "仕途也显示危急提醒",
+      "passed": true
+    },
+    {
+      "name": "结局横幅在文字上方，终局不显示危急提醒",
+      "passed": true,
+      "details": {
+        "src": "assets/images/homecoming.webp",
+        "loaded": true,
+        "hidden": false,
+        "alt": "夕阳下归乡的老人，门楼红灯映路",
+        "loading": "lazy",
+        "position": "50% 50%",
+        "width": 362,
+        "height": 167
+      }
+    },
+    {
+      "name": "功名录横幅",
+      "passed": true,
+      "details": {
+        "src": "assets/images/hall-of-fame.webp",
+        "loaded": true,
+        "hidden": false,
+        "alt": "文昌塔与石牌坊立于江水雾山之间",
+        "loading": "lazy",
+        "position": "50% 50%",
+        "width": 312,
+        "height": 144
+      }
+    },
+    {
+      "name": "旧v2.4存档迁移保持属性、存档键和天赋兼容",
+      "passed": true,
+      "details": {
+        "before": {
+          "age": 8,
+          "prof": {
+            "jingyi": 25,
+            "shifu": 21,
+            "shiwu": 13,
+            "zaxue": 15
+          },
+          "money": 14
+        },
+        "after": {
+          "age": 8,
+          "prof": {
+            "jingyi": 25,
+            "shifu": 21,
+            "shiwu": 13,
+            "zaxue": 15
+          },
+          "money": 14,
+          "talent": "guomu",
+          "key": "keju_lianjie_save_v1"
+        }
+      }
+    },
+    {
+      "name": "考试封卷后刷新可续考，横幅不影响计分",
+      "passed": true,
+      "details": {
+        "examBefore": {
+          "qi": 0,
+          "earned": 0,
+          "answered": true,
+          "focus": "时务"
+        },
+        "examAfter": {
+          "qi": 0,
+          "earned": 0,
+          "answered": true,
+          "focus": "时务"
+        }
+      }
+    },
+    {
+      "name": "页面无横向溢出 320",
+      "passed": true,
+      "details": {
+        "width": 320,
+        "scroll": 320
+      }
+    },
+    {
+      "name": "页面无横向溢出 390",
+      "passed": true,
+      "details": {
+        "width": 390,
+        "scroll": 390
+      }
+    },
+    {
+      "name": "页面无横向溢出 1280",
+      "passed": true,
+      "details": {
+        "width": 1280,
+        "scroll": 1280
+      }
+    },
+    {
+      "name": "首图请求失败时隐藏，游戏仍可开始",
+      "passed": true,
+      "details": {
+        "display": "none",
+        "hidden": true
+      }
+    },
+    {
+      "name": "考试图加载失败仍可答题",
+      "passed": true
+    },
+    {
+      "name": "无页面脚本异常",
+      "passed": true,
+      "details": []
+    }
+  ],
+  "errors": [],
+  "scope": "隔离浏览器上下文、定向角色与失败请求注入；不是真人通关或完整难度重测。"
+}

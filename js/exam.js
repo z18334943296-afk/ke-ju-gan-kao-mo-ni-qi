@@ -49,18 +49,19 @@ EXAM={ exam:JSON.parse(JSON.stringify(exam)), hint:S.tempHint[exam.id]?S.tempHin
 travelEv: pick(TRAVEL), data: buildQuestions(exam),
 qi:0, memUses: (S.talent==="wengu"?3:2), elim:{}, answered:false,
 mcqEarn:0, mcqMax:0, dzEarn:0, essayPts:null, essayNote:"", presentMod:null, presentDone:false,
-detail:[]};
+detail:[], dyAtEntry:diyuan()};
 EXAM.travelIndex=TRAVEL.indexOf(EXAM.travelEv);
 S.phase="exam"; S.examsTaken++;
 save(); render();
 }
 function renderExam(app){
 var e=EXAM.exam;
-var scene=EXAM.step==="travel"?'journey':EXAM.step==="result"?'exam-hall':'exam-'+e.id;
-var sceneAlt=EXAM.step==="travel"?'书生挑担行走在山间赶考路上':EXAM.step==="result"?'贡院号舍与明远楼，静候放榜':e.name+'考场水墨风景';
-var head=artImage(scene,sceneAlt)+'<div class="examhead"><div class="et">'+e.name+'</div>'
+var scene=EXAM.step==="travel"?(EXAM.travelEv&&/夜|雨/.test(EXAM.travelEv.title)?'post-station':'journey'):EXAM.step==="result"?'herald':/^(xiang|hui)$/.test(e.id)?'cell-night':'exam-'+e.id;
+var sceneAlt=EXAM.step==="travel"?'书生挑担行走在山间赶考路上':EXAM.step==="result"?'报录人敲锣，街头红榜揭晓':e.name+'考场水墨风景';
+var seals='<div class="exam-seals" aria-label="五试进度">'+EXAMS.map(function(x,i){return artImage('seal-'+x.id,x.name+(S.rank>i?'已通过':'未通过')).replace('scene-art','scene-art'+(S.rank>i?' passed':''));}).join('')+'</div>';
+var head=seals+'<h2 class="center">'+e.name+'</h2>'+artImage(scene,sceneAlt)+'<div class="examhead"><div class="et">'+e.name+'</div>'
 +'<p class="small">重点科目：<b style="color:var(--red)">'+e.focusSub+'</b>（分量加倍） · 主考性情：'
-+(EXAM.hint? '风声在「'+EXAM.hint[0]+'」「'+EXAM.hint[1]+'」之间': '未明')+' · 底蕴 '+(EXAM.breakdown?EXAM.breakdown.dy:diyuan())+' / 40（功底占大头）'
++(EXAM.hint? '风声在「'+EXAM.hint[0]+'」「'+EXAM.hint[1]+'」之间': '未明')+' · 底蕴 '+EXAM.dyAtEntry+' / 40（进场时锁定）'
 +(S.injured? ' · <b style="color:var(--red)">带伤赴考</b>':"")+'</p></div>';
 if(EXAM.step==="travel"){ renderTravel(app,head); resumeTravel(); return; }
 if(EXAM.step==="paper") return renderPaper(app, head);
@@ -127,7 +128,7 @@ var d=item.q;
 app.innerHTML=head+'<div class="qcard">'+prog
 +'<div class="qmeta"><span class="tag gold">对对子</span><span class="tag">诗赋</span><span class="tag red">绝妙达标 3 分 · 工整 2 分</span></div>'
 +'<div class="qtext">上联：'+d.up+'</div>'
-+'<p class="dim">选下联。「绝妙」在文采 + 诗赋 × 0.6 ≥ 42 时得 3 分，不足时得 2 分；「工整」得 2 分；败笔 0 分。</p>'
++'<p class="dim">选下联。「绝妙」在文采 + 诗赋 × 0.6 ≥ 42 时得 3 分，不足时得 1 分；「工整」得 2 分；败笔 0 分。</p>'
 +'<div class="choices">'
 + d.opts.map(function(o,i){
 return '<button class="choice" data-dz="'+i+'" '+(EXAM.answered?"disabled":"")+'><span class="ct">'+o.t+'</span></button>';
@@ -182,7 +183,7 @@ var pts=0, note="";
 if(o.k==="good"){
 var power=S.wencai + S.prof.shifu*0.6;
 if(power>=42){ pts=3; note="绝妙！文采与诗赋功底都跟得上，这联出得起。";}
-else { pts=2; note="心向绝妙，功力未逮——对仗虽巧，气韵差了一截，得 2 分。下回先练诗赋。";}
+else { pts=1; note="心向绝妙，功力未逮——对仗虽巧，气韵差了一截，得 1 分。下回先练诗赋。";}
 } else if(o.k==="neat"){ pts=2; note="工整稳妥，2 分落袋。";}
 else { pts=0; note="败笔。意境与上联全不相属，0 分。";}
 EXAM.dzEarn+=pts;
@@ -193,10 +194,15 @@ $("qResult").innerHTML='<div class="verdict">已作答 · 封卷</div><p class="
 bindNext();
 };})(nodes[i]);}
 }
+function presentConfig(exam,injured){
+var i=EXAMS.findIndex(function(e){return e.id===exam.id;});if(i<0)i=0;
+return {period:[1350,1200,1050,950,850][i]*(injured?0.7:1),gold:injured?Math.max(3,[9,8,7,6,5][i]-4):[9,8,7,6,5][i],ok:injured?Math.max(10,[22,20,19,17,16][i]-6):[22,20,19,17,16][i]};
+}
 function renderPresent(app, head){
 var injured=S.injured;
-var goldW = injured? 5:9; /* 金区半宽 % */
-var okW = injured? 16:22; /* 良区半宽 % */
+var config=presentConfig(EXAM.exam,injured);
+var goldW = config.gold; /* 金区半宽 % */
+var okW = config.ok; /* 良区半宽 % */
 var c=50;
 var talentNote=S.talent==="tiebi"?"（铁笔银钩另 +3，揭榜合计 "+((EXAM.presentMod||0)+3)+"）":(S.talent==="linwei"&&EXAM.presentMod<0?"（临危不乱：负分减半已计入）":"");
 app.innerHTML=head+'<div class="qcard"><p class="small">呈卷 · 临场</p>'
@@ -217,7 +223,7 @@ app.innerHTML=head+'<div class="qcard"><p class="small">呈卷 · 临场</p>'
 +'</div></div>';
 var be=$("btnToEssay"); if(be) be.onclick=function(){ EXAM.step="essay"; save(); render();};
 if(!EXAM.presentDone){
-var period = injured? 950:1350; /* 半程毫秒 */
+var period = config.period; /* 半程毫秒 */
 EXAM._t0=performance.now(); EXAM._pos=0;
 var needle=$("needle");
 function frame(now){
@@ -242,7 +248,7 @@ save(); render();
 }
 function essayPoints(style,temp,need){
 if(style==="华丽") return S.wencai>=(need||55)?clamp(Math.round(S.wencai/100*9)+2,0,15):Math.max(0,Math.round(S.wencai/100*9)-3);
-return clamp(Math.round(S.prof.shiwu/100*11)+(style===temp?4:-1),0,15);
+return clamp(Math.round(S.prof.shiwu/100*11)+(style===temp?4+(S.talent==="lingxi"?2:0):-1),0,15);
 }
 function renderEssay(app, head){
 var ce=EXAM.data.celun, e=EXAM.exam;
@@ -288,7 +294,7 @@ var e=EXAM.exam;
 var mcqPart = EXAM.mcqMax>0? (EXAM.mcqEarn/EXAM.mcqMax)*25: 0;
 var dzPart = (EXAM.dzEarn/6)*10;
 var essay = EXAM.essayPts||0;
-var dy = diyuan(); /* 0-40，四科功底占八成，是总分大头 */
+var dy = EXAM.dyAtEntry; /* 0-40，四科功底占八成，是总分大头 */
 var score = Math.round(mcqPart + dzPart + essay + dy); /* 满分 90，另加呈卷临场等修正 */
 var present = EXAM.presentMod||0;
 if(S.talent==="tiebi") present+=3;
@@ -390,8 +396,8 @@ showModal("三连落第 · 人生岔路口",
 closeModal(); endGame("归乡设馆","三连落第后归乡");
 }},
 { t:"烧卷再战", cls:"primary", fn:function(){
-S.xinjing=45; S.failStreak=0;
-logLine('<span class="yr">'+S.age+' 岁</span> 三连落第之夜，你把旧卷付之一炬，立誓再战。保留所学，心境重整为 45。');
+S.xinjing=clamp(S.xinjing+15,0,45); S.failStreak=0;
+logLine('<span class="yr">'+S.age+' 岁</span> 三连落第之夜，你把旧卷付之一炬，立誓再战。保留所学，心境 +15（上限 45）。');
 closeModal(); save(); render(); toast("烧卷再战 · 心境重整");
 }}]);
 return;

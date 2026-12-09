@@ -1,8 +1,8 @@
 "use strict";
 // 仅生成展示标记，不改写游戏状态。
 function artImage(file, alt, hero){
-var height=hero?1170:(/^exam-/.test(file)&&file!=="exam-hall"?300:360);
-return '<img class="scene-art'+(hero?' start-hero':'')+'" src="assets/images/'+file+'.webp" alt="'+esc(alt)+'" width="780" height="'+height+'" '+(hero?'fetchpriority="high" loading="eager"':'loading="lazy" decoding="async"')+' onerror="this.hidden=true" />';
+var height=/^seal-/.test(file)?120:file==="salon"?300:file==="study"?1170:hero?512:(/^exam-/.test(file)&&file!=="exam-hall"?300:360);
+return '<img class="scene-art'+(hero?' start-hero':'')+'" src="assets/images/'+file+'.webp" alt="'+esc(alt)+'" width="'+(/^seal-/.test(file)?120:hero?1024:780)+'" height="'+height+'" '+(hero?'fetchpriority="high" loading="eager"':'loading="lazy" decoding="async"')+' onerror="this.hidden=true" />';
 }
 function vitalWarningHtml(){
 if(!S||S.dead||["life","exam","career"].indexOf(S.phase)<0) return "";
@@ -35,7 +35,7 @@ tb.innerHTML='<div class="topbar-in">'
 +'<span class="chip">银两 <b>'+S.yinliang+'</b></span>'
 +'<span class="chip">声望 <b>'+S.shengwang+'</b></span>'
 +'<span class="chip">人情 <b>'+S.renqing+'</b></span>'
-+'<span class="chip">版本 <b>v2.6</b></span>'
++'<span class="chip">版本 <b>v'+esc(KJ_VERSION)+'</b></span>'
 +'<span class="chip" id="btnBgm" onclick="toggleBgm()" style="cursor:pointer">'+(typeof bgmEnabled==="function"&&bgmEnabled()?"🔊":"🔇")+'</span>'
 +'</div>'+vitalWarningHtml();
 }

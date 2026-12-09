@@ -15,7 +15,7 @@ var ENDING_TEXT={
 function endGame(title, reason){
 if(S.dead) return;
 S.dead=true; S.phase="end"; S.ending={ title:title, reason:reason, age:S.age};
-addHall({ name:S.name, origin:S.origin? S.origin.name:"", ending:title, age:S.age, date:new Date().toISOString().slice(0,10)});
+addHall({ name:S.name, origin:S.origin? S.origin.name:"", ending:title, rank:S.rank, dianRank:S.dianRank||null, age:S.age, date:new Date().toISOString().slice(0,10)});
 clearSave();
 render();
 }
@@ -31,7 +31,7 @@ return "七十五岁了。你这一生应试 "+S.examsTaken+" 场，落榜 "+S.t
 function renderEnd(app){
 var e=S.ending||{title:"—",reason:""};
 var careerHtml = C? '<div>仕途六年：政绩 '+Math.round(C.zhengji)+' · 清廉 '+Math.round(C.qinglian)+' · 人脉 '+Math.round(C.renmai)+'</div>':"";
-app.innerHTML=artImage('ending','书生仰望金榜，红绸随风飘动')+'<div class="rule"><span>功 名 录</span></div>'
+app.innerHTML=artImage(/致仕|归乡|闲居/.test(e.title)?'homecoming':'ending',/致仕|归乡|闲居/.test(e.title)?'夕阳下归乡的老人，门楼红灯映路':'书生仰望金榜，红绸随风飘动')+'<div class="rule"><span>功 名 录</span></div>'
 +'<div class="endcard"><div class="small">'+esc(S.name)+' · '+(S.origin?esc(S.origin.name):"")+' · 天赋「'+(S.talent?esc(talentName()):"")+'」</div>'
 +'<div class="rank">'+e.title+'</div>'
 +'<div class="small">'+e.reason+' · 享年/终年 '+S.age+' 岁</div>'
