@@ -1,7 +1,7 @@
 {
   "version": "v3.0",
   "base": "636535f",
-  "status": "implemented-tested-pending-age-acceptance-clarification",
+  "status": "validated-release-approved",
   "sourceHashes": {
     "css/style.css": "f9e41bc22b46ecb6a18928cf76b5350748968c71ac130140781115b6432050e3",
     "js/audio.js": "df3e28730a37f40326258a0a81ae56988d2d1c58e586c5eed35cbaf37516221a",

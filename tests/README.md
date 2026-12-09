@@ -5,7 +5,7 @@
 - `node tests/regression-legacy.cjs`：12组既有机制回归，适配新自选兼修参数。
 - `node tests/regression-v3.cjs`：16组新功能与兼容检查。
 - `node tests/simulate-v3.cjs`：三档各360局，同策略v2.8基线对照，生成逐种子年龄及分布；基线commit 636535f须在本地Git历史。
-- `node tests/report-v3.cjs`：生成根目录验证报告及实施日志（含待确认的年龄验收状态）。
+- `node tests/report-v3.cjs`：生成根目录验证报告及实施日志（含用户确认的年龄验收口径）。
 - `browser-v3-base.cjs` 与 `browser-v3-extra.cjs` 为接收Playwright page的async函数；用浏览器运行工具执行。先将仓库根目录以静态服务提供在127.0.0.1:8776。均新建隔离浏览器上下文，不操作真实用户存档。
 
 浏览器回归是定向构造角色、事件、按键和故障请求测试；三连落第、借钱、讲学、仕途均点实际界面按钮，不等于真人自然通关。
